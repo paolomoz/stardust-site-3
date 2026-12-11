@@ -132,3 +132,13 @@ height-locked while the fallback font showed, then autoplay changed stages) and 
 Local Lighthouse (PSI's simulate mode) ×3 on the origin: 100 / CLS 0.009 / SI 1.1–1.5 s.
 Cloudflare caches code for 4 h and has no purge credentials — code changes reach stardust.style
 after the TTL or a manual "Purge Everything".
+
+## 2026-12-11 — design context adopted (stardust `design/` folder, adobe/skills#856)
+
+Token values now live in `design/tokens/` (DTCG 2025.10) and are generated into
+`styles/tokens.css`, loaded by `head.html` before `styles.css` (`npm run tokens`; `npm run
+lint:tokens` fails on a hand edit). `styles/styles.css` no longer declares custom properties: the
+lifted short names were renamed to the token names (`--page` → `--color-bg`, `--s1` →
+`--color-surface`, `--container` → `--max-width`, …) and colour literals equal to a token became
+`var()`. `build-styles.py` is retired, so `styles.css` is maintained by hand. Block contracts are in
+`design/components/`; the block header comments moved into their reference documents.

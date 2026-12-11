@@ -6,6 +6,9 @@ EDS renders pixel-identically, then an EDS adaptation layer maps the runtime's D
 divs, authored elements inside class-carrying wrappers) onto it. Re-run after re-rendering v3:
     python3 stardust/deploy/build-styles.py
 """
+import sys
+sys.exit('build-styles.py is retired (2026-12-11): styles/styles.css is maintained by hand and its token '
+         'values live in design/tokens (npm run tokens). Re-running this lift would restore the pre-token CSS.')
 import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 html = (ROOT / 'stardust/reskin/pages/index-v3.html').read_text()

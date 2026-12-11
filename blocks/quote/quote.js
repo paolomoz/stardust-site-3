@@ -1,9 +1,6 @@
 /**
- * quote — a notebook-page pull quote (v3 prototype `figure.quote`): handwritten quote on ruled
- * lines, attribution with the stardust mark. Block Collection shape: quote, then attribution.
- * Decode tier: template-slotted.
- *
- * Authoring rows: 1. <p> quote · 2. <p> attribution
+ * quote — a notebook-page pull quote.
+ * Contract: design/components/quote.json (rules and authoring rows: quote.md).
  */
 import { ICONS, el, html } from '../../scripts/stardust.js';
 

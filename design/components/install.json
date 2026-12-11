@@ -1,0 +1,89 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "install",
+  "title": "Install — install it, docs included",
+  "anatomy": [
+    {
+      "part": "heading",
+      "selector": ".final-head .h2"
+    },
+    {
+      "part": "lede",
+      "selector": ".final-head .lede"
+    },
+    {
+      "part": "actions",
+      "selector": ".final-head .actions",
+      "description": "Copy-install (primary; copies the /plugin commands) and README (secondary)."
+    },
+    {
+      "part": "quote",
+      "selector": "figure.quote.compact",
+      "description": "Compact notebook quote."
+    },
+    {
+      "part": "terminal",
+      "selector": ".window.chat",
+      "description": "Chat-style terminal session."
+    }
+  ],
+  "properties": [
+    {
+      "name": "heading",
+      "type": "text",
+      "part": "heading",
+      "description": "h2.",
+      "required": true
+    },
+    {
+      "name": "lede",
+      "type": "richtext",
+      "part": "lede"
+    },
+    {
+      "name": "install",
+      "type": "link",
+      "part": "actions",
+      "description": "<strong><a> “Copy install”.",
+      "required": true
+    },
+    {
+      "name": "readme",
+      "type": "link",
+      "part": "actions",
+      "description": "<em><a> README."
+    },
+    {
+      "name": "quote",
+      "type": "text",
+      "part": "quote"
+    },
+    {
+      "name": "attribution",
+      "type": "text",
+      "part": "quote"
+    },
+    {
+      "name": "terminal-title",
+      "type": "text",
+      "part": "terminal"
+    },
+    {
+      "name": "terminal-lines",
+      "type": "list",
+      "part": "terminal",
+      "description": "<code> = typed command, a line ending in “›” = prompt, else output.",
+      "of": [
+        {
+          "name": "line",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

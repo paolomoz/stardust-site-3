@@ -1,10 +1,6 @@
 /**
- * chapter-intro — the chapter opener (v3 prototype): a full-bleed accent band with the chapter
- * label, then the chapter heading + lede. Variants: `redesign` | `migrate` (+ `band`) — the variant
- * names the anchor the nav links to (#redesign, #migrate) and the section's look.
- * Decode tier: template-slotted.
- *
- * Authoring rows: 1. <p> label · 2. <h2> heading (<br> = line break) · 3. <p> lede
+ * chapter-intro — the chapter opener: gold label band, heading and lede.
+ * Contract: design/components/chapter-intro.json (rules and authoring rows: chapter-intro.md).
  */
 import { el } from '../../scripts/stardust.js';
 

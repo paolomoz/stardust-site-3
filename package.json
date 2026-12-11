@@ -6,8 +6,11 @@
   "scripts": {
     "lint:js": "eslint .",
     "lint:css": "stylelint \"blocks/**/*.css\" \"styles/*.css\"",
-    "lint": "npm run lint:js && npm run lint:css",
-    "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix"
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:tokens && npm run lint:design",
+    "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix",
+    "tokens": "node stardust/scripts/stardust/design-tokens.mjs css && node stardust/scripts/stardust/design-tokens.mjs front-matter && node stardust/scripts/stardust/design-tokens.mjs sidecar --title \"stardust.style\"",
+    "lint:tokens": "node stardust/scripts/stardust/design-tokens.mjs check",
+    "lint:design": "node stardust/scripts/stardust/design-validate.mjs design"
   },
   "repository": {
     "type": "git",
@@ -21,10 +24,12 @@
   "homepage": "https://github.com/adobe/aem-boilerplate#readme",
   "devDependencies": {
     "@babel/eslint-parser": "7.29.9",
+    "@google/design.md": "0.4.0",
     "eslint": "8.57.1",
     "eslint-config-airbnb-base": "15.0.0",
     "eslint-plugin-import": "2.32.0",
     "stylelint": "17.16.0",
-    "stylelint-config-standard": "40.0.0"
+    "stylelint-config-standard": "40.0.0",
+    "yaml": "2.9.1"
   }
 }

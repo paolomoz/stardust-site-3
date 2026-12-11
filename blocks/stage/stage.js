@@ -1,17 +1,6 @@
 /**
- * stage — the hero: headline, lede, today's seed, the star nebula, and the demo browser that plays
- * the six chapter mocks as one stardust run (v3 prototype, stardust/reskin/pages/index-v3.html).
- * Decode tier: template-slotted (deploy SKILL.md #95) — authored elements are MOVED into the
- * prototype's hero DOM; the demo is presentational (built from clones of the step blocks).
- *
- * Authoring rows:
- *   1. <h1> — the page headline
- *   2. <p> lede — line 1, <br>, <strong>accent verbs</strong>, <em>highlighted close</em>
- *   3. <p><strong>seed</strong> tail text</p> — the md5 hash is inserted between at runtime
- *
- * Generated text (runtime values, allowlisted): the seed hash `md5("brand" · <today>) → <hash> ·`
- * and the Direct mock's date. The demo's step names, taglines, commands and mock lines are
- * presentational clones of the step blocks' authored text (EW4: instrumentation stripped).
+ * stage — the hero: headline, lede, seed, star nebula and the demo browser.
+ * Contract: design/components/stage.json (rules and authoring rows: stage.md).
  * @ew-exempt <p> demo clones — presentational copies of the step blocks' authored lines
  */
 import {

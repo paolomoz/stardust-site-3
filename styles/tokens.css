@@ -1,0 +1,88 @@
+/* Generated from design/tokens by design-tokens.mjs — edit design/tokens/tokens.json, never this file. */
+
+:root {
+  --color-navy: #081e3d;
+  --color-cream: #f4f2ec;
+  --color-gold: #f7ca6e;
+  --color-blue: #4b8df8;
+  --color-coral: #ed6f4c;
+  --color-gold-tint: #fbe7be;
+  --color-mist: #a9bbd6;
+  --color-slate: #8a9ebe;
+  --color-haze: #d6deec;
+  --color-deep: #112644;
+  --color-harbor: #1d314d;
+  --color-rule: #243752;
+  --color-steel: #32445d;
+  --color-steel-light: #3e5068;
+  --color-cream-light: #fffdf8;
+  --color-ink-muted: #4f5e72;
+  --color-fog: #d3d4d4;
+  --color-linen: #e8e6de;
+  --color-paper: #faf9f5;
+  --color-primary: var(--color-gold);
+  --color-secondary: var(--color-blue);
+  --color-bg: var(--color-navy);
+  --color-fg: var(--color-cream);
+  --color-accent: var(--color-gold);
+  --color-muted: var(--color-mist);
+  --color-dim: var(--color-slate);
+  --color-display-muted: var(--color-haze);
+  --color-surface: var(--color-deep);
+  --color-surface-raised: var(--color-harbor);
+  --color-border: var(--color-rule);
+  --color-button-secondary: var(--color-steel);
+  --color-button-secondary-hover: var(--color-steel-light);
+  --color-button-hover: var(--color-cream-light);
+  --color-band-ink: var(--color-navy);
+  --color-band-ink-muted: var(--color-ink-muted);
+  --color-band-line: var(--color-fog);
+  --color-band-tint: var(--color-linen);
+  --color-band-paper: var(--color-paper);
+  --font-inter: interVariable, "interVariable Fallback", "SF Pro Display", -apple-system, "system-ui", "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-hand: Caveat, caveat-fallback, "Segoe Print", "Bradley Hand", cursive;
+  --heading-font-family: var(--font-inter);
+  --heading-xxl: 72px;
+  --heading-xl: 48px;
+  --heading-lg: 32px;
+  --heading-md: 20px;
+  --body-font-family: var(--font-inter);
+  --body: 16px;
+  --body-sm: 14px;
+  --line-height-heading: 1.1667;
+  --line-height-body: 1.5;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 48px;
+  --spacing-2xl: 96px;
+  --spacing-gutter: var(--spacing-md);
+  --section-padding: 88px;
+  --max-width: 1088px;
+  --nav-height: 57px;
+  --radius: 8px;
+  --radius-panel: 12px;
+  --radius-window: 16px;
+  --radius-pill: 9999px;
+  --shadow-window: 0 0 0 1px rgb(36, 55, 82), 0 24px 80px rgba(3, 12, 26, 0.6);
+  --breakpoint-md: 760px;
+  --breakpoint-lg: 960px;
+  --components-button-primary-backgroundColor: var(--color-cream);
+  --components-button-primary-textColor: var(--color-navy);
+  --components-button-primary-rounded: var(--radius);
+  --components-button-primary-padding: 6px 12px;
+  --components-button-primary-height: 32px;
+  --components-button-secondary-backgroundColor: var(--color-steel);
+  --components-button-secondary-textColor: var(--color-cream);
+  --components-button-secondary-rounded: var(--radius);
+  --components-button-secondary-padding: 6px 12px;
+  --components-button-secondary-height: 32px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --section-padding: 64px;
+  }
+}
