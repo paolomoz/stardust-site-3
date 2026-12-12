@@ -1,0 +1,52 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "timeline",
+  "title": "Timeline of steps",
+  "anatomy": [
+    {
+      "part": "list",
+      "selector": ".timeline .timeline-list",
+      "description": "Ordered list of steps, one per authored row; draws the hairline across (desktop) or down (phones)."
+    },
+    {
+      "part": "step",
+      "selector": ".timeline .timeline-step",
+      "description": "One step: its dot and its text."
+    },
+    {
+      "part": "dot",
+      "selector": ".timeline .timeline-dot",
+      "description": "Gold circle marking the step on the line."
+    },
+    {
+      "part": "label",
+      "selector": ".timeline .timeline-label",
+      "description": "Short step name in cream."
+    },
+    {
+      "part": "description",
+      "selector": ".timeline .timeline-description",
+      "description": "Optional one-line description in muted text."
+    }
+  ],
+  "properties": [
+    {
+      "name": "label",
+      "type": "text",
+      "required": true,
+      "description": "Each row's first cell: the step's short name, one or two words. One row per step, in order; four on the home page.",
+      "part": "label"
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "description": "Each row's second cell: one line on what the step does.",
+      "part": "description"
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

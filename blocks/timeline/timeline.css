@@ -1,0 +1,104 @@
+/* Stardust Live: version "Stardust place test" (2026-12-12) */
+.timeline {
+  max-width: var(--max-width);
+  margin: 0px auto;
+  padding: var(--spacing-xl) var(--spacing-gutter);
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--body-font-family);
+}
+
+.timeline .timeline-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--timeline-count, 4), minmax(0, 1fr));
+  gap: var(--spacing-lg);
+  margin: 0px;
+  padding: 0px;
+  list-style: none;
+}
+
+.timeline .timeline-list::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  right: calc((100% - (var(--timeline-count, 4) - 1) * var(--spacing-lg)) / var(--timeline-count, 4) - 6px);
+  border-top: 1px solid var(--color-border);
+}
+
+.timeline .timeline-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin: 0px;
+  padding: 0px;
+}
+
+.timeline .timeline-dot {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-bg);
+}
+
+.timeline .timeline-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding-right: var(--spacing-md);
+}
+
+.timeline .timeline-label {
+  margin: 0px;
+  font-size: var(--body);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.15px;
+  color: var(--color-fg);
+}
+
+.timeline .timeline-description {
+  margin: 0px;
+  font-size: var(--body-sm);
+  line-height: 20px;
+  color: var(--color-muted);
+}
+
+@media (width < 760px) {
+  .timeline {
+    padding: var(--spacing-lg) var(--spacing-gutter);
+  }
+
+  .timeline .timeline-list {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  .timeline .timeline-list::before {
+    top: 6px;
+    left: 5px;
+    right: auto;
+    height: calc(100% - var(--timeline-last-height, 0px) - 6px);
+    border-top: 0px;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .timeline .timeline-step {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .timeline .timeline-dot {
+    flex: 0 0 auto;
+    margin-top: 6px;
+  }
+
+  .timeline .timeline-text {
+    padding-right: 0px;
+  }
+}
