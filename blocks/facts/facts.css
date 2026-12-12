@@ -1,0 +1,48 @@
+/* Stardust Live: version "Stardust block test" (2026-12-12) */
+.facts {
+  max-width: var(--max-width);
+  margin: 0px auto;
+  padding: 0 var(--spacing-gutter);
+  font-family: var(--body-font-family);
+}
+
+.facts .facts-list {
+  list-style: none;
+  margin: 0px;
+  padding: 0px;
+  border-top: 1px solid var(--color-border);
+}
+
+.facts .facts-item {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) 3fr;
+  gap: var(--spacing-lg);
+  align-items: baseline;
+  padding: var(--spacing-lg) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.facts .facts-label {
+  margin: 0px;
+  font-size: 12px;
+  line-height: 14.52px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+.facts .facts-line {
+  margin: 0px;
+  font-size: var(--body);
+  line-height: 24px;
+  color: var(--color-fg);
+}
+
+@media (width < 760px) {
+  .facts .facts-item {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) 0;
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "facts",
+  "title": "Facts",
+  "anatomy": [
+    {
+      "part": "list",
+      "selector": ".facts .facts-list",
+      "description": "The ruled column: a hairline above and below every fact."
+    },
+    {
+      "part": "item",
+      "selector": ".facts .facts-item",
+      "description": "One fact, one authored row: label beside its line (stacked under 760px). Three rows recommended."
+    },
+    {
+      "part": "label",
+      "selector": ".facts .facts-label",
+      "description": "Short caps label in dim text."
+    },
+    {
+      "part": "line",
+      "selector": ".facts .facts-line",
+      "description": "One plain sentence in body text."
+    }
+  ],
+  "properties": [
+    {
+      "name": "label",
+      "type": "text",
+      "required": true,
+      "description": "First cell of each row: a word or two, sentence case; shown in caps.",
+      "part": "label"
+    },
+    {
+      "name": "line",
+      "type": "richtext",
+      "required": true,
+      "description": "Second cell of each row: one short declarative sentence.",
+      "part": "line"
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}
