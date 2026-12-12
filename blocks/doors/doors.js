@@ -56,7 +56,7 @@ function door(cell, k) {
   return card;
 }
 
-export default async function decorate(block) {
+async function decorate(block) {
   const section = block.closest('.section');
   if (section) {
     section.classList.add('sec', 'ways', 'band-light');
@@ -73,4 +73,51 @@ export default async function decorate(block) {
   const cells = [...block.querySelectorAll(':scope > div > div')];
   const plans = el('div', 'plans', cells.map(door));
   block.replaceChildren(el('div', 'container', head, plans));
+}
+
+/* Stardust Live: version "Stardust look test" (2026-12-12): changes made on the decorated block, replayed after it is decorated */
+const SL_OPS = [
+  {
+    "op": "script",
+    "script": 0
+  }
+];
+
+/* the version's behaviours, run once after the first block of the name is decorated */
+const SL_SCRIPTS = [
+function (block, PATCH_ID) {
+  var __id = PATCH_ID; window.__smPatches = window.__smPatches || {}; window.__smPatches[__id] = window.__smPatches[__id] || {};
+  (function () { document.querySelectorAll('.doors.stacked-test').forEach(function (b) { b.dataset.slLook = 'stacked-test'; }); })()
+},
+];
+function slApply(block, ops, name) {
+  const q = (s) => [...block.querySelectorAll(s)];
+  const frag = (html) => { const t = document.createElement('template'); t.innerHTML = String(html || '').trim(); return t.content; };
+  const place = (ref, pos, nodes) => {
+    if (pos === 'afterbegin') ref.prepend(...nodes);
+    else if (pos === 'beforebegin') ref.before(...nodes);
+    else if (pos === 'afterend') ref.after(...nodes);
+    else ref.append(...nodes);
+  };
+  const nth = () => [...document.querySelectorAll(`main .${name}`)].indexOf(block);
+  ops.forEach((o) => {
+    if (o.only && !block.matches(o.only)) return;
+    if (o.nth != null && nth() !== o.nth) return;
+    try {
+      if (o.op === 'attr') q(o.target).forEach((el) => { Object.entries(o.set || {}).forEach(([k, v]) => el.setAttribute(k, v)); (o.remove || []).forEach((k) => el.removeAttribute(k)); });
+      else if (o.op === 'content') q(o.target).slice(0, 1).forEach((el) => {
+        if (o.index != null) { const tn = el.childNodes[o.index]; if (!tn || tn.nodeType !== 3) return; if (o.html != null) { tn.after(frag(o.html)); tn.nodeValue = ''; } else tn.nodeValue = o.text ?? ''; return; }
+        if (o.viewBox) el.setAttribute('viewBox', o.viewBox); el.innerHTML = o.html ?? '';
+      });
+      else if (o.op === 'insert') q(o.parent || o.target).slice(0, 1).forEach((p) => place(p, o.position, [...frag(o.html).childNodes]));
+      else if (o.op === 'move') { const ref = q(o.parent)[0]; if (ref) place(ref, o.position, q(o.target)); }
+      else if (o.op === 'click') q(o.target).slice(0, 1).forEach((el) => el.click());
+      else if (o.op === 'wrap') { const els = q(o.target); if (!els.length) return; const w = frag(o.html || '<div></div>').firstElementChild; els[0].before(w); const inner = (o.into && w.querySelector(o.into)) || w; inner.append(...els); }
+      else if (o.op === 'script') { const k = name + ':' + o.script; window.__slRan = window.__slRan || {}; if (!window.__slRan[k]) { window.__slRan[k] = 1; window.__slStop = window.__slStop || {}; SL_SCRIPTS[o.script](block, 'sl-' + name + '-' + o.script); } }
+    } catch (e) { /* a change that no longer fits the block is skipped */ }
+  });
+}
+export default async function decorateWithChanges(block) {
+  await decorate(block);
+  slApply(block, SL_OPS, "doors");
 }

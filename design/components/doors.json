@@ -109,6 +109,11 @@
   "looks": [
     {
       "name": "default"
+    },
+    {
+      "name": "stacked-test",
+      "class": "stacked-test",
+      "description": "A test look: the two doors stacked, each marked by its script."
     }
   ]
 }
