@@ -1,0 +1,36 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "questions",
+  "title": "Questions — answers that open in place",
+  "anatomy": [
+    {
+      "part": "item",
+      "selector": ".questions details"
+    },
+    {
+      "part": "question",
+      "selector": ".questions summary"
+    },
+    {
+      "part": "answer",
+      "selector": ".questions .questions-answer"
+    }
+  ],
+  "properties": [
+    {
+      "name": "question",
+      "type": "text",
+      "part": "question"
+    },
+    {
+      "name": "answer",
+      "type": "richtext",
+      "part": "answer"
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}
