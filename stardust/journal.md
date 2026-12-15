@@ -97,3 +97,26 @@ See `skills/stardust/reference/journal-format.md` for entry format.
 **Next:** review the branch preview; merge the PR to go live; Cloudflare caches code for 4 h.
 
 ---
+
+## 2026-12-15T20:15:27Z — deploy — nebula redesign published (origin live; CDN purge pending)
+
+**Prompt:** Go live with the revised copy draft, repoint the og image URL, proceed.
+
+**Decisions:**
+- Published `/drafts/nebula-copy` content as the home page; share image is the 1.0.0 nebula picture at 1200×630; `/og/stardust.jpg` redirects to it.
+- Anchors jump instead of smooth-scrolling; the story takes scroll jumps at once.
+- No impeccable mentions on the page (owner: a soft dependency surfaced by the agent).
+
+**Artifacts touched:**
+- main (PR 1 merged), DA `/index`, `/redirects.json`, DA media `media/og/stardust-nebula.jpg` — published
+- content/index.html, content/redirects.json, stardust/backups/ — updated / created
+
+**Findings worth flagging:**
+- Cloudflare serves a mix of old and new objects until each expires (4 h) or the zone is purged; the agent has no purge access.
+
+**Open questions:**
+- Structural proposals from the copy audit (third route, the other skills, release line, requirements row) are not built.
+
+**Next:** purge the Cloudflare cache, then check stardust.style in a browser.
+
+---
