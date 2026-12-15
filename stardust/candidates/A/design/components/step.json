@@ -1,0 +1,108 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "step",
+  "title": "Step — one chapter step",
+  "anatomy": [
+    {
+      "part": "name",
+      "selector": ".step-name",
+      "description": "h3; also picks the mock template (scripts/stardust.js MOCKS)."
+    },
+    {
+      "part": "command",
+      "selector": ".step-head .cmd"
+    },
+    {
+      "part": "tagline",
+      "selector": ".step-title"
+    },
+    {
+      "part": "body",
+      "selector": ".step-copy .lede"
+    },
+    {
+      "part": "mock",
+      "selector": ".window",
+      "description": "Product-UI mock filled with the authored mock lines."
+    },
+    {
+      "part": "list",
+      "selector": ".plain-list"
+    },
+    {
+      "part": "cta",
+      "selector": ".step-cta",
+      "description": "Secondary button with the GitHub icon."
+    }
+  ],
+  "properties": [
+    {
+      "name": "name",
+      "type": "select",
+      "part": "name",
+      "description": "h3; keys the mock.",
+      "required": true,
+      "options": [
+        "Extract",
+        "Direct",
+        "Prototype",
+        "Replica",
+        "Deploy",
+        "Rollout"
+      ]
+    },
+    {
+      "name": "command",
+      "type": "text",
+      "part": "command",
+      "description": "Paragraph holding <code>.",
+      "required": true
+    },
+    {
+      "name": "tagline",
+      "type": "text",
+      "part": "tagline",
+      "description": "h4."
+    },
+    {
+      "name": "body",
+      "type": "richtext",
+      "part": "body"
+    },
+    {
+      "name": "mock-lines",
+      "type": "list",
+      "part": "mock",
+      "description": "One paragraph per mock line, in the mock’s order.",
+      "of": [
+        {
+          "name": "line",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "list",
+      "part": "list",
+      "description": "What this step does.",
+      "of": [
+        {
+          "name": "item",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "cta",
+      "type": "link",
+      "part": "cta",
+      "description": "<em><a> “Read … on GitHub”."
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

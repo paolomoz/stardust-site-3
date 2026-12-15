@@ -8,3 +8,6 @@ test/*
 sync-block-collection.sh
 stardust/*
 tools/*
+design/*
+DESIGN.md
+PRODUCT.md

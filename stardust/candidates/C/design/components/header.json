@@ -1,0 +1,69 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "header",
+  "title": "Header — site navigation",
+  "anatomy": [
+    {
+      "part": "brand",
+      "selector": ".nav .brand",
+      "description": "Brand link with the colour mark."
+    },
+    {
+      "part": "links",
+      "selector": ".nav-links",
+      "description": "In-page section links."
+    },
+    {
+      "part": "github",
+      "selector": ".nav-gh"
+    },
+    {
+      "part": "install",
+      "selector": ".nav-btn",
+      "description": "Primary install CTA."
+    }
+  ],
+  "properties": [
+    {
+      "name": "brand",
+      "type": "link",
+      "part": "brand",
+      "description": "/nav section 1.",
+      "required": true
+    },
+    {
+      "name": "links",
+      "type": "list",
+      "part": "links",
+      "description": "/nav section 2: a <ul> of links.",
+      "of": [
+        {
+          "name": "link",
+          "type": "link"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "type": "link",
+      "part": "github",
+      "description": "/nav section 3, first link."
+    },
+    {
+      "name": "install",
+      "type": "link",
+      "part": "install",
+      "description": "/nav section 3, second link."
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ],
+  "related": {
+    "uses": [
+      "fragment"
+    ]
+  }
+}

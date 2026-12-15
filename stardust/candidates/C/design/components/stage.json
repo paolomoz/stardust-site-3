@@ -1,0 +1,65 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "stage",
+  "title": "Stage — the hero story",
+  "anatomy": [
+    {
+      "part": "story",
+      "selector": ".story-canvas",
+      "description": "One 2D canvas behind the hero: the dust (squares and hairline page fragments), the old page drawn where the demo sits, its fragments, and the star. Presentational, aria-hidden."
+    },
+    {
+      "part": "headline",
+      "selector": ".display",
+      "description": "The page h1, left of the copy row."
+    },
+    {
+      "part": "lede",
+      "selector": ".hero-lede",
+      "description": "Lede, right of the copy row: <strong> = gold accent verbs, <em> = gold-highlighted close."
+    },
+    {
+      "part": "seed",
+      "selector": ".hero-seed",
+      "description": "Today’s seed line; the md5 hash is generated at runtime."
+    },
+    {
+      "part": "demo",
+      "selector": ".demo",
+      "description": "Browser-framed demo of the six chapter mocks. The story ends on it: the fragments land on its measured parts and it starts running when they have landed."
+    }
+  ],
+  "properties": [
+    {
+      "name": "headline",
+      "type": "text",
+      "part": "headline",
+      "description": "The page h1.",
+      "required": true
+    },
+    {
+      "name": "lede",
+      "type": "richtext",
+      "part": "lede",
+      "description": "Line 1, <br>, <strong>accent verbs</strong>, <em>highlighted close</em>.",
+      "required": true
+    },
+    {
+      "name": "seed",
+      "type": "richtext",
+      "part": "seed",
+      "description": "<strong>seed</strong> then the tail text; the hash is inserted between."
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ],
+  "related": {
+    "uses": [
+      "chapter-intro",
+      "step"
+    ]
+  }
+}

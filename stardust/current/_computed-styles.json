@@ -1,0 +1,1908 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:extract",
+    "writtenAt": "2026-12-15T12:00:20.175Z",
+    "script": "style-census.mjs",
+    "readArtifacts": [
+      "https://stardust.style/"
+    ],
+    "widths": [
+      1440
+    ],
+    "userAgent": "browser-default",
+    "synthesizedInputs": [],
+    "failed": []
+  },
+  "pages": {
+    "https://stardust.style/": {
+      "1440": {
+        "title": "Stardust — Redesign the Web.",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "elements": {
+          "total": 1018,
+          "visible": 560
+        },
+        "occluders": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "Redesign the Web.",
+            "selector": "#redesign-the-web",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "72px",
+            "fontWeight": "500",
+            "lineHeight": "76px",
+            "letterSpacing": "-2.4px",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "h2",
+            "text": "Two ways in.",
+            "selector": "#two-ways-in",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "48px",
+            "fontWeight": "500",
+            "lineHeight": "56px",
+            "letterSpacing": "-1.08px",
+            "textTransform": "none",
+            "color": "rgb(8, 30, 61)"
+          },
+          {
+            "tag": "h3",
+            "text": "Redesign",
+            "selector": "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(1) > h3",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "500",
+            "lineHeight": "28px",
+            "letterSpacing": "-0.3px",
+            "textTransform": "none",
+            "color": "rgb(8, 30, 61)"
+          },
+          {
+            "tag": "h3",
+            "text": "Migrate as is",
+            "selector": "#migrate-as-is",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "500",
+            "lineHeight": "28px",
+            "letterSpacing": "-0.3px",
+            "textTransform": "none",
+            "color": "rgb(8, 30, 61)"
+          },
+          {
+            "tag": "h2",
+            "text": "Take a live site.Bring it back redesign…",
+            "selector": "#take-a-live-sitebring-it-back-redesigned",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "48px",
+            "fontWeight": "500",
+            "lineHeight": "56px",
+            "letterSpacing": "-1.08px",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "h3",
+            "text": "Extract",
+            "selector": "#extract",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "500",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.72px",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "h4",
+            "text": "Read the site you already have.",
+            "selector": "#read-the-site-you-already-have",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "500",
+            "lineHeight": "28px",
+            "letterSpacing": "-0.3px",
+            "textTransform": "none",
+            "color": "rgb(214, 222, 236)"
+          },
+          {
+            "tag": "h3",
+            "text": "Direct",
+            "selector": "#direct",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "500",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.72px",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "h4",
+            "text": "One sentence in. A direction out.",
+            "selector": "#one-sentence-in-a-direction-out",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "500",
+            "lineHeight": "28px",
+            "letterSpacing": "-0.3px",
+            "textTransform": "none",
+            "color": "rgb(214, 222, 236)"
+          },
+          {
+            "tag": "h3",
+            "text": "Prototype",
+            "selector": "#prototype",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "500",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.72px",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "h4",
+            "text": "Before and after, side by side.",
+            "selector": "#before-and-after-side-by-side",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "500",
+            "lineHeight": "28px",
+            "letterSpacing": "-0.3px",
+            "textTransform": "none",
+            "color": "rgb(214, 222, 236)"
+          },
+          {
+            "tag": "h2",
+            "text": "Frescopa,before and after.",
+            "selector": "#frescopabefore-and-after",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "48px",
+            "fontWeight": "500",
+            "lineHeight": "56px",
+            "letterSpacing": "-1.08px",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "h2",
+            "text": "Keep the design.Change the platform.",
+            "selector": "#keep-the-designchange-the-platform",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "48px",
+            "fontWeight": "500",
+            "lineHeight": "56px",
+            "letterSpacing": "-1.08px",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "h3",
+            "text": "Replica",
+            "selector": "#replica",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "500",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.72px",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "h4",
+            "text": "The site you have, rebuilt clean.",
+            "selector": "#the-site-you-have-rebuilt-clean",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "500",
+            "lineHeight": "28px",
+            "letterSpacing": "-0.3px",
+            "textTransform": "none",
+            "color": "rgb(214, 222, 236)"
+          },
+          {
+            "tag": "h3",
+            "text": "Deploy",
+            "selector": "#deploy",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "500",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.72px",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "h4",
+            "text": "One page into blocks.",
+            "selector": "#one-page-into-blocks",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "500",
+            "lineHeight": "28px",
+            "letterSpacing": "-0.3px",
+            "textTransform": "none",
+            "color": "rgb(214, 222, 236)"
+          },
+          {
+            "tag": "h3",
+            "text": "Rollout",
+            "selector": "#rollout",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "32px",
+            "fontWeight": "500",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.72px",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "h4",
+            "text": "The whole site, then the check.",
+            "selector": "#the-whole-site-then-the-check",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "20px",
+            "fontWeight": "500",
+            "lineHeight": "28px",
+            "letterSpacing": "-0.3px",
+            "textTransform": "none",
+            "color": "rgb(214, 222, 236)"
+          },
+          {
+            "tag": "h2",
+            "text": "Install it.Docs included.",
+            "selector": "#install-itdocs-included",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "48px",
+            "fontWeight": "500",
+            "lineHeight": "56px",
+            "letterSpacing": "-1.08px",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          }
+        ],
+        "text": [
+          {
+            "tag": "p",
+            "text": "Takes a website & brings it back,redesi…",
+            "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > p",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "22px",
+            "fontWeight": "400",
+            "lineHeight": "30px",
+            "letterSpacing": "-0.2px",
+            "textTransform": "none",
+            "color": "rgb(169, 187, 214)"
+          },
+          {
+            "tag": "li",
+            "text": "ExtractRead the site you already have.",
+            "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(2)",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "li",
+            "text": "DirectOne sentence in. A direction out.",
+            "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(3)",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "li",
+            "text": "PrototypeBefore and after, side by side.",
+            "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(4)",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "li",
+            "text": "ReplicaThe site you have, rebuilt clean.",
+            "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(6)",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "li",
+            "text": "DeployOne page into blocks.",
+            "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(7)",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "li",
+            "text": "RolloutThe whole site, then the check.",
+            "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(8)",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "color": "rgb(244, 242, 236)"
+          },
+          {
+            "tag": "p",
+            "text": "Say what you want in a sentence and the…",
+            "selector": "#ways > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > p",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "18px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "-0.045px",
+            "textTransform": "none",
+            "color": "rgb(79, 94, 114)"
+          },
+          {
+            "tag": "p",
+            "text": "New design on the site you have.",
+            "selector": "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(2) > p",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "500",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "color": "rgb(8, 30, 61)"
+          },
+          {
+            "tag": "p",
+            "text": "extract → direct → prototype → migrate",
+            "selector": "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(3) > p",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "color": "rgb(8, 30, 61)"
+          },
+          {
+            "tag": "p",
+            "text": "/stardust:uplift <url>",
+            "selector": "div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(2) > p",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "color": "rgb(8, 30, 61)"
+          },
+          {
+            "tag": "p",
+            "text": "one URL, three pitch variants, one cine…",
+            "selector": "div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(3) > p",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "textTransform": "none",
+            "color": "rgb(79, 94, 114)"
+          }
+        ],
+        "buttons": [
+          {
+            "text": "Install Stardust",
+            "selector": "header > div > div > div > a:nth-of-type(3)",
+            "count": 2,
+            "backgroundColor": "rgb(244, 242, 236)",
+            "color": "rgb(8, 30, 61)",
+            "borderRadius": "8px",
+            "padding": "6px 12px",
+            "border": "0px none rgb(8, 30, 61)",
+            "borderColor": "rgb(8, 30, 61)",
+            "boxShadow": "none",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "textTransform": "none",
+            "letterSpacing": "normal",
+            "hover": {
+              "backgroundColor": "rgb(244, 242, 236)",
+              "color": "rgb(8, 30, 61)",
+              "borderColor": "rgb(8, 30, 61)",
+              "boxShadow": "none",
+              "changed": false
+            }
+          },
+          {
+            "text": "Read extract on GitHub",
+            "selector": "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(4) > p > a",
+            "count": 8,
+            "backgroundColor": "rgb(50, 68, 93)",
+            "color": "rgb(244, 242, 236)",
+            "borderRadius": "8px",
+            "padding": "6px 12px",
+            "border": "0px none rgb(244, 242, 236)",
+            "borderColor": "rgb(244, 242, 236)",
+            "boxShadow": "rgb(50, 68, 93) 0px 0px 0px 1px",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "textTransform": "none",
+            "letterSpacing": "normal",
+            "hover": {
+              "backgroundColor": "rgb(62, 80, 104)",
+              "color": "rgb(244, 242, 236)",
+              "borderColor": "rgb(244, 242, 236)",
+              "boxShadow": "rgb(50, 68, 93) 0px 0px 0px 1px",
+              "changed": true
+            }
+          }
+        ],
+        "links": [
+          {
+            "text": "RedesignNew design on the site you have…",
+            "selector": "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1)",
+            "count": 2,
+            "color": "rgb(8, 30, 61)",
+            "textDecoration": "none",
+            "fontWeight": "400",
+            "hover": {
+              "backgroundColor": "rgb(232, 230, 222)",
+              "color": "rgb(8, 30, 61)",
+              "borderColor": "rgb(8, 30, 61)",
+              "boxShadow": "none",
+              "changed": true
+            }
+          }
+        ],
+        "surfaces": [
+          {
+            "matched": "header",
+            "selector": "header",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 1440,
+              "h": 57
+            },
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(244, 242, 236)",
+            "padding": "0px",
+            "maxWidth": "none",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "position": "sticky",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px"
+          },
+          {
+            "matched": "nav",
+            "selector": "nav",
+            "rect": {
+              "x": 308,
+              "y": 10,
+              "w": 166,
+              "h": 36
+            },
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(244, 242, 236)",
+            "padding": "0px",
+            "maxWidth": "none",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "position": "static",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px"
+          },
+          {
+            "matched": "main",
+            "selector": "main",
+            "rect": {
+              "x": 0,
+              "y": 57,
+              "w": 1440,
+              "h": 8474
+            },
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(244, 242, 236)",
+            "padding": "0px",
+            "maxWidth": "none",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "position": "relative",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px"
+          },
+          {
+            "matched": "footer",
+            "selector": "footer",
+            "rect": {
+              "x": 0,
+              "y": 8531,
+              "w": 1440,
+              "h": 385
+            },
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(244, 242, 236)",
+            "padding": "0px",
+            "maxWidth": "none",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "position": "static",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px"
+          },
+          {
+            "matched": "main > *",
+            "selector": "main > div:nth-of-type(1)",
+            "rect": {
+              "x": 0,
+              "y": 57,
+              "w": 1440,
+              "h": 933
+            },
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(244, 242, 236)",
+            "padding": "88px 0px 0px",
+            "maxWidth": "none",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "position": "relative",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px"
+          },
+          {
+            "matched": "main > *",
+            "selector": "#ways",
+            "rect": {
+              "x": 0,
+              "y": 990,
+              "w": 1440,
+              "h": 733
+            },
+            "backgroundColor": "rgb(244, 242, 236)",
+            "color": "rgb(8, 30, 61)",
+            "padding": "88px 0px",
+            "maxWidth": "none",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "position": "relative",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px"
+          },
+          {
+            "matched": "main > *",
+            "selector": "#redesign",
+            "rect": {
+              "x": 0,
+              "y": 1723,
+              "w": 1440,
+              "h": 2447
+            },
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(244, 242, 236)",
+            "padding": "0px 0px 88px",
+            "maxWidth": "none",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "position": "relative",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px"
+          },
+          {
+            "matched": "main > *",
+            "selector": "main > div:nth-of-type(4)",
+            "rect": {
+              "x": 0,
+              "y": 4170,
+              "w": 1440,
+              "h": 714
+            },
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(244, 242, 236)",
+            "padding": "88px 0px",
+            "maxWidth": "none",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "position": "relative",
+            "fontFamily": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "fontSize": "16px"
+          }
+        ],
+        "radii": [
+          {
+            "value": "8px",
+            "count": 28,
+            "area": 169631,
+            "sources": [
+              "nav > a:nth-of-type(1)",
+              "nav > a:nth-of-type(2)",
+              "header > div > div > div > a:nth-of-type(2)"
+            ]
+          },
+          {
+            "value": "6px",
+            "count": 13,
+            "area": 543572,
+            "sources": [
+              "#redesign > div:nth-of-type(2) > div > div > figure",
+              "div > article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(3) > span",
+              "div > article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(3) > span"
+            ]
+          },
+          {
+            "value": "12px",
+            "count": 11,
+            "area": 458982,
+            "sources": [
+              "div:nth-of-type(4) > div > div > div > div:nth-of-type(2) > figure:nth-of-type(1) > picture > img",
+              "div:nth-of-type(4) > div > div > div > div:nth-of-type(2) > figure:nth-of-type(2) > picture > img",
+              "#migrate > div:nth-of-type(5) > div > div > article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)"
+            ]
+          },
+          {
+            "value": "2px",
+            "count": 10,
+            "area": 4977,
+            "sources": [
+              "div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1) > i",
+              "div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1) > span > i",
+              "div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1) > span > span > i:nth-of-type(1)"
+            ]
+          },
+          {
+            "value": "16px",
+            "count": 8,
+            "area": 2090173,
+            "sources": [
+              "main > div:nth-of-type(1) > div > div > div:nth-of-type(3)",
+              "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(2)",
+              "#redesign > div:nth-of-type(4) > div > div > article > div:nth-of-type(2)"
+            ]
+          },
+          {
+            "value": "3px",
+            "count": 8,
+            "area": 6204,
+            "sources": [
+              "div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(2) > span > i:nth-of-type(1)",
+              "div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(2) > span > i:nth-of-type(2)",
+              "div > div:nth-of-type(2) > a:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(1) > span > i:nth-of-type(1)"
+            ]
+          },
+          {
+            "value": "10px",
+            "count": 6,
+            "area": 91056,
+            "sources": [
+              "div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(2) > button",
+              "div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(3) > button",
+              "div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(4) > button"
+            ]
+          },
+          {
+            "value": "5px",
+            "count": 1,
+            "area": 3216,
+            "sources": [
+              "main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > p > em"
+            ]
+          }
+        ],
+        "shadows": [
+          {
+            "value": "rgb(211, 212, 212) 0px 0px 0px 1px inset",
+            "count": 8,
+            "sources": [
+              "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1)",
+              "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(6) > span",
+              "div > div > div > div:nth-of-type(2) > a:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(1)"
+            ]
+          },
+          {
+            "value": "rgb(36, 55, 82) 0px 0px 0px 1px, rgba(3, 12, 26, 0.6) 0px 24px 80px 0px",
+            "count": 8,
+            "sources": [
+              "main > div:nth-of-type(1) > div > div > div:nth-of-type(3)",
+              "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(2)",
+              "#redesign > div:nth-of-type(4) > div > div > article > div:nth-of-type(2)"
+            ]
+          },
+          {
+            "value": "rgb(50, 68, 93) 0px 0px 0px 1px",
+            "count": 8,
+            "sources": [
+              "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(4) > p > a",
+              "#redesign > div:nth-of-type(4) > div > div > article > div:nth-of-type(4) > p > a",
+              "#redesign > div:nth-of-type(5) > div > div > article > div:nth-of-type(4) > p > a"
+            ]
+          },
+          {
+            "value": "rgb(36, 55, 82) 0px 0px 0px 1px",
+            "count": 6,
+            "sources": [
+              "div:nth-of-type(4) > div > div > div > div:nth-of-type(2) > figure:nth-of-type(1) > picture > img",
+              "div:nth-of-type(4) > div > div > div > div:nth-of-type(2) > figure:nth-of-type(2) > picture > img",
+              "#migrate > div:nth-of-type(5) > div > div > article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)"
+            ]
+          },
+          {
+            "value": "rgb(247, 202, 110) 0px -1.5px 0px 0px inset",
+            "count": 1,
+            "sources": [
+              "div:nth-of-type(5) > div > div > article > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1) > b:nth-of-type(1)"
+            ]
+          },
+          {
+            "value": "rgb(75, 141, 248) 0px 0px 0px 1px inset",
+            "count": 1,
+            "sources": [
+              "div:nth-of-type(4) > div > div > article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)"
+            ]
+          }
+        ],
+        "gradients": [],
+        "bgColors": [
+          {
+            "value": "rgb(17, 38, 68)",
+            "count": 15,
+            "area": 2628115,
+            "sources": [
+              "main > div:nth-of-type(1) > div > div > div:nth-of-type(3)",
+              "#redesign > div:nth-of-type(2) > div > div > figure",
+              "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(2)"
+            ]
+          },
+          {
+            "value": "rgb(29, 49, 77)",
+            "count": 13,
+            "area": 191990,
+            "sources": [
+              "div:nth-of-type(4) > div > div > article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+              "div:nth-of-type(4) > div > div > article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+              "div:nth-of-type(4) > div > div > article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(3)"
+            ]
+          },
+          {
+            "value": "rgb(8, 30, 61)",
+            "count": 9,
+            "area": 29994380,
+            "sources": [
+              "",
+              "body",
+              "header > div > div"
+            ]
+          },
+          {
+            "value": "rgb(50, 68, 93)",
+            "count": 8,
+            "area": 48184,
+            "sources": [
+              "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(4) > p > a",
+              "#redesign > div:nth-of-type(4) > div > div > article > div:nth-of-type(4) > p > a",
+              "#redesign > div:nth-of-type(5) > div > div > article > div:nth-of-type(4) > p > a"
+            ]
+          },
+          {
+            "value": "rgb(247, 202, 110)",
+            "count": 6,
+            "area": 247528,
+            "sources": [
+              "main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > p > em",
+              "div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(2) > i:nth-of-type(1)",
+              "div > div:nth-of-type(2) > a:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(1) > span > i:nth-of-type(1)"
+            ]
+          },
+          {
+            "value": "rgb(232, 230, 222)",
+            "count": 5,
+            "area": 20072,
+            "sources": [
+              "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(6) > span",
+              "div > div:nth-of-type(2) > a:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(1) > span > i:nth-of-type(2)",
+              "div > div:nth-of-type(2) > a:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(1) > span > i:nth-of-type(3)"
+            ]
+          },
+          {
+            "value": "rgb(196, 196, 192)",
+            "count": 5,
+            "area": 1333,
+            "sources": [
+              "div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1) > i",
+              "div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1) > span > span > i:nth-of-type(1)",
+              "div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1) > span > span > i:nth-of-type(2)"
+            ]
+          },
+          {
+            "value": "rgb(244, 242, 236)",
+            "count": 3,
+            "area": 1062102,
+            "sources": [
+              "header > div > div > div > a:nth-of-type(3)",
+              "#ways",
+              "#install > div > div > div > div:nth-of-type(1) > div:nth-of-type(3) > p:nth-of-type(1) > a"
+            ]
+          },
+          {
+            "value": "rgb(250, 249, 245)",
+            "count": 3,
+            "area": 474161,
+            "sources": [
+              "#ways > div > div > div > div:nth-of-type(2)",
+              "div > div > div > div:nth-of-type(2) > a:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(1)",
+              "div > div > div > div:nth-of-type(2) > a:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(2) > span:nth-of-type(1)"
+            ]
+          },
+          {
+            "value": "color(srgb 0.0560784 0.139608 0.258431)",
+            "count": 2,
+            "area": 200640,
+            "sources": [
+              "main > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(1)",
+              "main > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol"
+            ]
+          },
+          {
+            "value": "rgb(226, 224, 216)",
+            "count": 1,
+            "area": 11352,
+            "sources": [
+              "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1)"
+            ]
+          },
+          {
+            "value": "rgb(204, 203, 198)",
+            "count": 1,
+            "area": 1299,
+            "sources": [
+              "div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1) > span > i"
+            ]
+          },
+          {
+            "value": "rgb(75, 141, 248)",
+            "count": 1,
+            "area": 981,
+            "sources": [
+              "div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(2) > span > i:nth-of-type(1)"
+            ]
+          },
+          {
+            "value": "rgba(244, 242, 236, 0.18)",
+            "count": 1,
+            "area": 981,
+            "sources": [
+              "div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(2) > span > i:nth-of-type(2)"
+            ]
+          },
+          {
+            "value": "rgba(244, 242, 236, 0.55)",
+            "count": 1,
+            "area": 237,
+            "sources": [
+              "div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(2) > i:nth-of-type(2)"
+            ]
+          }
+        ],
+        "textColors": [
+          {
+            "value": "rgb(244, 242, 236)",
+            "count": 58,
+            "sources": [
+              "header > div > div > div > a:nth-of-type(1) > span",
+              "#redesign-the-web",
+              "div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(2) > button > span:nth-of-type(1)"
+            ]
+          },
+          {
+            "value": "rgb(169, 187, 214)",
+            "count": 38,
+            "sources": [
+              "nav > a:nth-of-type(1)",
+              "nav > a:nth-of-type(2)",
+              "header > div > div > div > a:nth-of-type(2) > span"
+            ]
+          },
+          {
+            "value": "rgb(8, 30, 61)",
+            "count": 10,
+            "sources": [
+              "header > div > div > div > a:nth-of-type(3)",
+              "main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > p > em",
+              "#two-ways-in"
+            ]
+          },
+          {
+            "value": "rgb(29, 49, 77)",
+            "count": 8,
+            "sources": [
+              "footer > div > div > div > div:nth-of-type(2) > span:nth-of-type(1)",
+              "footer > div > div > div > div:nth-of-type(2) > span:nth-of-type(2)",
+              "footer > div > div > div > div:nth-of-type(2) > span:nth-of-type(3)"
+            ]
+          },
+          {
+            "value": "rgb(214, 222, 236)",
+            "count": 6,
+            "sources": [
+              "#read-the-site-you-already-have",
+              "#one-sentence-in-a-direction-out",
+              "#before-and-after-side-by-side"
+            ]
+          },
+          {
+            "value": "rgb(79, 94, 114)",
+            "count": 6,
+            "sources": [
+              "#ways > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > p",
+              "div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(3) > p > code",
+              "div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > p"
+            ]
+          },
+          {
+            "value": "rgb(138, 158, 190)",
+            "count": 5,
+            "sources": [
+              "div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(3) > button > span:nth-of-type(2)",
+              "div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(4) > button > span:nth-of-type(2)",
+              "div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(6) > button > span:nth-of-type(2)"
+            ]
+          },
+          {
+            "value": "rgb(251, 231, 190)",
+            "count": 3,
+            "sources": [
+              "#redesign > div:nth-of-type(2) > div > div > figure > blockquote > p",
+              "#migrate > div:nth-of-type(2) > div > div > figure > blockquote > p",
+              "#install > div > div > div > div:nth-of-type(2) > figure > blockquote > p"
+            ]
+          },
+          {
+            "value": "rgb(247, 202, 110)",
+            "count": 1,
+            "sources": [
+              "main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > p > strong"
+            ]
+          }
+        ],
+        "borderColors": [
+          {
+            "value": "rgb(36, 55, 82)",
+            "count": 59,
+            "sources": [
+              "header > div > div",
+              "main > div:nth-of-type(1)",
+              "main > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(1)"
+            ]
+          },
+          {
+            "value": "rgb(211, 212, 212)",
+            "count": 4,
+            "sources": [
+              "#ways > div > div > div > div:nth-of-type(2)",
+              "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(5)",
+              "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(2)"
+            ]
+          }
+        ],
+        "customProps": {
+          "--nav-height": {
+            "declared": "57px",
+            "computed": "57px"
+          },
+          "--page": {
+            "declared": "rgb(8, 30, 61)",
+            "computed": "rgb(8, 30, 61)"
+          },
+          "--fg": {
+            "declared": "rgb(244, 242, 236)",
+            "computed": "rgb(244, 242, 236)"
+          },
+          "--muted": {
+            "declared": "rgb(169, 187, 214)",
+            "computed": "rgb(169, 187, 214)"
+          },
+          "--dim": {
+            "declared": "rgb(138, 158, 190)",
+            "computed": "rgb(138, 158, 190)"
+          },
+          "--display-muted": {
+            "declared": "rgb(214, 222, 236)",
+            "computed": "rgb(214, 222, 236)"
+          },
+          "--s1": {
+            "declared": "rgb(17, 38, 68)",
+            "computed": "rgb(17, 38, 68)"
+          },
+          "--s2": {
+            "declared": "rgb(29, 49, 77)",
+            "computed": "rgb(29, 49, 77)"
+          },
+          "--border": {
+            "declared": "rgb(36, 55, 82)",
+            "computed": "rgb(36, 55, 82)"
+          },
+          "--accent": {
+            "declared": "rgb(247, 202, 110)",
+            "computed": "rgb(247, 202, 110)"
+          },
+          "--blue": {
+            "declared": "rgb(75, 141, 248)",
+            "computed": "rgb(75, 141, 248)"
+          },
+          "--btn2": {
+            "declared": "rgb(50, 68, 93)",
+            "computed": "rgb(50, 68, 93)"
+          },
+          "--font": {
+            "declared": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "computed": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
+          },
+          "--container": {
+            "declared": "1088px",
+            "computed": "1088px"
+          },
+          "--px": {
+            "declared": "16px",
+            "computed": "16px"
+          },
+          "--sec": {
+            "declared": "64px",
+            "computed": "88px"
+          },
+          "--r": {
+            "declared": "8px",
+            "computed": "8px"
+          },
+          "--r-panel": {
+            "declared": "12px",
+            "computed": "12px"
+          },
+          "--r-win": {
+            "declared": "16px",
+            "computed": "16px"
+          }
+        },
+        "fonts": [
+          {
+            "family": "interVariable Fallback",
+            "weight": "normal",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "caveat-fallback",
+            "weight": "normal",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "interVariable",
+            "weight": "100 900",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Caveat",
+            "weight": "500",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "Caveat",
+            "weight": "600",
+            "style": "normal",
+            "status": "unloaded"
+          }
+        ],
+        "logoCandidates": [],
+        "iconFont": null,
+        "consent": {
+          "dismissed": null
+        },
+        "finalUrl": "https://stardust.style/"
+      }
+    }
+  },
+  "aggregate": {
+    "counts": {
+      "pages": 1,
+      "widths": [
+        1440
+      ],
+      "measurements": 1
+    },
+    "colors": [
+      {
+        "hex": "#f4f2ec",
+        "values": [
+          "rgb(244, 242, 236)",
+          "rgb(250, 249, 245)"
+        ],
+        "weight": 85,
+        "bgArea": 1536263,
+        "by": {
+          "text": 58,
+          "button-text": 8,
+          "background": 6,
+          "button-background": 2,
+          "heading": 11
+        },
+        "roles": [
+          "surface",
+          "text",
+          "secondary",
+          "heading"
+        ],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "header > div > div > div > a:nth-of-type(1) > span",
+            "prop": "text"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(4) > p > a",
+            "prop": "button-text"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "header > div > div > div > a:nth-of-type(3)",
+            "prop": "background"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "#ways > div > div > div > div:nth-of-type(2)",
+            "prop": "background"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "header > div > div > div > a:nth-of-type(3)",
+            "prop": "button-background"
+          }
+        ]
+      },
+      {
+        "hex": "#243752",
+        "values": [
+          "rgb(36, 55, 82)",
+          "rgb(29, 49, 77)"
+        ],
+        "weight": 80,
+        "bgArea": 191990,
+        "by": {
+          "border": 59,
+          "background": 13,
+          "text": 8
+        },
+        "roles": [
+          "border"
+        ],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "header > div > div",
+            "prop": "border"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "div:nth-of-type(4) > div > div > article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "prop": "background"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "footer > div > div > div > div:nth-of-type(2) > span:nth-of-type(1)",
+            "prop": "text"
+          }
+        ]
+      },
+      {
+        "hex": "#112644",
+        "values": [
+          "rgb(17, 38, 68)",
+          "rgb(8, 30, 61)",
+          "color(srgb 0.0560784 0.139608 0.258431)"
+        ],
+        "weight": 43,
+        "bgArea": 32823135,
+        "by": {
+          "background": 26,
+          "text": 10,
+          "button-text": 2,
+          "link": 2,
+          "heading": 3
+        },
+        "roles": [
+          "background"
+        ],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3)",
+            "prop": "background"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "header > div > div > div > a:nth-of-type(3)",
+            "prop": "text"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": null,
+            "prop": "background"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(1)",
+            "prop": "background"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "header > div > div > div > a:nth-of-type(3)",
+            "prop": "button-text"
+          }
+        ]
+      },
+      {
+        "hex": "#32445d",
+        "values": [
+          "rgb(50, 68, 93)"
+        ],
+        "weight": 16,
+        "bgArea": 48184,
+        "by": {
+          "background": 8,
+          "button-background": 8
+        },
+        "roles": [
+          "primary"
+        ],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(4) > p > a",
+            "prop": "background"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(4) > p > a",
+            "prop": "button-background"
+          }
+        ]
+      },
+      {
+        "hex": "#a9bbd6",
+        "values": [
+          "rgb(169, 187, 214)"
+        ],
+        "weight": 38,
+        "by": {
+          "text": 38
+        },
+        "roles": [],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "nav > a:nth-of-type(1)",
+            "prop": "text"
+          }
+        ]
+      },
+      {
+        "hex": "#d6deec",
+        "values": [
+          "rgb(214, 222, 236)"
+        ],
+        "weight": 12,
+        "by": {
+          "text": 6,
+          "heading": 6
+        },
+        "roles": [],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "#read-the-site-you-already-have",
+            "prop": "text"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "#before-and-after-side-by-side",
+            "prop": "heading"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "#one-page-into-blocks",
+            "prop": "heading"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "#one-sentence-in-a-direction-out",
+            "prop": "heading"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "#read-the-site-you-already-have",
+            "prop": "heading"
+          }
+        ]
+      },
+      {
+        "hex": "#f7ca6e",
+        "values": [
+          "rgb(247, 202, 110)"
+        ],
+        "weight": 7,
+        "bgArea": 247528,
+        "by": {
+          "background": 6,
+          "text": 1
+        },
+        "roles": [],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > p > em",
+            "prop": "background"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > p > strong",
+            "prop": "text"
+          }
+        ]
+      },
+      {
+        "hex": "#4f5e72",
+        "values": [
+          "rgb(79, 94, 114)"
+        ],
+        "weight": 6,
+        "by": {
+          "text": 6
+        },
+        "roles": [],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "#ways > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > p",
+            "prop": "text"
+          }
+        ]
+      },
+      {
+        "hex": "#c4c4c0",
+        "values": [
+          "rgb(196, 196, 192)",
+          "rgb(204, 203, 198)"
+        ],
+        "weight": 6,
+        "bgArea": 2632,
+        "by": {
+          "background": 6
+        },
+        "roles": [],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1) > i",
+            "prop": "background"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1) > span > i",
+            "prop": "background"
+          }
+        ]
+      },
+      {
+        "hex": "#e8e6de",
+        "values": [
+          "rgb(232, 230, 222)",
+          "rgb(226, 224, 216)"
+        ],
+        "weight": 6,
+        "bgArea": 31424,
+        "by": {
+          "background": 6
+        },
+        "roles": [],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(6) > span",
+            "prop": "background"
+          },
+          {
+            "url": "https://stardust.style/",
+            "selector": "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1)",
+            "prop": "background"
+          }
+        ]
+      },
+      {
+        "hex": "#8a9ebe",
+        "values": [
+          "rgb(138, 158, 190)"
+        ],
+        "weight": 5,
+        "by": {
+          "text": 5
+        },
+        "roles": [],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(3) > button > span:nth-of-type(2)",
+            "prop": "text"
+          }
+        ]
+      },
+      {
+        "hex": "#d3d4d4",
+        "values": [
+          "rgb(211, 212, 212)"
+        ],
+        "weight": 4,
+        "by": {
+          "border": 4
+        },
+        "roles": [],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "#ways > div > div > div > div:nth-of-type(2)",
+            "prop": "border"
+          }
+        ]
+      },
+      {
+        "hex": "#fbe7be",
+        "values": [
+          "rgb(251, 231, 190)"
+        ],
+        "weight": 3,
+        "by": {
+          "text": 3
+        },
+        "roles": [],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "#redesign > div:nth-of-type(2) > div > div > figure > blockquote > p",
+            "prop": "text"
+          }
+        ]
+      },
+      {
+        "hex": "#4b8df8",
+        "values": [
+          "rgb(75, 141, 248)"
+        ],
+        "weight": 1,
+        "bgArea": 981,
+        "by": {
+          "background": 1
+        },
+        "roles": [],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(2) > span > i:nth-of-type(1)",
+            "prop": "background"
+          }
+        ]
+      },
+      {
+        "hex": "#f4f2ec2e",
+        "values": [
+          "rgba(244, 242, 236, 0.18)"
+        ],
+        "weight": 1,
+        "bgArea": 981,
+        "by": {
+          "background": 1
+        },
+        "roles": [],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(2) > span > i:nth-of-type(2)",
+            "prop": "background"
+          }
+        ]
+      },
+      {
+        "hex": "#f4f2ec8c",
+        "values": [
+          "rgba(244, 242, 236, 0.55)"
+        ],
+        "weight": 1,
+        "bgArea": 237,
+        "by": {
+          "background": 1
+        },
+        "roles": [],
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(2) > i:nth-of-type(2)",
+            "prop": "background"
+          }
+        ]
+      }
+    ],
+    "type": {
+      "families": [
+        {
+          "family": "interVariable",
+          "count": 42,
+          "headings": 20,
+          "text": 12,
+          "buttons": 10
+        }
+      ],
+      "headingFamily": "interVariable",
+      "bodyFamily": "interVariable",
+      "sizes": [
+        {
+          "px": 72,
+          "count": 1,
+          "headings": 1,
+          "text": 0,
+          "buttons": 0
+        },
+        {
+          "px": 48,
+          "count": 5,
+          "headings": 5,
+          "text": 0,
+          "buttons": 0
+        },
+        {
+          "px": 32,
+          "count": 6,
+          "headings": 6,
+          "text": 0,
+          "buttons": 0
+        },
+        {
+          "px": 22,
+          "count": 1,
+          "headings": 0,
+          "text": 1,
+          "buttons": 0
+        },
+        {
+          "px": 20,
+          "count": 8,
+          "headings": 8,
+          "text": 0,
+          "buttons": 0
+        },
+        {
+          "px": 18,
+          "count": 1,
+          "headings": 0,
+          "text": 1,
+          "buttons": 0
+        },
+        {
+          "px": 16,
+          "count": 9,
+          "headings": 0,
+          "text": 9,
+          "buttons": 0
+        },
+        {
+          "px": 14,
+          "count": 11,
+          "headings": 0,
+          "text": 1,
+          "buttons": 10
+        }
+      ],
+      "weights": [
+        {
+          "weight": "500",
+          "count": 31,
+          "headings": 20,
+          "text": 1,
+          "buttons": 10
+        },
+        {
+          "weight": "400",
+          "count": 11,
+          "headings": 0,
+          "text": 11,
+          "buttons": 0
+        }
+      ],
+      "levels": {
+        "h1": {
+          "fontSize": 72,
+          "fontWeight": "500",
+          "count": 1,
+          "score": 90
+        },
+        "h2": {
+          "fontSize": 48,
+          "fontWeight": "500",
+          "count": 5,
+          "score": 134.16
+        },
+        "h3": {
+          "fontSize": 32,
+          "fontWeight": "500",
+          "count": 6,
+          "score": 97.98
+        },
+        "h4": {
+          "fontSize": 20,
+          "fontWeight": "500",
+          "count": 6,
+          "score": 61.24
+        }
+      }
+    },
+    "motifs": {
+      "radius": {
+        "mode": "8px",
+        "areaMode": "16px",
+        "pill": null,
+        "values": [
+          {
+            "value": "8px",
+            "count": 28,
+            "area": 169631,
+            "sources": [
+              {
+                "url": "https://stardust.style/",
+                "selector": "nav > a:nth-of-type(1)"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "nav > a:nth-of-type(2)"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "header > div > div > div > a:nth-of-type(2)"
+              }
+            ]
+          },
+          {
+            "value": "6px",
+            "count": 13,
+            "area": 543572,
+            "sources": [
+              {
+                "url": "https://stardust.style/",
+                "selector": "#redesign > div:nth-of-type(2) > div > div > figure"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(3) > span"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "div > article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(3) > span"
+              }
+            ]
+          },
+          {
+            "value": "12px",
+            "count": 11,
+            "area": 458982,
+            "sources": [
+              {
+                "url": "https://stardust.style/",
+                "selector": "div:nth-of-type(4) > div > div > div > div:nth-of-type(2) > figure:nth-of-type(1) > picture > img"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "div:nth-of-type(4) > div > div > div > div:nth-of-type(2) > figure:nth-of-type(2) > picture > img"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "#migrate > div:nth-of-type(5) > div > div > article > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)"
+              }
+            ]
+          },
+          {
+            "value": "2px",
+            "count": 10,
+            "area": 4977,
+            "sources": [
+              {
+                "url": "https://stardust.style/",
+                "selector": "div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1) > i"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1) > span > i"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1) > span > span > i:nth-of-type(1)"
+              }
+            ]
+          },
+          {
+            "value": "16px",
+            "count": 8,
+            "area": 2090173,
+            "sources": [
+              {
+                "url": "https://stardust.style/",
+                "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3)"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(2)"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "#redesign > div:nth-of-type(4) > div > div > article > div:nth-of-type(2)"
+              }
+            ]
+          },
+          {
+            "value": "3px",
+            "count": 8,
+            "area": 6204,
+            "sources": [
+              {
+                "url": "https://stardust.style/",
+                "selector": "div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(2) > span > i:nth-of-type(1)"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(2) > span > i:nth-of-type(2)"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "div > div:nth-of-type(2) > a:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(1) > span > i:nth-of-type(1)"
+              }
+            ]
+          },
+          {
+            "value": "10px",
+            "count": 6,
+            "area": 91056,
+            "sources": [
+              {
+                "url": "https://stardust.style/",
+                "selector": "div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(2) > button"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(3) > button"
+              },
+              {
+                "url": "https://stardust.style/",
+                "selector": "div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(4) > button"
+              }
+            ]
+          },
+          {
+            "value": "5px",
+            "count": 1,
+            "area": 3216,
+            "sources": [
+              {
+                "url": "https://stardust.style/",
+                "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > p > em"
+              }
+            ]
+          }
+        ]
+      },
+      "shadows": [
+        {
+          "value": "rgb(211, 212, 212) 0px 0px 0px 1px inset",
+          "count": 8,
+          "sources": [
+            {
+              "url": "https://stardust.style/",
+              "selector": "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1)"
+            },
+            {
+              "url": "https://stardust.style/",
+              "selector": "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(6) > span"
+            },
+            {
+              "url": "https://stardust.style/",
+              "selector": "div > div > div > div:nth-of-type(2) > a:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(1)"
+            }
+          ]
+        },
+        {
+          "value": "rgb(36, 55, 82) 0px 0px 0px 1px, rgba(3, 12, 26, 0.6) 0px 24px 80px 0px",
+          "count": 8,
+          "sources": [
+            {
+              "url": "https://stardust.style/",
+              "selector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3)"
+            },
+            {
+              "url": "https://stardust.style/",
+              "selector": "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(2)"
+            },
+            {
+              "url": "https://stardust.style/",
+              "selector": "#redesign > div:nth-of-type(4) > div > div > article > div:nth-of-type(2)"
+            }
+          ]
+        },
+        {
+          "value": "rgb(50, 68, 93) 0px 0px 0px 1px",
+          "count": 8,
+          "sources": [
+            {
+              "url": "https://stardust.style/",
+              "selector": "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(4) > p > a"
+            },
+            {
+              "url": "https://stardust.style/",
+              "selector": "#redesign > div:nth-of-type(4) > div > div > article > div:nth-of-type(4) > p > a"
+            },
+            {
+              "url": "https://stardust.style/",
+              "selector": "#redesign > div:nth-of-type(5) > div > div > article > div:nth-of-type(4) > p > a"
+            }
+          ]
+        }
+      ],
+      "gradients": []
+    },
+    "hover": [
+      {
+        "kind": "button",
+        "from": {
+          "backgroundColor": "rgb(50, 68, 93)"
+        },
+        "to": {
+          "backgroundColor": "rgb(62, 80, 104)"
+        },
+        "count": 1,
+        "sources": [
+          {
+            "url": "https://stardust.style/",
+            "selector": "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(4) > p > a"
+          }
+        ]
+      }
+    ],
+    "logo": {
+      "source": "none",
+      "url": null,
+      "selector": null
+    },
+    "iconFont": null
+  }
+}

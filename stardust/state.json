@@ -1,4 +1,63 @@
 {
-  "flow": "reskin",
-  "site": { "originUrl": "https://stardust.style" }
+  "_provenance": {
+    "writtenBy": "stardust:prototype",
+    "writtenAt": "2026-12-15T14:55:30.883Z",
+    "stardustVersion": "0.55.0"
+  },
+  "site": {
+    "originUrl": "https://stardust.style",
+    "deployUrl": null,
+    "extractedAt": "2026-12-15T11:59:02.127Z",
+    "pageCap": 5,
+    "totalDiscovered": 1,
+    "crawled": 1
+  },
+  "direction": {
+    "resolvedAt": "2026-12-15T12:41:54Z",
+    "phrase": "the ne palette is fine, but I also want to find new design directions — follow your 1 2 3 steps with A B C directions",
+    "directionFile": "stardust/direction.md",
+    "iaFidelity": "reimagined",
+    "variantMode": "role-differentiated",
+    "variants": [
+      "A",
+      "B",
+      "C"
+    ],
+    "selectedVariant": "C"
+  },
+  "flow": "redesign",
+  "flowChosenAt": "2026-12-15T12:10:46.174Z",
+  "flowSource": "user-phrase",
+  "pages": [
+    {
+      "slug": "index",
+      "url": "https://stardust.style/",
+      "title": "Stardust — Redesign the Web.",
+      "status": "approved",
+      "history": [
+        {
+          "status": "extracted",
+          "at": "2026-12-15T11:59:02.127Z"
+        },
+        {
+          "status": "directed",
+          "at": "2026-12-15T12:10:46Z"
+        },
+        {
+          "status": "prototyped",
+          "at": "2026-12-15T12:26:53Z"
+        },
+        {
+          "status": "approved",
+          "at": "2026-12-15T14:55:30.883Z",
+          "variant": "C"
+        }
+      ],
+      "stale": false,
+      "staleReason": null,
+      "currentStatePath": "stardust/current/pages/index.json",
+      "prototypePath": "stardust/prototypes/index-C-proposed.html",
+      "migratedPath": null
+    }
+  ]
 }

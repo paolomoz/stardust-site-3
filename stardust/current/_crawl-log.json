@@ -1,0 +1,49 @@
+{
+  "discovery": {
+    "fetchTechnique": "chrome",
+    "count": 1,
+    "selection": "discovered",
+    "max": 5,
+    "concurrency": 4
+  },
+  "consent": {
+    "method": "auto"
+  },
+  "favicon": {
+    "url": "https://stardust.style/favicon.svg",
+    "file": "assets/favicon.svg"
+  },
+  "crawl": {
+    "failures": [],
+    "degraded": [],
+    "pageTimeoutMs": 60000
+  },
+  "captureGaps": {
+    "roots": [],
+    "detail": "uncaptured first-level targets: none (no locale root captured)"
+  },
+  "runs": [
+    {
+      "at": "2026-12-15T11:59:02.165Z",
+      "discovery": {
+        "fetchTechnique": "chrome",
+        "count": 1,
+        "selection": "discovered",
+        "max": 5,
+        "concurrency": 4
+      },
+      "crawl": {
+        "failures": [],
+        "degraded": [],
+        "pageTimeoutMs": 60000
+      }
+    }
+  ],
+  "visionCheck": [
+    {
+      "slug": "index",
+      "verdict": "ok",
+      "notes": "whole page read through index-thumb.png (240px wide, rows 0-8862 of 8916) plus index-thumb-8862.png (last 54 rows); rendered page, no consent wall or shell; hero headline 'Redesign the Web.' and the demo panel below it match the record; dark navy ground with one light section ('Two ways in.') and gold divider bands is consistent with the captured custom properties; cssBackgrounds: [] is believable (the only photography is the two Frescopa <img> captures); header wordmark 'stardust' visible"
+    }
+  ]
+}

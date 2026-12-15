@@ -1,0 +1,75 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "stage",
+  "title": "Stage — the hero story",
+  "anatomy": [
+    {
+      "part": "story",
+      "selector": ".story-canvas",
+      "description": "One 2D canvas behind the hero: the dust (squares and hairline page fragments), the old page as a mosaic of squares in the demo’s own rectangle, the star, and the same squares coming back as the demo window. Presentational, aria-hidden."
+    },
+    {
+      "part": "copy",
+      "selector": ".story-copy",
+      "description": "The headline row: the headline left, the statement right."
+    },
+    {
+      "part": "headline",
+      "selector": ".display",
+      "description": "The page h1, left of the copy row."
+    },
+    {
+      "part": "statement",
+      "selector": ".story-say",
+      "description": "Lede and seed line as one element with two places: set on the veiled old page (.is-over, placed by the story) for the first half of the story, beside the headline for the second half and in every fallback."
+    },
+    {
+      "part": "lede",
+      "selector": ".hero-lede",
+      "description": "Lede: <strong> = gold accent verbs, <em> = gold-highlighted close."
+    },
+    {
+      "part": "seed",
+      "selector": ".hero-seed",
+      "description": "Today’s seed line; the md5 hash is generated at runtime."
+    },
+    {
+      "part": "demo",
+      "selector": ".story-demo .demo",
+      "description": "Browser-framed demo of the six chapter mocks, cloned from the step blocks. The story ends on it: the squares land as its window and it starts running when they have landed."
+    }
+  ],
+  "properties": [
+    {
+      "name": "headline",
+      "type": "text",
+      "part": "headline",
+      "description": "The page h1.",
+      "required": true
+    },
+    {
+      "name": "lede",
+      "type": "richtext",
+      "part": "lede",
+      "description": "Line 1, <br>, <strong>accent verbs</strong>, <em>highlighted close</em>.",
+      "required": true
+    },
+    {
+      "name": "seed",
+      "type": "richtext",
+      "part": "seed",
+      "description": "<strong>seed</strong> then the tail text; the hash is inserted between."
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ],
+  "related": {
+    "uses": [
+      "chapter-intro",
+      "step"
+    ]
+  }
+}

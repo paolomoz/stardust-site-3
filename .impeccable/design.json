@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T14:57:26.062Z",
+  "title": "stardust.style",
+  "generatedFrom": "design/tokens (design-tokens.mjs sidecar)",
+  "extensions": {
+    "colorMeta": {
+      "void": {
+        "role": "background",
+        "displayName": "Void — deep space, the ground of the page. A violet-leaning near-black, never #000."
+      },
+      "starlight": {
+        "role": "text-primary",
+        "displayName": "Starlight — the warm white of the picture's wordmark; primary text."
+      },
+      "gold": {
+        "role": "accent",
+        "displayName": "Star gold — the newborn star. The one light source: accent, chapter bands, success."
+      },
+      "ion": {
+        "role": "secondary",
+        "displayName": "Ion teal — the nebula's ionised gas; second lane in diagrams, running states."
+      },
+      "violet": {
+        "role": "decorative",
+        "displayName": "Nebula violet — the far clouds; decorative and third data lane only."
+      },
+      "halo": {
+        "role": "decorative",
+        "displayName": "Halo — pale gold around the star; decorative tint."
+      },
+      "ember": {
+        "role": "decorative",
+        "displayName": "Ember — the copper of the dust lanes; decorative, handwritten ink."
+      },
+      "dust": {
+        "role": "text-secondary",
+        "displayName": "Dust — warm grey; secondary text."
+      },
+      "ash": {
+        "role": "text-tertiary",
+        "displayName": "Ash — tertiary text, captions."
+      },
+      "pale": {
+        "role": "text-display-muted",
+        "displayName": "Pale — muted display text (step subtitles)."
+      },
+      "umbra": {
+        "role": "surface",
+        "displayName": "Umbra — first raised step: windows, quote paper, hover grounds."
+      },
+      "penumbra": {
+        "role": "surface-raised",
+        "displayName": "Penumbra — second raised step: chips, nodes, inputs."
+      },
+      "rule": {
+        "role": "border",
+        "displayName": "Rule — hairlines."
+      },
+      "steel": {
+        "role": "button-secondary",
+        "displayName": "Steel — secondary button ground."
+      },
+      "steel-light": {
+        "role": "button-secondary-hover",
+        "displayName": "Steel light — secondary button hover."
+      },
+      "starlight-bright": {
+        "role": "button-primary-hover",
+        "displayName": "Bright starlight — primary button hover."
+      },
+      "lane-dust": {
+        "role": "band-text-secondary",
+        "displayName": "Lane dust — secondary text on the dust-lane band."
+      },
+      "lane-rule": {
+        "role": "band-border",
+        "displayName": "Lane rule — hairlines on the dust-lane band."
+      },
+      "lane-deep": {
+        "role": "band-surface",
+        "displayName": "Lane deep — recessed surface on the dust-lane band."
+      },
+      "lane": {
+        "role": "band-surface-raised",
+        "displayName": "Dust lane — the warm umber band, the page's one change of ground."
+      },
+      "primary": {},
+      "secondary": {},
+      "bg": {},
+      "fg": {},
+      "accent": {},
+      "muted": {},
+      "dim": {},
+      "display-muted": {},
+      "surface": {},
+      "surface-raised": {},
+      "border": {},
+      "button-secondary": {},
+      "button-secondary-hover": {},
+      "button-hover": {},
+      "band-ink": {},
+      "band-ink-muted": {},
+      "band-line": {},
+      "band-tint": {},
+      "band-paper": {}
+    },
+    "typographyMeta": {},
+    "shadows": [
+      {
+        "name": "shadow-window",
+        "value": "0 0 0 1px rgb(45, 41, 54), 0 24px 80px rgba(0, 0, 0, 0.6)"
+      }
+    ],
+    "motion": [
+      {
+        "name": "motion-ease-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out for the quiet entrances after the story (fork lines, route drawings)."
+      },
+      {
+        "name": "motion-enter-duration",
+        "value": "700ms",
+        "purpose": "Duration of a quiet entrance after the story."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "760px"
+      },
+      {
+        "name": "lg",
+        "value": "960px"
+      }
+    ]
+  }
+}

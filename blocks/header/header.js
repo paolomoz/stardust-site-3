@@ -1,8 +1,6 @@
 /**
- * header — site chrome (v3 prototype `header.nav`), template-slotted from the authored /nav
- * document's three sections: 1. brand link · 2. <ul> of section links
- * · 3. GitHub link, install CTA.
- * Behaviour: in-page anchors scroll natively (CSS scroll-behavior); no menus.
+ * header — site navigation from the authored /nav document.
+ * Contract: design/components/header.json (rules and authoring rows: header.md).
  * @ew-exempt <p> nav wrappers — the anchors move into the chrome bar
  *   (chrome; the link labels stay editable)
  */

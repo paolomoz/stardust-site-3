@@ -1,27 +1,14 @@
 /**
- * stage — the hero: headline, lede, today's seed, the star nebula, and the demo browser that plays
- * the six chapter mocks as one stardust run (v3 prototype, stardust/reskin/pages/index-v3.html).
- * Decode tier: template-slotted (deploy SKILL.md #95) — authored elements are MOVED into the
- * prototype's hero DOM; the demo is presentational (built from clones of the step blocks).
- *
- * Authoring rows:
- *   1. <h1> — the page headline
- *   2. <p> lede — line 1, <br>, <strong>accent verbs</strong>, <em>highlighted close</em>
- *   3. <p><strong>seed</strong> tail text</p> — the md5 hash is inserted between at runtime
- *
- * Generated text (runtime values, allowlisted): the seed hash `md5("brand" · <today>) → <hash> ·`
- * and the Direct mock's date. The demo's step names, taglines, commands and mock lines are
- * presentational clones of the step blocks' authored text (EW4: instrumentation stripped).
+ * stage — the hero story: headline, lede + seed (one statement with two places), the story canvas
+ * and the demo browser the story ends on.
+ * Contract: design/components/stage.json (rules and authoring rows: stage.md).
  * @ew-exempt <p> demo clones — presentational copies of the step blocks' authored lines
  */
 import {
   ICONS, MOCKS, el, html, seedHash, todayISO, stripInstrumentation,
 } from '../../scripts/stardust.js';
-import mountNebula from './nebula.js';
+import mountStory from './story.js';
 
-const NEB_PALETTE = {
-  page: '#081e3d', navy: '#0f2c55', glow: '#1d3d68', gold: '#f7ca6e', text: '#f4f2ec', coral: '#ed6f4c',
-};
 const wrap = (node, cls) => el('div', cls, node);
 
 /** Build the demo from the page's (not yet decorated) chapter-intro + step blocks. */
@@ -80,12 +67,18 @@ function buildDemo(main) {
   return demo;
 }
 
-/** The prototype's sequencer: type the command, play the active mock, advance. */
+/**
+ * The prototype's sequencer: type the command, play the active mock, advance. While the hero
+ * story plays (html.story-on) the demo rests on its first chapter; it starts running when the
+ * story lands (`story:land`), goes back to rest when the story is scrubbed back (`story:lift`),
+ * and runs on its own when there is no story (`story:off`).
+ * Returns the two halves of the stage-area lock, for the story to bracket its measurements.
+ */
 function runDemo(demo) {
   const stages = [...demo.querySelectorAll('.dstage')];
   const btns = [...demo.querySelectorAll('.dnav')];
   const addr = demo.querySelector('.addr-t');
-  if (!stages.length) return;
+  if (!stages.length) return {};
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DUR = 4600;
   let cur = 0; let timer = 0; let visible = false; let started = false;
@@ -147,7 +140,8 @@ function runDemo(demo) {
     }, DUR);
   };
   btns.forEach((b, k) => b.addEventListener('click', () => go(k)));
-  if (!reduced) demo.classList.add('auto');
+  let held = document.documentElement.classList.contains('story-on');
+  if (!reduced && !held) demo.classList.add('auto');
 
   // Only the playing stage keeps its mock mounted (AI readability: hidden presentational clones
   // add words). All mocks stay mounted until the brand font has loaded, so the stage area's
@@ -157,13 +151,18 @@ function runDemo(demo) {
   const box = demo.querySelector('.dstages');
   const mocks = stages.map((st) => st.firstElementChild);
   let locked = false;
-  const lock = () => {
+  let settled = false; // the brand font has loaded (or timed out): the stage area may be locked
+  const open = () => {
     stages.forEach((st, k) => { if (!st.firstElementChild) st.append(mocks[k]); });
     box.style.minHeight = '';
+  };
+  const close = () => {
+    if (!settled) return; // every mock stays mounted until the font is in
     box.style.minHeight = `${box.getBoundingClientRect().height}px`;
     stages.forEach((st, k) => { if (k !== cur) st.replaceChildren(); });
     locked = true;
   };
+  const lock = () => { open(); close(); };
   const mount = (n) => { if (!stages[n].firstElementChild) stages[n].append(mocks[n]); };
   const release = () => {
     if (!locked) return;
@@ -187,6 +186,7 @@ function runDemo(demo) {
       if (!en.isIntersecting) return;
       io.disconnect();
       fontsSettled.then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+        settled = true;
         lock();
         resolve();
       })));
@@ -201,7 +201,7 @@ function runDemo(demo) {
   demo.addEventListener('stage:go', (e) => { mount(e.detail); release(); });
   new IntersectionObserver(([en]) => {
     visible = en.isIntersecting;
-    if (reduced) return;
+    if (reduced || held) return;
     if (visible && !started) {
       started = true;
       ready.then(() => { if (visible) go(0); }); // autoplay only once the stage area is locked
@@ -212,6 +212,39 @@ function runDemo(demo) {
       clearLive();
     }
   }, { threshold: 0.25 }).observe(demo);
+
+  // the hero story hands the demo over and takes it back
+  const rest = () => {
+    clearTimeout(timer); clearLive(); cur = 0;
+    mount(0);
+    stages.forEach((st, k) => { st.classList.toggle('on', k === 0); st.classList.remove('play'); });
+    btns.forEach((b, k) => { b.classList.toggle('on', k === 0); b.classList.remove('past'); b.setAttribute('aria-pressed', String(k === 0)); });
+    demo.classList.remove('auto', 'done');
+    addr.textContent = stages[0].dataset.cmd;
+    release();
+  };
+  demo.addEventListener('story:land', () => {
+    held = false;
+    if (reduced) return;
+    started = true;
+    // eslint-disable-next-line no-void
+    void demo.offsetWidth;
+    demo.classList.add('auto');
+    clearTimeout(timer);
+    timer = setTimeout(() => visible && go(1), DUR);
+  });
+  demo.addEventListener('story:lift', () => { held = true; rest(); });
+  demo.addEventListener('story:off', () => {
+    if (!held) return;
+    held = false;
+    if (reduced) return;
+    demo.classList.add('auto');
+    if (visible) {
+      started = true;
+      ready.then(() => { if (visible && !held) go(0); });
+    }
+  });
+  return { open, close };
 }
 
 export default async function decorate(block) {
@@ -220,24 +253,51 @@ export default async function decorate(block) {
   const seed = ps.find((p) => /^\s*seed\b/i.test(p.textContent) && p.querySelector('strong'));
   const lede = ps.find((p) => p !== seed);
 
-  const section = block.closest('.section');
-  if (section) section.classList.add('hero');
+  // the story is on only where it can play: motion allowed, 760px wide and 660px tall at least
+  // (the story module then checks that the whole stage fits, and switches it off when it does not)
+  const root = document.documentElement;
+  const canvas = html('<canvas class="story-canvas" aria-hidden="true"></canvas>');
+  const story = !matchMedia('(prefers-reduced-motion: reduce)').matches
+    && window.innerWidth >= 760 && window.innerHeight >= 660 && !!canvas.getContext;
+  root.classList.toggle('story-on', story);
 
-  const inner = el('div', 'container hero-inner');
-  if (lede) inner.append(wrap(lede, 'lede hero-lede'));
+  const section = block.closest('.section');
+  if (section) section.classList.add('hero', 'story');
+
+  // headline left; lede + seed are one statement with two places: on the old page, and beside
+  // the headline
+  const say = el('div', 'story-say');
+  if (lede) say.append(wrap(lede, 'lede hero-lede'));
   if (seed) {
     // runtime value: today's hash after the authored "seed" label
     const hash = el('span', 'hash', `md5("brand" · ${todayISO()}) → ${seedHash('brand')} ·`);
     seed.querySelector('strong').after(' ', hash);
-    inner.append(wrap(seed, 'hero-seed'));
+    say.append(wrap(seed, 'hero-seed'));
   }
-  if (h1) inner.append(wrap(h1, 'display'));
+  const copy = el('div', 'container story-copy', h1 ? wrap(h1, 'display') : null, say);
 
-  const nebula = html('<div class="hero-nebula" aria-hidden="true"><canvas></canvas></div>');
   const main = block.closest('main') || document;
   const demo = buildDemo(main);
-  block.replaceChildren(nebula, inner, demo);
+  block.classList.add('story-stage');
+  block.replaceChildren(canvas, copy, el('div', 'container story-demo', demo));
 
-  mountNebula(nebula, NEB_PALETTE);
-  runDemo(demo);
+  const hooks = runDemo(demo);
+  // The story measures the stage, so it starts once the section is displayed (the runtime shows a
+  // section when its blocks have loaded): in the frame of the section's first paint, so the
+  // headline, the old page of squares and the statement on it arrive together, before the fonts.
+  // If it throws, the finished hero stays and the demo runs.
+  const start = () => {
+    if (!block.isConnected) return;
+    if (!block.offsetWidth) { requestAnimationFrame(start); return; }
+    try {
+      mountStory(section || block.parentElement, hooks);
+    } catch (err) {
+      root.classList.remove('story-on');
+      block.classList.add('is-landed');
+      demo.dispatchEvent(new Event('story:off'));
+      // eslint-disable-next-line no-console
+      console.error('stage: the hero story failed', err);
+    }
+  };
+  requestAnimationFrame(start);
 }

@@ -1,0 +1,72 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:prototype (variant B)",
+    "writtenAt": "2026-12-15T14:10:00Z",
+    "variant": "B",
+    "stardustVersion": "0.55.0",
+    "readArtifacts": [
+      "stardust/direction.json",
+      "stardust/direction.md",
+      "design/",
+      "stardust/prototypes/index-proposed.html",
+      "stardust/current/assets/logo.svg",
+      "/Users/paolo/stardust/source/151226-v1-announce/out/4-nebula.png"
+    ]
+  },
+  "divergence": {
+    "font_deck": {
+      "name": "Jost (display capitals) + interVariable (body, UI) + system mono (code)",
+      "picked_by": "anchor-reference: the geometric capitals of the wordmark in 4-nebula.png; chosen by rendering Jost, Syncopate, League Spartan and Kumbh Sans on the real headline and section headings",
+      "notes": "Jost is a variable family (wght 100-900), self-hosted as two subset files under stardust/prototypes/assets/fonts/ (jost-latin.woff2, jost-latin-ext.woff2). Used at weight 500, uppercase, +0.02em, for display roles only. Picked over Syncopate (wider and louder than 'precise, calm'), League Spartan (tighter, less classical proportions) and Kumbh Sans (close to the banned uniform-width geometric sans). Futura lineage matches the picture's wordmark: circular O/D/U, pointed W, narrow E/S."
+    },
+    "amplifiedTrait": "the pixel-star mark: squares on a grid, four straight rays of three squares and four diagonal squares around one core (stardust/current/assets/logo.svg, the favicon, and the star in 4-nebula.png)",
+    "anti_toolbox_hits": [
+      {
+        "move": "Dark ground + warm light text + one saturated accent",
+        "justification": "Inherited unchanged from the settled direction: the palette is sampled from the owner's own deep-space release picture and the live site was already night-dark with gold. Variant B changes no colour value."
+      },
+      {
+        "move": "Visible grid / lattice behind a hero (blueprint or graph-paper look)",
+        "justification": "The lattice is the module the mark itself is drawn on, made visible only as 2px dust squares at cell corners: it is the picture's nebula reduced to square pixels, as the brief asks, and it is the grid the star's squares actually sit on. Hero only, cleared under content, no ruled graph paper."
+      },
+      {
+        "move": "All-caps geometric display type on a product site",
+        "justification": "The capitals are the brand's own: the release picture sets STARDUST in geometric capitals, and the footer already carried a giant wordmark. Limited to display roles; body, UI and code are unchanged, and the content stays sentence case in the source."
+      },
+      {
+        "move": "Oversized logo as hero",
+        "justification": "The mark is not placed as a picture: its straight rays are the gutters of the hero's two-by-two layout and its pitch is the page module, so the product demo sits inside the mark rather than under it. The product still plays in the first viewport."
+      }
+    ],
+    "off_toolbox_moves": [
+      "The star's rays as layout gutters: a four-quadrant hero (headline; lede and seed; command and chapters; the chapter's mock) divided by gold squares instead of rules, the rays continuing to the grid edges as hairlines.",
+      "One module for everything: the cell of the page grid, the pitch of the star, the height of the gold chapter band and of each list cell, and the line-height of the headline are the same 88px square.",
+      "The demo without a window: the six-chapter run is laid directly on the grid, command line and chapter list on one side of the vertical ray, what the chapter writes on the other.",
+      "The ray as a small sign: a short row of squares stepping up in opacity marks a sequence (four squares for the redesign route's four steps, three for the migration's three, three on the chapter band).",
+      "The headline's full stop is a gold square.",
+      "Routes as rows of cells, not side-by-side cards; a step as a 5 + 5 + 3 row of cells with the capture leading."
+    ],
+    "notes": "Palette, copy and product mocks are pinned to variant A. Partial prototype: header, hero, two-ways-in, redesign chapter intro + Extract step, minimal footer."
+  },
+  "motion": {
+    "register": "arrival",
+    "registerRationale": "One authored moment: on load the star assembles from its core outward in five steps (core, inner ray squares, diagonals, middle, tips) and the two axis hairlines extend from it; about 1.7s, once, exponential ease-out. With prefers-reduced-motion the finished star is shown. The six-chapter demo that follows is product playback inherited from variant A (it is the product working), not a second decorative moment; under reduced motion it does not autoplay and the chapters stay clickable."
+  },
+  "iaPriorities": [
+    {
+      "signal": "commercial-conversion (install)",
+      "evidence": "pages/index.json — header CTA 'Install Stardust', #install section with 'Copy install'",
+      "preserveAs": "first-viewport (header CTA) + closing section",
+      "scope": "site-wide",
+      "mutability": "movable"
+    },
+    {
+      "signal": "audience-routing (two routes)",
+      "evidence": "pages/index.json — 'Two ways in.' doors: Redesign / Migrate as is",
+      "preserveAs": "second section, directly after the hero",
+      "scope": "page",
+      "mutability": "movable"
+    }
+  ],
+  "capOverrides": []
+}

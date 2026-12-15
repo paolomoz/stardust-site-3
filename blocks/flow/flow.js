@@ -1,8 +1,6 @@
 /**
- * flow — the migrate pipeline (v3 prototype `ol.flow`): stops joined by drawn arrows.
- * Decode tier: reconstructive — one authored row per stop.
- *
- * Authoring rows: one per stop — <p><strong>Stop name</strong> caption</p>
+ * flow — the migrate pipeline: stops joined by drawn arrows.
+ * Contract: design/components/flow.json (rules and authoring rows: flow.md).
  */
 import { ICONS, el, html } from '../../scripts/stardust.js';
 

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "footer",
+  "title": "Footer — site footer and wordmark",
+  "anatomy": [
+    {
+      "part": "brand",
+      "selector": ".foot-brand",
+      "description": "Brand link and two gold lines."
+    },
+    {
+      "part": "column",
+      "selector": ".foot-col",
+      "repeats": true,
+      "description": "A heading and its links."
+    },
+    {
+      "part": "seed",
+      "selector": ".seedline",
+      "description": "Generated md5 seed line."
+    },
+    {
+      "part": "wordmark",
+      "selector": ".foot-big",
+      "description": "The wordmark; each letter lights up in a palette colour on hover."
+    }
+  ],
+  "properties": [
+    {
+      "name": "brand",
+      "type": "richtext",
+      "part": "brand",
+      "description": "/footer section 1: brand link + two lines.",
+      "required": true
+    },
+    {
+      "name": "stardust-links",
+      "type": "richtext",
+      "part": "column",
+      "description": "/footer section 2."
+    },
+    {
+      "name": "source-links",
+      "type": "richtext",
+      "part": "column",
+      "description": "/footer section 3."
+    },
+    {
+      "name": "seed-heading",
+      "type": "text",
+      "part": "seed",
+      "description": "/footer section 4."
+    },
+    {
+      "name": "wordmark",
+      "type": "text",
+      "part": "wordmark",
+      "description": "/footer section 5."
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ],
+  "related": {
+    "uses": [
+      "fragment"
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:prototype (variant C candidate)",
+    "writtenAt": "2026-12-15T14:00:00Z",
+    "stardustVersion": "0.55.0",
+    "readArtifacts": [
+      "stardust/direction.json",
+      "stardust/direction.md",
+      "design/",
+      "stardust/prototypes/index-proposed.html",
+      "/Users/paolo/stardust/source/151226-v1-announce/out/4-nebula.png"
+    ]
+  },
+  "variant": "C",
+  "name": "collapse",
+  "declaration": "This variant amplifies the hero's promise and its moving parts (\"Takes a website & brings it back\": the dust and the old-page to new-page drawings) in service of the product principle \"show the run\".",
+  "divergence": {
+    "toolkit_version": "v1.0 (stardust v2)",
+    "mode": "variant of the settled direction: palette, type and copy pinned to variant A; hero layout, the 'Two ways in' layout and motion move",
+    "font_deck": {
+      "name": "brand-inherited",
+      "picked_by": "pinned by the brief (interVariable, system mono, Caveat as in variant A)",
+      "notes": "No new family, no new axis recipe."
+    },
+    "palette": {
+      "source": "variant A tokens, values unchanged",
+      "picked_by": "pinned by the brief"
+    },
+    "amplifiedTrait": "The hero's promise and its moving parts: 'Takes a website & brings it back, redesigned, fixed, migrated', the nebula dust made of page fragments, and the A-to-B old-page/new-page drawings. The page performs the sentence: an old page comes apart, falls into the star, and comes back as the product's own demo window.",
+    "anti_toolbox_count": 3,
+    "anti_toolbox_hits": [
+      {
+        "move": "Dark mode editorial palette family (near-black ground + warm light text + one saturated accent)",
+        "justification": "Inherited from the settled direction: the palette is sampled from the owner's Stardust 1.0.0 release picture and the live site was already night-dark with a gold accent. Variant C does not touch a colour value."
+      },
+      {
+        "move": "Pinned scroll-driven hero (scrollytelling)",
+        "justification": "The release picture is literally this scene: fragments of old web pages spiralling into a star shaped like the mark. Stardust's product is a run with a before and an after, and PRODUCT.md's principle is 'show the run'; tying the run to the reader's own scroll lets them scrub it both ways. Bounded to one stage, three viewport heights, no scroll-speed hijack, and it ends on the working demo."
+      },
+      {
+        "move": "Particle field behind a hero",
+        "justification": "Captured signature (the site's hero nebula canvas). Here it stops being atmosphere: the particles are the squares of the mark and hairline page fragments, and they are the material the story moves. No glow, no gradient wash, no blur: variant C drops variant A's colour washes entirely."
+      }
+    ],
+    "off_toolbox_moves": [
+      "Same rectangle, two pages: the old page is drawn in the exact box the demo window lands in, so the before and the after are one object and the end of the story is the finished hero with nothing to tidy away.",
+      "Fragments are measured, not decorative: each old-page piece (nav strip, links, image placeholders, buttons, text lines) is paired with a real part of the demo window (browser bar, address field, step list, swatches, type sample, tags) and lands on its measured position.",
+      "The star leaves the stage by shrinking into the address bar's own mark: the brand mark is what the run is typed into.",
+      "'Two ways in.' as a fork: one old page (A) drawn once, two hairlines out, two B drawings (a new design; the same design on a new base), replacing the two-card grid."
+    ],
+    "audit_adjustments": [
+      {
+        "from": "variant A",
+        "to": "removed",
+        "move": "WebGL nebula with violet/teal/ember colour washes",
+        "reason": "the story needs flat void behind it; the washes read as gradient blobs once things move over them"
+      },
+      {
+        "from": "draft",
+        "to": "removed",
+        "move": "travel-colour fills on large fragments",
+        "reason": "read as coloured slabs; fragments stay hairline until they are small, then become squares"
+      },
+      {
+        "from": "draft",
+        "to": "changed",
+        "move": "window chrome flying in as separate pieces",
+        "reason": "read as a glitch; the window now unfolds from the star as one object and only its contents fly"
+      }
+    ],
+    "references_used": [
+      {
+        "ref": "4-nebula.png",
+        "kind": "user-provided image",
+        "path": "/Users/paolo/stardust/source/151226-v1-announce/out/4-nebula.png"
+      }
+    ],
+    "notes": "Partial prototype (a first screen and a half) for a side-by-side with variants A and B."
+  },
+  "motion": {
+    "register": "collapse",
+    "registerRationale": "Bespoke, derived per motion-registers.md § Extension rule, because none of the five fits: arrival is hero-photo parallax plus per-section entrances, kinetic-display is typographic, live-systems is ambient data, editorial refuses a pinned set piece, kinetic-grid is tile choreography. 'collapse' has one signature move (a pinned stage whose scroll progress scrubs old page -> fragments -> star -> product window, on a 2D canvas), one supporting move (the fork lines of 'Two ways in.' wipe in once), and refuses everything else: no per-section entrances, no parallax, no count-ups, no marquees, no letter reveals, no smooth-scroll library. Stack: CSS + one rAF loop + IntersectionObserver. Nearest catalogue register: arrival (one hero gesture, quiet page after)."
+  },
+  "iaPriorities": [
+    {
+      "signal": "commercial-conversion (install)",
+      "evidence": "pages/index.json — header CTA 'Install Stardust', #install section with 'Copy install'",
+      "preserveAs": "first-viewport (header CTA) + closing section",
+      "scope": "site-wide",
+      "mutability": "movable"
+    },
+    {
+      "signal": "audience-routing (two routes)",
+      "evidence": "pages/index.json — 'Two ways in.' doors: Redesign / Migrate as is",
+      "preserveAs": "second section, directly after the hero",
+      "scope": "page",
+      "mutability": "movable"
+    }
+  ],
+  "capOverrides": []
+}

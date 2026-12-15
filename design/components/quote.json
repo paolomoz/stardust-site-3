@@ -1,0 +1,35 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "quote",
+  "title": "Quote — notebook-page pull quote",
+  "anatomy": [
+    {
+      "part": "quote",
+      "selector": "figure.quote blockquote",
+      "description": "Handwritten (Caveat) on ruled lines."
+    },
+    {
+      "part": "attribution",
+      "selector": "figure.quote figcaption",
+      "description": "With the stardust mark."
+    }
+  ],
+  "properties": [
+    {
+      "name": "quote",
+      "type": "text",
+      "part": "quote",
+      "required": true
+    },
+    {
+      "name": "attribution",
+      "type": "text",
+      "part": "attribution"
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "flow",
+  "title": "Flow — the migrate pipeline",
+  "anatomy": [
+    {
+      "part": "stop",
+      "selector": ".flow li",
+      "repeats": true,
+      "description": "A stop; drawn arrows join consecutive stops."
+    }
+  ],
+  "properties": [
+    {
+      "name": "stops",
+      "type": "list",
+      "part": "stop",
+      "description": "One row per stop: <strong>name</strong> caption.",
+      "required": true,
+      "of": [
+        {
+          "name": "name",
+          "type": "text",
+          "part": "stop"
+        },
+        {
+          "name": "caption",
+          "type": "text",
+          "part": "stop"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

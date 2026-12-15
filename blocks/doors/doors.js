@@ -1,39 +1,19 @@
 /**
- * doors — "Two ways in." (v3 prototype `section.sec.ways.band-light`): a cream band with the
- * section head and two whole-card links, each with an A→B drawing per use case.
- * Decode tier: reconstructive (one authored row per door). The section head is DEFAULT CONTENT
- * (D1) reabsorbed into the band's container at decorate time (EW8: its nodes are moved).
- *
- * Authoring rows: one per door, one cell:
- *   <h3> name · <p> sub-line · <p><code>route</code></p> · <p>A</p> · <p>B</p>
- *   · [<p>Shortcut</p> · <p><code>command</code></p> · <p> note</p>] · <p><a href>action</a></p>
- * The card is a link to the authored action's href; the inner anchor is unwrapped (EW6).
+ * doors — "Two ways in." as a fork: one old page (A), two hairlines, one whole-row link per route.
+ * Contract: design/components/doors.json (rules and authoring rows: doors.md).
+ * @ew-exempt <p> the "A" letter of every door after the first — metadata: the old page is drawn
+ *   once for both routes, with the first door's letter
  */
-import { ICONS, el, html } from '../../scripts/stardust.js';
+import {
+  el, html, oldPage, newPage,
+} from '../../scripts/stardust.js';
 
 const wrap = (node, cls) => (node ? el('div', cls, node) : null);
-const slot = (tag, cls, node) => el(tag, cls, node);
 
-function ab(migrate, a, b) {
-  if (migrate) {
-    const page = (lbl) => {
-      const pg = html('<span class="ab-pg pg-same"><i class="s-title"></i><span class="s-tiles"><i></i><i></i><i></i></span></span>');
-      pg.append(slot('b', null, lbl));
-      return pg;
-    };
-    return el(
-      'div',
-      'ab ab-migrate',
-      el('span', 'ab-col', page(a), html('<span class="base base-old" aria-hidden="true"><i></i><i></i><i></i></span>')),
-      html(ICONS.arrow),
-      el('span', 'ab-col', page(b), html('<span class="base base-edge" aria-hidden="true"><i></i><i></i><i></i><i></i></span>')),
-    );
-  }
-  const old = html('<span class="ab-pg pg-old"><i class="o-nav"></i><span class="o-body"><i class="o-side"></i><span class="o-txt"><i></i><i></i><i></i><i></i></span></span></span>');
-  old.append(slot('b', null, a));
-  const neu = html('<span class="ab-pg pg-new"><i class="n-title"></i><i class="n-sub"></i><span class="n-cards"><i></i><i></i></span></span>');
-  neu.append(slot('b', null, b));
-  return el('div', 'ab ab-redesign', old, html(ICONS.arrow), neu);
+function drawing(cls, ...parts) {
+  const ab = el('div', `ab ${cls}`, ...parts);
+  ab.setAttribute('aria-hidden', 'true');
+  return ab;
 }
 
 function door(cell, k) {
@@ -48,25 +28,29 @@ function door(cell, k) {
   const cmd = ps.find((p) => p !== flow && p.querySelector('code'));
   const note = rest.find((p) => p !== label && !p.querySelector('code'));
   const link = action.querySelector('a');
-  const card = el('a', `plan${k ? ' plan-2' : ''}`);
-  card.href = link.href;
-  link.replaceWith(...link.childNodes); // EW6: the action's paragraph survives inside the card link
-  const migrate = /#migrate$/.test(card.href);
-  card.append(
-    wrap(name, 'plan-name'),
-    wrap(sub, 'plan-sub'),
-    wrap(flow, 'plan-flow'),
-    ab(migrate, a, b),
-    label || cmd || note ? el('div', 'plan-extra', wrap(label, 'label'), wrap(cmd, 'cmd'), wrap(note, 'note')) : null,
+  const route = el('a', `route${k ? ' plan-2' : ''}`);
+  route.href = link.href;
+  link.replaceWith(...link.childNodes); // EW6: the action's paragraph survives inside the row link
+  const migrate = /#migrate$/.test(route.href);
+  route.append(
+    drawing(migrate ? 'ab-migrate' : 'ab-redesign', newPage(migrate, b)),
+    el(
+      'div',
+      'route-body',
+      wrap(name, 'plan-name'),
+      wrap(sub, 'plan-sub'),
+      wrap(flow, 'plan-flow'),
+      label || cmd || note ? el('div', 'plan-extra', wrap(label, 'label'), wrap(cmd, 'cmd'), wrap(note, 'note')) : null,
+    ),
     el('div', 'plan-action', el('span', 'btn-like', action)),
   );
-  return card;
+  return { route, a };
 }
 
 export default async function decorate(block) {
   const section = block.closest('.section');
   if (section) {
-    section.classList.add('sec', 'ways', 'band-light');
+    section.classList.add('sec', 'ways', 'band-light', 'fork');
     section.id = 'ways';
   }
   const headWrap = block.parentElement?.previousElementSibling;
@@ -77,7 +61,20 @@ export default async function decorate(block) {
     head.append(wrap(h2, 'h2'), wrap(lede, 'lede'));
     headWrap.remove();
   }
-  const cells = [...block.querySelectorAll(':scope > div > div')];
-  const plans = el('div', 'plans', cells.map(door));
-  block.replaceChildren(el('div', 'container', head, plans));
+  const doors = [...block.querySelectorAll(':scope > div > div')].map(door);
+  // the old page is drawn once, with the first door's "A" (the other doors' are not displayed)
+  const src = drawing('fork-src', oldPage(doors[0]?.a));
+  const lines = html('<svg class="fork-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 52 50, 44 25, 100 25"/><path d="M0 50 C 52 50, 44 75, 100 75"/></svg>');
+  const fig = el('div', 'fork-fig', src, lines, el('div', 'fork-routes', doors.map((d) => d.route)));
+  block.replaceChildren(el('div', 'container', head, fig));
+
+  // the two fork lines wipe in once, when the section enters (html.motion-ok: scripts.js)
+  const scope = section || block;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en], io) => {
+      if (!en.isIntersecting) return;
+      scope.classList.add('is-in');
+      io.disconnect();
+    }, { threshold: 0.3 }).observe(scope);
+  } else scope.classList.add('is-in');
 }

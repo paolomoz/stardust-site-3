@@ -1,0 +1,65 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "stage",
+  "title": "Stage — the hero",
+  "anatomy": [
+    {
+      "part": "nebula",
+      "selector": ".hero-nebula",
+      "description": "The star-nebula canvas behind the hero (presentational)."
+    },
+    {
+      "part": "headline",
+      "selector": ".display",
+      "description": "The page h1."
+    },
+    {
+      "part": "lede",
+      "selector": ".hero-lede",
+      "description": "Lede: <strong> = gold accent verbs, <em> = gold-highlighted close."
+    },
+    {
+      "part": "seed",
+      "selector": ".hero-seed",
+      "description": "Today’s seed line; the md5 hash is generated at runtime."
+    },
+    {
+      "part": "demo",
+      "selector": ".demo",
+      "description": "Browser-framed demo that plays the six chapter mocks, cloned from the step blocks."
+    }
+  ],
+  "properties": [
+    {
+      "name": "headline",
+      "type": "text",
+      "part": "headline",
+      "description": "The page h1.",
+      "required": true
+    },
+    {
+      "name": "lede",
+      "type": "richtext",
+      "part": "lede",
+      "description": "Line 1, <br>, <strong>accent verbs</strong>, <em>highlighted close</em>.",
+      "required": true
+    },
+    {
+      "name": "seed",
+      "type": "richtext",
+      "part": "seed",
+      "description": "<strong>seed</strong> then the tail text; the hash is inserted between."
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ],
+  "related": {
+    "uses": [
+      "chapter-intro",
+      "step"
+    ]
+  }
+}

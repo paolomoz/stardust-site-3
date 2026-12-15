@@ -1,0 +1,18 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "fragment",
+  "title": "Fragment — include another document",
+  "properties": [
+    {
+      "name": "reference",
+      "type": "link",
+      "description": "Path of the fragment document.",
+      "required": true
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

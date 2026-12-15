@@ -1,0 +1,23 @@
+{
+  "$schema": "https://stardust/schema/context/1",
+  "schemaVersion": 1,
+  "pageTypes": [
+    {
+      "name": "home",
+      "title": "Home",
+      "description": "The one-page site: hero, two ways in, the Redesign and Migrate chapters, showcase, install.",
+      "components": [
+        "header",
+        "stage",
+        "doors",
+        "chapter-intro",
+        "step",
+        "quote",
+        "showcase",
+        "flow",
+        "install",
+        "footer"
+      ]
+    }
+  ]
+}
