@@ -142,3 +142,36 @@ lifted short names were renamed to the token names (`--page` → `--color-bg`, `
 `--color-surface`, `--container` → `--max-width`, …) and colour literals equal to a token became
 `var()`. `build-styles.py` is retired, so `styles.css` is maintained by hand. Block contracts are in
 `design/components/`; the block header comments moved into their reference documents.
+
+## 2026-12-15 — nebula redesign (variant C, "collapse") ported
+
+**Source prototype:** `stardust/prototypes/index-C-proposed.html` (approved 2026-12-15; direction in
+`stardust/direction.md`, design context in `design/`). Branch `nebula-redesign`; review page
+`/drafts/nebula` on https://nebula-redesign--stardust-site-3--paolomoz.aem.page/.
+
+| Gate | Result |
+|---|---|
+| Pixel diff vs prototype, local harness (full page, reduced motion, canvas not masked) | 1440: **0.002 %** · 768: **0.085 %** · 390: **0.000 %**; heights identical (8971 / 11490 / 13204) |
+| Scroll story (motion on, 1440×900, nine offsets and back to 0) | measured state identical to the prototype at every step; 1280×720 fits, 1280×650 story off |
+| Deployed branch preview (`/drafts/nebula` and `/`) | 17/17 blocks `loaded`, 1 `<h1>`, 0 page errors, 0 failed requests, no horizontal overflow at 1440 and 390, `.plain.html` 0 `about:error` |
+| Experience Workspace (`ew-editability-probe`, local) | 157 authored, 156 editable, 0 dead, 0 duplicated, 1 exempt (door 2's "A", drawn once in the fork) |
+| davids-model-lint | unchanged from `content/index.html` (1 🔴 D15 justified, 8 🟡) |
+| Lint | stylelint, `lint:tokens`, `lint:design` pass; `lint:js` fails on `stardust/reskin/renderers/nebula.client.js` as it already did on `main` |
+
+What changed in the code: `styles/tokens.css` regenerated; `styles/styles.css` carries the palette/role
+changes and the variant C layer before the adaptation layer; `blocks/stage/story.js` (2D canvas, scroll
+scrubbed, seeded dust) replaces `blocks/stage/nebula.js`; `stage.js` builds the story stage and holds
+the demo on its first chapter until the story lands; `doors.js` renders the fork; `chapter-intro.js`
+adds the aria-hidden fork echo; `scripts/stardust.js` shares the old/new page drawings and colours the
+mark through classes; `scripts/scripts.js` sets `html.motion-ok`; `404.html` drops the nebula and
+links `styles/tokens.css` (missing since 2026-12-11).
+
+Decisions:
+1. `story.js` is imported statically: the statement on the mosaic is the LCP element and a lazy import
+   delayed it. Cost: about 26 KB unminified on phones, where only a still dust frame is drawn.
+2. The story is off under 760px width, under 660px viewport height, with reduced motion, and without
+   JavaScript; all four show the finished hero.
+3. Content: the only authored change is the two chapter quotes moved to the end of their chapters
+   (`content/drafts/nebula.html`). The code renders the current live shape too, so the live DA
+   document can be edited before or after the merge.
+4. Not measured on the deployed page yet: CLS, LCP, PSI, AI readability, Experience Workspace itself.
