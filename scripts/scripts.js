@@ -37,6 +37,11 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
   });
 }
 
+// entrances (the fork lines of "Two ways in.") play only where motion is allowed
+if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('motion-ok');
+}
+
 /**
  * load fonts.css and set a session storage flag
  */
