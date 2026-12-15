@@ -1,0 +1,40 @@
+{
+  "version": "2025.10",
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "$ref": "tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "media": {
+      "contexts": {
+        "base": [],
+        "max-width-760px": [
+          {
+            "section": {
+              "padding": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 64,
+                  "unit": "px"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "base",
+      "$extensions": {
+        "com.stardust": {
+          "conditions": {
+            "max-width-760px": "@media (max-width: 760px)"
+          }
+        }
+      }
+    }
+  }
+}

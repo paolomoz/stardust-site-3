@@ -1,2 +1,33 @@
 {"ts":"2026-10-11T07:32:31Z","skill":"stardust:reskin","phase":"ingest-donor","event":"start"}
 {"ts":"2026-10-11T07:55:28Z","skill":"stardust:reskin","phase":"gates","event":"end","detail":"index gated: content PASS, donor-probe 33/33, sanity PASS"}
+{"ts":"2026-12-15T11:58:50Z","skill":"stardust:extract","phase":"discovery","event":"start","detail":"redesign from nebula image; https://stardust.style"}
+{"ts":"2026-12-15T11:59:57Z","skill":"stardust:extract","phase":"vision-verification","event":"start"}
+{"ts":"2026-12-15T12:00:10Z","skill":"stardust:extract","phase":"vision-verification","event":"end","detail":"index: ok"}
+{"ts":"2026-12-15T12:00:10Z","skill":"stardust:extract","phase":"brand-surface-extraction","event":"start"}
+{"ts":"2026-12-15T12:04:24Z","skill":"stardust:extract","phase":"brand-surface-extraction","event":"end","detail":"census 1 page @1440; cap-probe not run","artifact":"stardust/current/_brand-extraction.json"}
+{"ts":"2026-12-15T12:04:24Z","skill":"stardust:extract","phase":"seed","event":"start"}
+{"ts":"2026-12-15T12:06:05Z","skill":"stardust:extract","phase":"seed","event":"end","detail":"design-validate exit 0","artifact":"stardust/current/design"}
+{"ts":"2026-12-15T12:06:05Z","skill":"stardust:extract","phase":"brand-review","event":"start"}
+{"ts":"2026-12-15T12:08:59Z","skill":"stardust:extract","phase":"brand-review","event":"end","detail":"validated at 1440/768/390: no console errors, no failed requests, no overflow","artifact":"stardust/current/brand-review.html"}
+{"ts":"2026-12-15T12:08:59Z","skill":"stardust:extract","phase":"state-and-report","event":"start"}
+{"ts":"2026-12-15T12:09:00Z","skill":"stardust:extract","phase":"state-and-report","event":"end","detail":"1/1 page extracted; design validated; brand-review rendered","next":"$stardust direct"}
+{"ts":"2026-12-15T12:10:52Z","skill":"stardust:extract","phase":"discovery","event":"end","detail":"1 page (sitemap + BFS)"}
+{"ts":"2026-12-15T12:10:52Z","skill":"stardust:extract","phase":"per-page-extraction","event":"end","detail":"index captured live"}
+{"ts":"2026-12-15T12:10:52Z","skill":"stardust:stardust","phase":"intent","event":"start","detail":"redesign from the 1.0.0 nebula picture"}
+{"ts":"2026-12-15T12:10:52Z","skill":"stardust:stardust","phase":"intent","event":"end","detail":"direction resolved: palette from 4-nebula.png, ia-fidelity verbatim; design/ validated 0 errors"}
+{"ts":"2026-12-15T12:12:04Z","skill":"stardust:prototype","phase":"plan","event":"start","detail":"index shape brief"}
+{"ts":"2026-12-15T12:12:04Z","skill":"stardust:prototype","phase":"plan","event":"end","detail":"index-shape.md written; surprise low, verbatim"}
+{"ts":"2026-12-15T12:15:00Z","skill":"stardust:prototype","phase":"render","event":"start","detail":"index-proposed.html"}
+{"ts":"2026-12-15T12:26:52Z","skill":"stardust:prototype","phase":"render","event":"end","detail":"index-proposed.html written via impeccable; :root in step; text = live capture"}
+{"ts":"2026-12-15T12:26:52Z","skill":"stardust:prototype","phase":"critique","event":"start"}
+{"ts":"2026-12-15T12:26:52Z","skill":"stardust:prototype","phase":"critique","event":"end","detail":"impeccable finish review: 8 material fixes, all applied (nebula colour, scrim, mobile hero, teal leaks x2, fragments, door hover, footer wordmark)"}
+{"ts":"2026-12-15T12:26:52Z","skill":"stardust:prototype","phase":"audit","event":"start"}
+{"ts":"2026-12-15T12:26:53Z","skill":"stardust:prototype","phase":"audit","event":"end","detail":"detector: same finding classes as the approved base page; no console errors; AA on all token pairs"}
+{"ts":"2026-12-15T12:26:53Z","skill":"stardust:prototype","phase":"adapt","event":"start"}
+{"ts":"2026-12-15T12:26:53Z","skill":"stardust:prototype","phase":"adapt","event":"end","detail":"360px: scrollWidth 360, 2D hero fallback recoloured; inherited mobile nits listed in journal"}
+{"ts":"2026-12-15T12:41:54Z","skill":"stardust:stardust","phase":"intent","event":"start","detail":"re-direct: 3 variants A/B/C, palette pinned, ia-fidelity reimagined"}
+{"ts":"2026-12-15T12:41:55Z","skill":"stardust:stardust","phase":"intent","event":"end","detail":"candidates A written; B and C delegated"}
+{"ts":"2026-12-15T13:18:18Z","skill":"stardust:prototype","phase":"render","event":"start","detail":"variants B and C (partial pages) + gallery"}
+{"ts":"2026-12-15T13:18:18Z","skill":"stardust:prototype","phase":"render","event":"end","detail":"index-B-proposed.html, index-C-proposed.html, variants.html; validators 0 errors; no console errors at 1440/360"}
+{"ts":"2026-12-15T14:55:30Z","skill":"stardust:prototype","phase":"approval","event":"start"}
+{"ts":"2026-12-15T14:55:30Z","skill":"stardust:prototype","phase":"approval","event":"end","detail":"owner approved variant C (collapse, squares) for deploy; design/ and direction.json copied from candidates/C"}

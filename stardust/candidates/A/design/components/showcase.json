@@ -1,0 +1,70 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "showcase",
+  "title": "Showcase — before and after",
+  "anatomy": [
+    {
+      "part": "heading",
+      "selector": ".sec-head .h2"
+    },
+    {
+      "part": "lede",
+      "selector": ".sec-head .lede"
+    },
+    {
+      "part": "action",
+      "selector": ".sec-action",
+      "description": "Secondary button."
+    },
+    {
+      "part": "figure",
+      "selector": ".media-card",
+      "repeats": true,
+      "description": "Captioned screenshot; the second is the “after”."
+    }
+  ],
+  "properties": [
+    {
+      "name": "heading",
+      "type": "text",
+      "part": "heading",
+      "description": "h2.",
+      "required": true
+    },
+    {
+      "name": "lede",
+      "type": "richtext",
+      "part": "lede"
+    },
+    {
+      "name": "action",
+      "type": "link",
+      "part": "action",
+      "description": "<em><a>."
+    },
+    {
+      "name": "figures",
+      "type": "list",
+      "part": "figure",
+      "description": "One row per figure: caption | picture.",
+      "of": [
+        {
+          "name": "caption",
+          "type": "text",
+          "part": "figure"
+        },
+        {
+          "name": "image",
+          "type": "image",
+          "part": "figure",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

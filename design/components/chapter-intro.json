@@ -1,7 +1,7 @@
 {
   "$schema": "https://stardust/schema/component/1",
   "name": "chapter-intro",
-  "title": "Chapter intro — the chapter opener",
+  "title": "Chapter intro — the chapter opener, with the fork echo",
   "anatomy": [
     {
       "part": "label",
@@ -15,6 +15,11 @@
     {
       "part": "lede",
       "selector": ".sec-head .lede"
+    },
+    {
+      "part": "echo",
+      "selector": ".chapter-fork",
+      "description": "Beside the heading: the way taken, echoed from the “Two ways in.” fork (the old page A, an arrow, where this chapter brings it B). Presentational, aria-hidden; its letters are clones of the doors block’s authored letters."
     }
   ],
   "properties": [
@@ -41,17 +46,22 @@
     {
       "name": "redesign",
       "class": "redesign",
-      "description": "The Redesign chapter: the section takes the #redesign anchor the nav links to."
+      "description": "The Redesign chapter: the section takes the #redesign anchor the nav links to; the echo ends on a new design."
     },
     {
       "name": "migrate",
       "class": "migrate",
-      "description": "The Migrate chapter: the section takes the #migrate anchor the nav links to."
+      "description": "The Migrate chapter: the section takes the #migrate anchor the nav links to; the echo ends on the same page on the new base."
     },
     {
       "name": "band",
       "class": "band",
-      "description": "Adds the section `band` style (a flat navy band) to the chapter section."
+      "description": "Adds the section `band` style (a flat band) to the chapter section."
     }
-  ]
+  ],
+  "related": {
+    "uses": [
+      "doors"
+    ]
+  }
 }

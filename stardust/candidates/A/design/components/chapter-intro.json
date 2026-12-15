@@ -1,0 +1,57 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "chapter-intro",
+  "title": "Chapter intro — the chapter opener",
+  "anatomy": [
+    {
+      "part": "label",
+      "selector": ".intro-label .tab",
+      "description": "Chapter label on the full-bleed gold band."
+    },
+    {
+      "part": "heading",
+      "selector": ".sec-head .h2"
+    },
+    {
+      "part": "lede",
+      "selector": ".sec-head .lede"
+    }
+  ],
+  "properties": [
+    {
+      "name": "label",
+      "type": "text",
+      "part": "label",
+      "required": true
+    },
+    {
+      "name": "heading",
+      "type": "text",
+      "part": "heading",
+      "description": "h2; <br> = line break.",
+      "required": true
+    },
+    {
+      "name": "lede",
+      "type": "richtext",
+      "part": "lede"
+    }
+  ],
+  "looks": [
+    {
+      "name": "redesign",
+      "class": "redesign",
+      "description": "The Redesign chapter: the section takes the #redesign anchor the nav links to."
+    },
+    {
+      "name": "migrate",
+      "class": "migrate",
+      "description": "The Migrate chapter: the section takes the #migrate anchor the nav links to."
+    },
+    {
+      "name": "band",
+      "class": "band",
+      "description": "Adds the section `band` style (a flat navy band) to the chapter section."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "$schema": "https://stardust/schema/component/1",
   "name": "doors",
-  "title": "Doors — two ways in",
+  "title": "Doors — two ways in, as a fork",
   "anatomy": [
     {
       "part": "head",
@@ -9,10 +9,20 @@
       "description": "The section’s default content (h2 + lede) moved into the band."
     },
     {
+      "part": "source",
+      "selector": ".fork-src",
+      "description": "The one old page (A) both routes start from, on its old base; it carries the first door’s A letter. aria-hidden."
+    },
+    {
+      "part": "fork",
+      "selector": ".fork-lines",
+      "description": "Two hairlines from A to the two routes; they wipe in once when the section enters."
+    },
+    {
       "part": "door",
-      "selector": ".plan",
+      "selector": ".route",
       "repeats": true,
-      "description": "A whole-card link to the door’s action."
+      "description": "A whole-row link to the door’s action; the rows stack. Row: drawing, body (name, sub, route, extra), action."
     },
     {
       "part": "name",
@@ -29,8 +39,8 @@
     },
     {
       "part": "drawing",
-      "selector": ".ab",
-      "description": "A → B drawing: redesign (old → new page) or migrate (same page, new base), chosen by the action href."
+      "selector": ".route .ab",
+      "description": "The B drawing of the route: redesign (a new page) or migrate (the same old page on the new base), chosen by the action href. aria-hidden."
     },
     {
       "part": "extra",
@@ -71,8 +81,8 @@
         {
           "name": "a",
           "type": "text",
-          "part": "drawing",
-          "description": "One-letter label of the “before” page."
+          "part": "source",
+          "description": "One-letter label of the “before” page. The page is drawn once for both doors with the first door’s letter; the other doors’ letter is not displayed (declared @ew-exempt)."
         },
         {
           "name": "b",
@@ -100,7 +110,7 @@
           "name": "action",
           "type": "link",
           "part": "action",
-          "description": "The card’s href; ending in #migrate selects the migrate drawing.",
+          "description": "The row’s href; ending in #migrate selects the migrate drawing.",
           "required": true
         }
       ]

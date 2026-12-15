@@ -1,92 +1,92 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T21:12:13.281Z",
+  "generatedAt": "2026-12-15T14:57:26.062Z",
   "title": "stardust.style",
   "generatedFrom": "design/tokens (design-tokens.mjs sidecar)",
   "extensions": {
     "colorMeta": {
-      "navy": {
+      "void": {
         "role": "background",
-        "displayName": "Night navy — the ground of every dark section."
+        "displayName": "Void — deep space, the ground of the page. A violet-leaning near-black, never #000."
       },
-      "cream": {
+      "starlight": {
         "role": "text-primary",
-        "displayName": "Paper cream — primary text on navy, the light band ground, the primary button."
+        "displayName": "Starlight — the warm white of the picture's wordmark; primary text."
       },
       "gold": {
         "role": "accent",
-        "displayName": "Stardust gold — the one accent: highlights, chapter bands, success states."
+        "displayName": "Star gold — the newborn star. The one light source: accent, chapter bands, success."
       },
-      "blue": {
+      "ion": {
         "role": "secondary",
-        "displayName": "Signal blue — the second lane in diagrams, the “after” page, running states."
+        "displayName": "Ion teal — the nebula's ionised gas; second lane in diagrams, running states."
       },
-      "coral": {
+      "violet": {
         "role": "decorative",
-        "displayName": "Ember coral — the mark’s core and one wordmark hover colour."
+        "displayName": "Nebula violet — the far clouds; decorative and third data lane only."
       },
-      "gold-tint": {
+      "halo": {
         "role": "decorative",
-        "displayName": "Gold tint — the handwritten quote ink."
+        "displayName": "Halo — pale gold around the star; decorative tint."
       },
-      "mist": {
+      "ember": {
+        "role": "decorative",
+        "displayName": "Ember — the copper of the dust lanes; decorative, handwritten ink."
+      },
+      "dust": {
         "role": "text-secondary",
-        "displayName": "Muted text on navy."
+        "displayName": "Dust — warm grey; secondary text."
       },
-      "slate": {
+      "ash": {
         "role": "text-tertiary",
-        "displayName": "Dim text on navy: meta, counters, captions."
+        "displayName": "Ash — tertiary text, captions."
       },
-      "haze": {
+      "pale": {
         "role": "text-display-muted",
-        "displayName": "Display-muted text: step subtitles."
+        "displayName": "Pale — muted display text (step subtitles)."
       },
-      "deep": {
+      "umbra": {
         "role": "surface",
-        "displayName": "Raised navy surface: windows, quote paper, hover grounds."
+        "displayName": "Umbra — first raised step: windows, quote paper, hover grounds."
       },
-      "harbor": {
+      "penumbra": {
         "role": "surface-raised",
-        "displayName": "Second surface step: chips, nodes, inputs."
+        "displayName": "Penumbra — second raised step: chips, nodes, inputs."
       },
       "rule": {
         "role": "border",
-        "displayName": "Hairlines and dashed guides on navy."
+        "displayName": "Rule — hairlines."
       },
       "steel": {
         "role": "button-secondary",
-        "displayName": "Secondary button ground."
+        "displayName": "Steel — secondary button ground."
       },
       "steel-light": {
         "role": "button-secondary-hover",
-        "displayName": "Secondary button hover."
+        "displayName": "Steel light — secondary button hover."
       },
-      "cream-light": {
+      "starlight-bright": {
         "role": "button-primary-hover",
-        "displayName": "Primary button hover."
+        "displayName": "Bright starlight — primary button hover."
       },
-      "ink-muted": {
+      "lane-dust": {
         "role": "band-text-secondary",
-        "displayName": "Muted ink on the cream band."
+        "displayName": "Lane dust — secondary text on the dust-lane band."
       },
-      "fog": {
+      "lane-rule": {
         "role": "band-border",
-        "displayName": "Hairlines on the cream band."
+        "displayName": "Lane rule — hairlines on the dust-lane band."
       },
-      "linen": {
+      "lane-deep": {
         "role": "band-surface",
-        "displayName": "Tinted surface on the cream band."
+        "displayName": "Lane deep — recessed surface on the dust-lane band."
       },
-      "paper": {
+      "lane": {
         "role": "band-surface-raised",
-        "displayName": "Card ground on the cream band."
+        "displayName": "Dust lane — the warm umber band, the page's one change of ground."
       },
-      "primary": {
-        "displayName": "Stitch primary: the brand gold."
-      },
-      "secondary": {
-        "displayName": "Stitch secondary: signal blue."
-      },
+      "primary": {},
+      "secondary": {},
       "bg": {},
       "fg": {},
       "accent": {},
@@ -99,9 +99,7 @@
       "button-secondary": {},
       "button-secondary-hover": {},
       "button-hover": {},
-      "band-ink": {
-        "displayName": "The cream band inverts the palette: navy ink on cream."
-      },
+      "band-ink": {},
       "band-ink-muted": {},
       "band-line": {},
       "band-tint": {},
@@ -111,10 +109,21 @@
     "shadows": [
       {
         "name": "shadow-window",
-        "value": "0 0 0 1px rgb(36, 55, 82), 0 24px 80px rgba(3, 12, 26, 0.6)"
+        "value": "0 0 0 1px rgb(45, 41, 54), 0 24px 80px rgba(0, 0, 0, 0.6)"
       }
     ],
-    "motion": [],
+    "motion": [
+      {
+        "name": "motion-ease-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out for the quiet entrances after the story (fork lines, route drawings)."
+      },
+      {
+        "name": "motion-enter-duration",
+        "value": "700ms",
+        "purpose": "Duration of a quiet entrance after the story."
+      }
+    ],
     "breakpoints": [
       {
         "name": "md",

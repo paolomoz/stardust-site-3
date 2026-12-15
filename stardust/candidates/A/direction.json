@@ -1,0 +1,102 @@
+{
+  "divergence": {
+    "toolkit_version": "v1.0 (stardust v2)",
+    "mode": "palette re-derived from a user anchor image; type, layout and structure inherited (captured signal: signal-strong)",
+    "seed": {
+      "input": "stardust.style|2026-12-15",
+      "decade": "2025-now",
+      "craft": "astrophotography (space-telescope plate)",
+      "register": "product run, shown",
+      "ground_family": "ink-dark (void)",
+      "picked_by": "anchor-reference: 4-nebula.png (user-provided)",
+      "anchors": [
+        {
+          "ref": "4-nebula.png \u2014 the owner's Stardust 1.0.0 release picture",
+          "implies": [
+            "decade",
+            "craft",
+            "ground_family",
+            "palette"
+          ]
+        }
+      ],
+      "overrides": []
+    },
+    "font_deck": {
+      "name": "brand-inherited",
+      "picked_by": "user-constraint (phrase moves the look and palette only)",
+      "notes": "interVariable is a variable family (wght, opsz); mono system stack and Caveat inherited."
+    },
+    "palette": {
+      "source": "sampled from 4-nebula.png, then ramped by role and checked for WCAG AA",
+      "picked_by": "anchor-reference: 4-nebula.png"
+    },
+    "palette_source": {
+      "basis": "image sampling (median-cut + hue buckets): darks mean #141317 (36% of pixels), highlights mean #f8f0db, vivid gold #f4cb6f, teal #58a6b2, violet #6e578a, copper #8c5c48",
+      "adjustments": [
+        "void darkened to #0b0a10 for a ground",
+        "violet lightened to #9c86c8 and copper to #c98e5a so they pass AA on void"
+      ],
+      "lowest_text_pair": "ash on penumbra 4.75:1",
+      "candidates": [],
+      "recommended_index": null,
+      "picked_index": null
+    },
+    "anti_toolbox_count": 2,
+    "anti_toolbox_hits": [
+      {
+        "move": "Dark mode editorial palette family (near-black ground + warm light text + one saturated accent)",
+        "justification": "The brand is named stardust and the palette is sampled from the owner's own deep-space release picture; the live site was already night-navy with a gold accent, so the dark ground is inherited, not a mood choice. Teal and violet data colours keep it from being a single-accent scheme."
+      },
+      {
+        "move": "Atmospheric nebula behind the hero (glow / gradient-blob adjacent)",
+        "justification": "Captured signature hero medium (WebGL nebula canvas, blocks/stage/nebula.js) \u2014 reproduced under signature preservation, recoloured to the anchor. Bounded to the hero; DESIGN.md bans glows, orbs and glass everywhere else."
+      }
+    ],
+    "off_toolbox_moves": [
+      "Dust made literal: the nebula's particles are square pixels and hairline fragments of web pages (nav bars, buttons, image placeholders) \u2014 what the product takes apart \u2014 as in the anchor picture.",
+      "Dust-lane band: the page's one change of ground is the warm umber of the picture's dust lanes, replacing the light cream inversion."
+    ],
+    "audit_adjustments": [
+      {
+        "from": "draft",
+        "to": "removed",
+        "move": "atmosphere repeated in the footer",
+        "reason": "one atmospheric surface only; the footer keeps its captured giant wordmark"
+      }
+    ],
+    "references_used": [
+      {
+        "ref": "4-nebula.png",
+        "kind": "user-provided image",
+        "path": "/Users/paolo/stardust/source/151226-v1-announce/out/4-nebula.png"
+      }
+    ],
+    "brand_faithful_inversions": [
+      "Hex colour tokens retained (matches the captured token format and the Stitch front matter); the new values were chosen from the anchor image and are neither pure black nor pure white."
+    ],
+    "notes": "Phase 2.5 improvements list skipped: the palette moves by the owner's request, so this is not a strict Mode A run. Captured tensions (ad-hoc type scale, four radii, three labels for one install action) are left alone under ia-fidelity verbatim and listed in direction.md as not addressed.",
+    "amplifiedTrait": "none \u2014 variant A is the faithful baseline (same structure, type and layout as the live page, in the settled palette)"
+  },
+  "iaPriorities": [
+    {
+      "signal": "commercial-conversion (install)",
+      "evidence": "pages/index.json \u2014 header CTA 'Install Stardust', #install section with 'Copy install'",
+      "preserveAs": "first-viewport (header CTA) + closing section",
+      "scope": "site-wide",
+      "mutability": "movable"
+    },
+    {
+      "signal": "audience-routing (two routes)",
+      "evidence": "pages/index.json \u2014 'Two ways in.' doors: Redesign / Migrate as is",
+      "preserveAs": "second section, directly after the hero",
+      "scope": "page",
+      "mutability": "movable"
+    }
+  ],
+  "motion": {
+    "register": null,
+    "registerRationale": "No cinematic register added. The captured page has its own authored motion (hero nebula canvas + six-chapter demo), preserved as signature; PRODUCT.md personality 'precise, calm' asks for nothing more."
+  },
+  "capOverrides": []
+}

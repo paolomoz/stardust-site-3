@@ -1,0 +1,782 @@
+{
+  "_provenance": {
+    "writtenBy": "stardust:extract",
+    "writtenAt": "2026-12-15T12:04:24Z",
+    "readArtifacts": [
+      "https://stardust.style/",
+      "stardust/current/pages/index.json",
+      "stardust/current/pages/index.html",
+      "stardust/current/_computed-styles.json",
+      "stardust/current/_crawl-log.json",
+      "https://stardust.style/styles/styles.css",
+      "https://stardust.style/styles/fonts.css",
+      "https://stardust.style/blocks/stage/stage.js",
+      "https://stardust.style/blocks/stage/nebula.js"
+    ],
+    "synthesizedInputs": [],
+    "stardustVersion": "0.55.0",
+    "notes": [
+      "Single-page site: 1 page discovered and extracted, so every cross-page field is in fact home-only. No home vs cross-page divergence can exist.",
+      "system component detection requires >= 3 pages; crawl too small. The header and footer entries in systemComponents are the two landmarks observed on the one page (occurrences 1 of 1), not cross-page fingerprint matches.",
+      "Palette: style-census clustered rgb(8, 30, 61) (--page) with rgb(17, 38, 68) (--s1) into one cluster (#112644). They are kept apart here as background and surface: the site declares them as separate custom properties and the census page detail measures them in different uses (page ground, 29,994,380 px2 over 9 elements; panel fill, 2,628,115 px2 over 15 elements).",
+      "Palette: no distinct primary hue. The primary button fill is #f4f2ec (the text-primary entry; header a.nav-btn and the 'Copy install' button). style-census tagged #32445d as primary by button count (8 buttons), but those carry class 'button secondary' and --btn2, so the role recorded here is secondary.",
+      "Palette capped at 8. Dropped (census weight): #4f5e72 ink-muted text on the light band (6), #c4c4c0 light-band wireframe fill (6), #e8e6de light-band tint (6), #8a9ebe --dim text (5), #d3d4d4 light-band line/border (4), #fbe7be quote ink (3), #4b8df8 --blue (1, demo swatch and wireframe accent only), rgba(244,242,236,.18) and rgba(244,242,236,.55) wireframe fills (1 each). #ed6f4c (coral) appears only as the centre square of the logo mark (inline SVG fill) and was not measured by the census.",
+      "Radius: mode by element count is 8px (28); mode by area is 16px (the window panels, 2,090,173 px2). The site declares --r 8px, --r-panel 12px, --r-win 16px; the measured second mode 6px (13) comes from the quote figure and small status marks, not from a declared token.",
+      "Gradients: the census measured no gradient on any rendered element. The stylesheet declares two radial tints at 8% alpha blue (styles.css lines 113 and 156) and a mask gradient on the hero canvas; none is recorded as a motif.",
+      "voice.heroImage is null: no <img> or CSS background intersects the first viewport (the only two images are the Frescopa before/after captures in the showcase section). The hero visual is the WebGL canvas recorded in voice.heroMedium.",
+      "voice.heroMedium.rect is derived, not measured: the canvas buffer in the rendered DOM is 1080x699 (aspect 1.545) and its host is position:absolute; inset:0 0 auto over the hero section, whose measured rect is 1440x933 at y=57.",
+      "Mono family and the handwritten quote family were read from the live stylesheet (the census measures generic selectors and reported p > code runs under their paragraph's family); Caveat 500 is confirmed loaded in the census fonts list.",
+      "Spacing: no cap-probe was run; containerMaxWidth is the declared custom property --container (computed 1088px), not a measured cap. baseUnit 4 is the best fit, not a strict grid: 61% of the 259 padding/margin/gap px values in styles.css are multiples of 4; 6px (28 uses) and 10px (27 uses) are frequent off-grid values.",
+      "logo.svg is the header's inline SVG serialised from the rendered-DOM sidecar with an xmlns attribute added so the file renders standalone; the wordmark 'stardust' beside it is live text, not part of the file."
+    ]
+  },
+  "site": {
+    "name": "Stardust",
+    "tagline": "Redesign the Web.",
+    "originUrl": "https://stardust.style",
+    "source": "<title> 'Stardust — Redesign the Web.'"
+  },
+  "origins": [
+    {
+      "origin": "https://stardust.style",
+      "role": "primary",
+      "pagesCaptured": 1,
+      "contributedSignals": []
+    }
+  ],
+  "logo": {
+    "source": "inline-svg",
+    "sourceSelector": "header a.brand > svg.mark.mark-color",
+    "localPath": "stardust/current/assets/logo.svg",
+    "format": "svg",
+    "intrinsicWidth": 32,
+    "intrinsicHeight": 32,
+    "synthesized": false,
+    "synthesizedBasis": null,
+    "wordmark": {
+      "text": "stardust",
+      "sourceSelector": "header a.brand > span",
+      "note": "live text beside the mark; .brand rule in https://stardust.style/styles/styles.css: font-weight 600, 17px, letter-spacing -0.3px"
+    },
+    "favicon": {
+      "url": "https://stardust.style/favicon.svg",
+      "localPath": "stardust/current/assets/favicon.svg"
+    }
+  },
+  "palette": [
+    {
+      "role": "background",
+      "value": "#081e3d",
+      "occurrences": 19,
+      "bgAreaPx": 29994380,
+      "usedAs": [
+        "background",
+        "text"
+      ],
+      "customProperty": "--page",
+      "sourceSelectors": [
+        "body",
+        "header > div > div",
+        "#two-ways-in (as text on the light band)",
+        "header > div > div > div > a:nth-of-type(3) (as button text)"
+      ],
+      "sources": [
+        "index"
+      ]
+    },
+    {
+      "role": "surface",
+      "value": "#112644",
+      "occurrences": 15,
+      "bgAreaPx": 2628115,
+      "usedAs": [
+        "background"
+      ],
+      "customProperty": "--s1",
+      "sourceSelectors": [
+        "main > div:nth-of-type(1) > div > div > div:nth-of-type(3)",
+        "#redesign > div:nth-of-type(2) > div > div > figure",
+        "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(2)"
+      ],
+      "sources": [
+        "index"
+      ]
+    },
+    {
+      "role": "text-primary",
+      "value": "#f4f2ec",
+      "occurrences": 85,
+      "bgAreaPx": 1536263,
+      "usedAs": [
+        "text",
+        "background"
+      ],
+      "customProperty": "--fg",
+      "clusteredValues": [
+        "rgb(244, 242, 236)",
+        "rgb(250, 249, 245)"
+      ],
+      "sourceSelectors": [
+        "#redesign-the-web",
+        "header > div > div > div > a:nth-of-type(1) > span",
+        "#ways (as the light band ground)",
+        "header > div > div > div > a:nth-of-type(3) (as primary button fill)"
+      ],
+      "sources": [
+        "index"
+      ]
+    },
+    {
+      "role": "text-secondary",
+      "value": "#a9bbd6",
+      "occurrences": 38,
+      "usedAs": [
+        "text"
+      ],
+      "customProperty": "--muted",
+      "sourceSelectors": [
+        "nav > a:nth-of-type(1)",
+        "nav > a:nth-of-type(2)",
+        "main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > p"
+      ],
+      "sources": [
+        "index"
+      ]
+    },
+    {
+      "role": "border",
+      "value": "#243752",
+      "occurrences": 80,
+      "bgAreaPx": 191990,
+      "usedAs": [
+        "border",
+        "background",
+        "text"
+      ],
+      "customProperty": "--border (clustered with --s2 rgb(29, 49, 77))",
+      "clusteredValues": [
+        "rgb(36, 55, 82)",
+        "rgb(29, 49, 77)"
+      ],
+      "sourceSelectors": [
+        "header > div > div",
+        "main > div:nth-of-type(1)",
+        "footer > div > div > div > div:nth-of-type(2) > span:nth-of-type(1) (as text, the footer wordmark letters)"
+      ],
+      "sources": [
+        "index"
+      ]
+    },
+    {
+      "role": "secondary",
+      "value": "#32445d",
+      "occurrences": 16,
+      "bgAreaPx": 48184,
+      "usedAs": [
+        "background"
+      ],
+      "customProperty": "--btn2",
+      "sourceSelectors": [
+        "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(4) > p > a"
+      ],
+      "sources": [
+        "index"
+      ]
+    },
+    {
+      "role": "text-tertiary",
+      "value": "#d6deec",
+      "occurrences": 12,
+      "usedAs": [
+        "text"
+      ],
+      "customProperty": "--display-muted",
+      "sourceSelectors": [
+        "#read-the-site-you-already-have",
+        "#one-sentence-in-a-direction-out",
+        "#before-and-after-side-by-side"
+      ],
+      "sources": [
+        "index"
+      ]
+    },
+    {
+      "role": "accent",
+      "value": "#f7ca6e",
+      "occurrences": 7,
+      "bgAreaPx": 247528,
+      "usedAs": [
+        "background",
+        "text",
+        "fill"
+      ],
+      "customProperty": "--accent",
+      "sourceSelectors": [
+        "main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > p > em",
+        "main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > p > strong",
+        "header a.brand > svg.mark g[fill] (fill)"
+      ],
+      "sources": [
+        "index"
+      ]
+    }
+  ],
+  "type": {
+    "headingFamily": {
+      "name": "interVariable",
+      "stack": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "weights": [
+        500
+      ],
+      "sizes": [
+        "72px",
+        "48px",
+        "32px",
+        "20px"
+      ],
+      "lineHeights": [
+        1.056,
+        1.167,
+        1.25,
+        1.4
+      ],
+      "letterSpacing": [
+        "-2.4px",
+        "-1.08px",
+        "-0.72px",
+        "-0.3px"
+      ],
+      "sourceSelectors": [
+        "#redesign-the-web",
+        "#two-ways-in",
+        "#extract",
+        "#read-the-site-you-already-have"
+      ],
+      "sizesByLevel": {
+        "h1": {
+          "fontSize": "72px",
+          "fontWeight": 500,
+          "lineHeight": "76px",
+          "letterSpacing": "-2.4px",
+          "count": 1,
+          "sourceSelector": "#redesign-the-web"
+        },
+        "h2": {
+          "fontSize": "48px",
+          "fontWeight": 500,
+          "lineHeight": "56px",
+          "letterSpacing": "-1.08px",
+          "count": 5,
+          "sourceSelector": "#two-ways-in"
+        },
+        "h3": {
+          "fontSize": "32px",
+          "fontWeight": 500,
+          "lineHeight": "40px",
+          "letterSpacing": "-0.72px",
+          "count": 6,
+          "sourceSelector": "#extract",
+          "note": "2 further h3 (the two cards of #ways) are 20px/28px"
+        },
+        "h4": {
+          "fontSize": "20px",
+          "fontWeight": 500,
+          "lineHeight": "28px",
+          "letterSpacing": "-0.3px",
+          "count": 6,
+          "sourceSelector": "#read-the-site-you-already-have"
+        }
+      }
+    },
+    "bodyFamily": {
+      "name": "interVariable",
+      "stack": "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "weights": [
+        400,
+        500
+      ],
+      "sizes": [
+        "16px",
+        "22px",
+        "18px",
+        "14px"
+      ],
+      "lineHeights": [
+        1.5,
+        1.364,
+        1.333,
+        1.429
+      ],
+      "letterSpacing": [
+        "normal",
+        "-0.2px",
+        "-0.045px",
+        "normal"
+      ],
+      "sourceSelectors": [
+        "main > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > ol > li:nth-of-type(2)",
+        "main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > p",
+        "#ways > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > p"
+      ]
+    },
+    "monoFamily": {
+      "name": "ui-monospace",
+      "stack": "ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, Consolas, monospace",
+      "source": "https://stardust.style/styles/styles.css rule 'code, .cmd code, .plan-flow code, .hashes span, .addr-t, .win-url, .seedline, .hero-seed .hash, .msg-user span'",
+      "sizes": [
+        "13px",
+        "14px"
+      ]
+    },
+    "accentFamily": {
+      "name": "Caveat",
+      "stack": "Caveat, caveat-fallback, \"Segoe Print\", \"Bradley Hand\", cursive",
+      "weights": [
+        500
+      ],
+      "sizes": [
+        "46px",
+        "20px"
+      ],
+      "lineHeights": [
+        "48px",
+        "28px"
+      ],
+      "uses": "blockquote text of the three quote figures",
+      "source": "https://stardust.style/styles/styles.css rule '.quote:where(figure) blockquote'; census fonts[]: Caveat 500 loaded",
+      "sourceSelectors": [
+        "#redesign > div:nth-of-type(2) > div > div > figure > blockquote > p"
+      ]
+    },
+    "scaleRatio": null,
+    "scaleAudit": {
+      "kind": "ad-hoc",
+      "ratios": [
+        1.5,
+        1.5,
+        1.6
+      ],
+      "matchedScale": null,
+      "sizesPx": [
+        72,
+        48,
+        32,
+        20
+      ],
+      "note": "72 -> 48 -> 32 are an exact 1.5 step (perfect-fifth); 32 -> 20 is 1.6, outside +/-0.025"
+    },
+    "loadStrategy": "swap",
+    "files": [
+      {
+        "url": "https://stardust.style/fonts/inter-variable.woff2",
+        "family": "interVariable",
+        "weight": "100 900",
+        "style": "normal",
+        "unicodeRange": null,
+        "localPath": "stardust/current/assets/fonts/inter-variable.woff2",
+        "sourceCssRule": "@font-face { font-family: interVariable; src: url(\"../fonts/inter-variable.woff2\") format(\"woff2\"); font-weight: 100 900; font-style: normal; font-display: swap; }",
+        "licensingFlag": "open"
+      },
+      {
+        "url": "https://stardust.style/fonts/caveat-500.woff2",
+        "family": "Caveat",
+        "weight": 500,
+        "style": "normal",
+        "unicodeRange": null,
+        "localPath": "stardust/current/assets/fonts/caveat-500.woff2",
+        "sourceCssRule": "@font-face { font-family: Caveat; src: url(\"../fonts/caveat-500.woff2\") format(\"woff2\"); font-weight: 500; font-style: normal; font-display: swap; }",
+        "licensingFlag": "open"
+      },
+      {
+        "url": "https://stardust.style/fonts/caveat-600.woff2",
+        "family": "Caveat",
+        "weight": 600,
+        "style": "normal",
+        "unicodeRange": null,
+        "localPath": "stardust/current/assets/fonts/caveat-600.woff2",
+        "sourceCssRule": "@font-face { font-family: Caveat; src: url(\"../fonts/caveat-600.woff2\") format(\"woff2\"); font-weight: 600; font-style: normal; font-display: swap; }",
+        "licensingFlag": "open"
+      }
+    ],
+    "filesSource": "https://stardust.style/styles/fonts.css"
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "scale": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      88
+    ],
+    "sectionPadding": "88px",
+    "containerMaxWidth": "1088px",
+    "gridGap": "24px",
+    "sources": {
+      "sectionPadding": "main > div:nth-of-type(1), #ways (census surfaces: padding 88px; --sec is 64px at max-width 960px)",
+      "containerMaxWidth": "custom property --container on :root (declared, not cap-probed)",
+      "gridGap": "https://stardust.style/styles/styles.css rule '.final-grid { gap: 24px }'",
+      "scale": "https://stardust.style/styles/styles.css padding/margin/gap declarations, px values that are multiples of 4 with >= 7 uses, plus the section padding"
+    }
+  },
+  "motifs": {
+    "borderRadius": {
+      "primary": "8px",
+      "secondary": "6px",
+      "pill": null,
+      "primarySources": [
+        "index"
+      ],
+      "occurrences": {
+        "8px": 28,
+        "6px": 13,
+        "12px": 11,
+        "2px": 10,
+        "16px": 8,
+        "3px": 8,
+        "10px": 6,
+        "5px": 1
+      },
+      "areaMode": "16px",
+      "sourceSelectors": {
+        "8px": "nav > a:nth-of-type(1)",
+        "6px": "#redesign > div:nth-of-type(2) > div > div > figure",
+        "12px": "main > div:nth-of-type(4) figure:nth-of-type(1) > picture > img",
+        "16px": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3)",
+        "10px": "main > div:nth-of-type(1) ol > li:nth-of-type(2) > button"
+      },
+      "declaredTokens": {
+        "--r": "8px",
+        "--r-panel": "12px",
+        "--r-win": "16px"
+      }
+    },
+    "shadows": [
+      {
+        "value": "rgb(36, 55, 82) 0px 0px 0px 1px, rgba(3, 12, 26, 0.6) 0px 24px 80px 0px",
+        "uses": "window",
+        "count": 8,
+        "sourceSelector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3)"
+      },
+      {
+        "value": "rgb(50, 68, 93) 0px 0px 0px 1px",
+        "uses": "button-secondary",
+        "count": 8,
+        "sourceSelector": "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(4) > p > a"
+      },
+      {
+        "value": "rgb(211, 212, 212) 0px 0px 0px 1px inset",
+        "uses": "light-band-outline",
+        "count": 8,
+        "sourceSelector": "#ways > div > div > div > div:nth-of-type(2) > a:nth-of-type(1) > div:nth-of-type(4) > span:nth-of-type(1)"
+      }
+    ],
+    "gradients": [],
+    "patterns": [
+      {
+        "name": "hero-webgl-nebula",
+        "evidence": "div.hero-nebula[data-renderer=webgl] > canvas behind the hero headline, opacity .72, masked to fade out at the bottom (index, main > div.section.hero)"
+      },
+      {
+        "name": "browser-window-mock",
+        "evidence": "8 .window panels (16px radius, 1px ring + 0 24px 80px shadow, #112644 fill): the hero demo, one per step (6), and the install chat window"
+      },
+      {
+        "name": "autoplay-step-demo",
+        "evidence": "hero div.demo.window[role=region][aria-label='Demo: a stardust run, step by step'], six buttons, --dur: 4600ms per stage (stage.js)"
+      },
+      {
+        "name": "light-band",
+        "evidence": "one section (#ways, class band-light) inverts to #f4f2ec ground with #081e3d text; every other section is navy"
+      },
+      {
+        "name": "gold-chapter-band",
+        "evidence": "two full-bleed #f7ca6e bands (.intro-label) open the #redesign and #migrate chapters, label set in brackets: [Redesign], [Migrate as is], 36px/40px weight 500"
+      },
+      {
+        "name": "handwritten-notebook-quote",
+        "evidence": "3 quote figures: Caveat 500 46px/48px in #fbe7be on #112644, 6px radius, underlined lines; attribution in 14px Inter"
+      },
+      {
+        "name": "mono-command-labels",
+        "evidence": "slash commands and hashes in the system mono stack (/stardust:extract <url>, md5(...) lines) in step heads, plan cards, window bars, hero seed line, footer"
+      },
+      {
+        "name": "feature-list",
+        "evidence": "6 step articles (.step.step-v2): h3 name + mono command, h4 title, lede paragraph, window mock, 4-item plain list, 'Read <skill> on GitHub' button"
+      },
+      {
+        "name": "two-door-chooser",
+        "evidence": "#ways: two linked cards side by side sharing one border (Redesign / Migrate as is) with A -> B diagrams"
+      },
+      {
+        "name": "before-after-showcase",
+        "evidence": "main > div:nth-of-type(4): two labelled screenshots side by side (Frescopa before / after), 12px radius, 1px ring"
+      },
+      {
+        "name": "flow-3-step",
+        "evidence": "#migrate ol.flow: Static HTML -> stardust:deploy -> AEM Edge Delivery"
+      },
+      {
+        "name": "footer-giant-wordmark",
+        "evidence": "footer div.foot-big: 'stardust' set letter by letter in rgb(29, 49, 77) across the page width, cropped at the bottom edge"
+      },
+      {
+        "name": "pixel-star-mark",
+        "evidence": "logo and favicon: a cross of small squares in #f7ca6e around a #ed6f4c centre square"
+      },
+      {
+        "name": "daily-seed-hash",
+        "evidence": "runtime text: hero 'seed md5(\"brand\" · <today>) → <hash> · yours alone, today only' and footer 'brief + seed = star' with md5(\"stardust\" · <today>)"
+      }
+    ]
+  },
+  "componentStyle": {
+    "buttons": {
+      "primary": {
+        "background": "#f4f2ec",
+        "color": "#081e3d",
+        "borderRadius": "8px",
+        "padding": "6px 12px",
+        "fontWeight": 500,
+        "fontSize": "14px",
+        "shadow": null,
+        "hoverDelta": "none measured",
+        "sourceSelector": "header > div > div > div > a:nth-of-type(3)",
+        "count": 2
+      },
+      "secondary": {
+        "background": "#32445d",
+        "color": "#f4f2ec",
+        "borderRadius": "8px",
+        "padding": "6px 12px",
+        "fontWeight": 500,
+        "fontSize": "14px",
+        "shadow": "rgb(50, 68, 93) 0px 0px 0px 1px",
+        "hoverDelta": "background rgb(50, 68, 93) -> rgb(62, 80, 104)",
+        "sourceSelector": "#redesign > div:nth-of-type(3) > div > div > article > div:nth-of-type(4) > p > a",
+        "count": 8
+      }
+    },
+    "dualCTAPattern": "primary-then-secondary (install section: 'Copy install' + 'README on GitHub')",
+    "cards": {
+      "background": "#112644",
+      "borderRadius": "16px",
+      "shadow": "rgb(36, 55, 82) 0px 0px 0px 1px, rgba(3, 12, 26, 0.6) 0px 24px 80px 0px",
+      "border": null,
+      "sourceSelector": "main > div:nth-of-type(1) > div > div > div:nth-of-type(3)"
+    },
+    "inputs": null
+  },
+  "systemComponents": [
+    {
+      "name": "site-header",
+      "kind": "header",
+      "occurrences": 1,
+      "detection": "single-page-landmark",
+      "headingSequence": [
+        "Redesign",
+        "Migrate",
+        "GitHub"
+      ],
+      "ctaLabels": [
+        "Install Stardust"
+      ],
+      "domFingerprintHash": null,
+      "exampleSlug": "index",
+      "exampleSelector": "header .nav",
+      "examplePages": [
+        "index"
+      ],
+      "notes": "sticky, 57px tall, solid #081e3d, 1px bottom border; brand mark + wordmark left, two anchor links, GitHub link, one primary button"
+    },
+    {
+      "name": "site-footer",
+      "kind": "footer",
+      "occurrences": 1,
+      "detection": "single-page-landmark",
+      "headingSequence": [
+        "Stardust",
+        "Source",
+        "brief + seed = star"
+      ],
+      "ctaLabels": [],
+      "domFingerprintHash": null,
+      "exampleSlug": "index",
+      "exampleSelector": "footer .foot",
+      "examplePages": [
+        "index"
+      ],
+      "notes": "brand column with two gold lines ('Open Source · Apache 2.0', 'AI skills from Adobe'), two link columns (Redesign, Migrate / GitHub, Install), the seed line, then the giant wordmark"
+    }
+  ],
+  "iconFont": null,
+  "voice": {
+    "heroHeadline": "Redesign the Web.",
+    "heroSubcopy": "Takes a website & brings it back, redesigned, fixed, migrated. Or all three.",
+    "heroImage": null,
+    "heroMedium": {
+      "kind": "canvas",
+      "mechanism": "webgl",
+      "src": "https://stardust.style/blocks/stage/nebula.js",
+      "domPath": "main > div.section.hero div.stage.block > div.hero-nebula[data-renderer=\"webgl\"] > canvas",
+      "loader": "blocks/stage/nebula.js (own WebGL fragment shader, no library; mounted by blocks/stage/stage.js)",
+      "rect": {
+        "x": 0,
+        "y": 57,
+        "width": 1440,
+        "height": 932
+      },
+      "rectBasis": "derived, see _provenance.notes",
+      "description": "fbm noise nebula with twinkling stars and eased pointer parallax, drawn in the site palette; decorative, aria-hidden, renders no text",
+      "fallbacks": "2D canvas dust field on viewports <= 760px, software GL, slow frames or shader failure; one still frame under prefers-reduced-motion (nebula.js header comment and code)",
+      "evidence": [
+        "stardust/current/pages/index.html: <div class=\"hero-nebula\" aria-hidden=\"true\" data-renderer=\"webgl\"><canvas width=\"1080\" height=\"699\">",
+        "https://stardust.style/styles/styles.css '.hero-nebula { position: absolute; inset: 0 0 auto; height: min(100%, 1040px); ... }' and '.hero-nebula { opacity: .72; }'",
+        "hero crop of stardust/current/assets/screenshots/index.png: mottled blue texture behind the headline"
+      ]
+    },
+    "heroSecondaryMotion": {
+      "kind": "autoplay-demo",
+      "domPath": "main > div.section.hero div.demo.window",
+      "mechanism": "css-keyframes + setInterval (stage.js), 4600ms per stage, six stages, typed command in the address bar; stops auto-advance under prefers-reduced-motion",
+      "rect": null
+    },
+    "primaryCTALabel": "Install Stardust",
+    "ctaSamples": [
+      "Install Stardust",
+      "Follow the redesign",
+      "Follow the migration",
+      "Copy install",
+      "README on GitHub",
+      "Read extract on GitHub",
+      "How it was made"
+    ],
+    "navItems": [
+      "Redesign",
+      "Migrate",
+      "GitHub",
+      "Install Stardust"
+    ],
+    "footerHeadings": [
+      "Stardust",
+      "Source",
+      "brief + seed = star"
+    ],
+    "firstParagraph": "Say what you want in a sentence and the master skill picks the route.",
+    "quotes": [
+      {
+        "text": "You can go from global brand to regionalized site in Edge Delivery Services in under a day.",
+        "attribution": "A guest on Thursday Frequency · aem-live live session, 18 June 2026"
+      },
+      {
+        "text": "The ROI on being able to do that... it's undeniable.",
+        "attribution": "Thursday Frequency, aem-live"
+      },
+      {
+        "text": "One of the most incredible open source skills I've ever seen.",
+        "attribution": "Thursday Frequency, aem-live"
+      }
+    ],
+    "sources": {
+      "heroHeadline": "#redesign-the-web",
+      "heroSubcopy": "main > div.section.hero .hero-lede > p",
+      "primaryCTALabel": "header a.nav-btn",
+      "firstParagraph": "#ways .sec-head .lede > p",
+      "quotes": "figure.quote"
+    },
+    "tone": {
+      "guess": "technical-precise",
+      "evidence": "short declarative sentences that end on a full stop, headings included ('Install it. Docs included.'); slash commands shown verbatim in mono; concrete counts ('Five pages by default', 'six viewports', 'two breakpoints'); plain denials instead of claims ('It invents nothing at this stage.', 'never a DOM copy', 'It never edits.')"
+    }
+  },
+  "voiceTable": {
+    "ctaFrequency": [
+      {
+        "label": "stardust",
+        "total": 2,
+        "pageCount": 1,
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "label": "Redesign",
+        "total": 2,
+        "pageCount": 1,
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "label": "Migrate",
+        "total": 2,
+        "pageCount": 1,
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "label": "GitHub",
+        "total": 2,
+        "pageCount": 1,
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "label": "Install Stardust",
+        "total": 1,
+        "pageCount": 1,
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "label": "ExtractRead the site you already have.",
+        "total": 1,
+        "pageCount": 1,
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "label": "DirectOne sentence in. A direction out.",
+        "total": 1,
+        "pageCount": 1,
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "label": "PrototypeBefore and after, side by side.",
+        "total": 1,
+        "pageCount": 1,
+        "pages": [
+          "index"
+        ]
+      }
+    ],
+    "headingFrequency": [],
+    "toneMetrics": {
+      "headingsTotal": 20,
+      "headingsUppercasePercent": 0,
+      "distinctHeadings": 20,
+      "distinctCtaLabels": 23
+    },
+    "note": "ctaFrequency is built from pages/index.json#ctas[].label as captured; the crawler lists the header and footer links (hence the totals of 2) and concatenates the text of composite clickable cards and demo buttons into one label. headingFrequency needs pageCount >= 3."
+  },
+  "crossPromo": {
+    "detected": false,
+    "anchorHeading": null,
+    "cluster": null,
+    "pages": null,
+    "pageCount": null,
+    "totalPages": 1
+  },
+  "register": "brand",
+  "registerBasis": "landing-page indicators only: hero with marketing copy, three testimonial quotes, before/after showcase, install call to action; no auth, no data tables or tool widgets"
+}

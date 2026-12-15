@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- stardust:provenance
+    writtenBy: stardust:prototype (variant gallery)
+    writtenAt: 2026-12-15T12:45:00Z
+    againstDirection: stardust/direction.md (Active 2026-12-15, three variants)
+    readArtifacts:
+      - stardust/prototypes/index-proposed.html
+      - stardust/prototypes/index-B-proposed.html
+      - stardust/prototypes/index-C-proposed.html
+    synthesizedInputs: []
+    stardustVersion: 0.55.0
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>stardust.style — three directions</title>
+  <style>
+    @font-face { font-family: interVariable; src: url("assets/fonts/inter-variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { --void: #0b0a10; --umbra: #14121a; --rule: #2d2936; --starlight: #f6eedc; --dust: #b9ad9d; --ash: #91877a; --gold: #f4cb6f; --steel: #36313f; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; display: grid; grid-template-rows: auto 1fr; background: var(--void); color: var(--starlight); font: 400 14px/20px interVariable, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    ::selection { background: var(--gold); color: var(--void); }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 12px 20px; border-bottom: 1px solid var(--rule); }
+    h1 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.01em; }
+    .bar p { margin: 0; color: var(--dust); }
+    .controls { display: flex; gap: 16px; margin-left: auto; }
+    .seg { display: flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+    .seg button { appearance: none; border: 0; background: none; color: var(--dust); font: inherit; font-weight: 500; padding: 6px 12px; cursor: pointer; }
+    .seg button + button { border-left: 1px solid var(--rule); }
+    .seg button:hover { color: var(--starlight); }
+    .seg button[aria-pressed="true"] { background: var(--starlight); color: var(--void); }
+    :focus-visible { outline: 2px solid var(--starlight); outline-offset: 2px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 0; }
+    .grid[data-show="A"], .grid[data-show="B"], .grid[data-show="C"] { grid-template-columns: minmax(0, 1fr); }
+    .col { display: grid; grid-template-rows: auto 1fr; min-width: 0; min-height: 0; }
+    .col + .col { border-left: 1px solid var(--rule); }
+    .grid[data-show="A"] .col:not([data-v="A"]), .grid[data-show="B"] .col:not([data-v="B"]), .grid[data-show="C"] .col:not([data-v="C"]) { display: none; }
+    .grid:not([data-show="all"]) .col { border-left: 0; }
+    .head { min-width: 0; display: flex; align-items: baseline; gap: 10px; padding: 12px 20px; border-bottom: 1px solid var(--rule); background: var(--umbra); }
+    .head h2 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; }
+    .head h2 b { color: var(--gold); font-weight: 600; margin-right: 6px; }
+    .head p { margin: 0; color: var(--dust); min-width: 0; flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .head a { margin-left: auto; color: var(--starlight); text-decoration: underline; text-decoration-color: var(--ash); text-underline-offset: 3px; white-space: nowrap; }
+    .head a:hover { text-decoration-color: var(--gold); }
+    .stage { position: relative; overflow: hidden; min-height: 0; background: var(--void); }
+    .stage iframe { position: absolute; top: 0; left: 50%; border: 0; transform-origin: 0 0; background: var(--void); }
+    @media (max-width: 900px) {
+      body { height: auto; }
+      .grid, .grid[data-show] { grid-template-columns: minmax(0, 1fr); }
+      .col + .col { border-left: 0; border-top: 1px solid var(--rule); }
+      .stage { height: 80vh; }
+      .head p { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <h1>stardust.style, three directions</h1>
+    <p>Same palette and copy. Scroll inside the frame; keys 1, 2, 3 switch variant. B and C stop after the first chapter step.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" data-show="A" aria-pressed="true">A</button>
+        <button type="button" data-show="B" aria-pressed="false">B</button>
+        <button type="button" data-show="C" aria-pressed="false">C</button>
+        <button type="button" data-show="all" aria-pressed="false">Overview</button>
+      </div>
+      <div class="seg" role="group" aria-label="Width">
+        <button type="button" data-width="1440" aria-pressed="true">Desktop</button>
+        <button type="button" data-width="390" aria-pressed="false">Phone</button>
+      </div>
+    </div>
+  </header>
+  <main class="grid" data-show="A">
+    <section class="col" data-v="A">
+      <div class="head"><h2><b>A</b>Quiet product run</h2><p>The live structure and type, re-lit. Full page.</p><a href="index-proposed.html" target="_blank" rel="noopener">Open</a></div>
+      <div class="stage"><iframe src="index-proposed.html" title="Variant A, quiet product run"></iframe></div>
+    </section>
+    <section class="col" data-v="B">
+      <div class="head"><h2><b>B</b>The star</h2><p>The mark as architecture: square module, geometric capitals.</p><a href="index-B-proposed.html" target="_blank" rel="noopener">Open</a></div>
+      <div class="stage"><iframe src="index-B-proposed.html" title="Variant B, the star"></iframe></div>
+    </section>
+    <section class="col" data-v="C">
+      <div class="head"><h2><b>C</b>Collapse</h2><p>A scroll story: an old page falls through the star and comes back.</p><a href="index-C-proposed.html" target="_blank" rel="noopener">Open</a></div>
+      <div class="stage"><iframe src="index-C-proposed.html" title="Variant C, collapse"></iframe></div>
+    </section>
+  </main>
+  <script>
+    // Each frame renders at a real viewport width (1440 or 390) and is scaled to fit its column.
+    const grid = document.querySelector('.grid');
+    let width = 1440;
+    function fit() {
+      document.querySelectorAll('.stage').forEach((st) => {
+        const f = st.querySelector('iframe');
+        if (!st.clientWidth) return;
+        const scale = Math.min(1, st.clientWidth / width);
+        f.style.width = width + 'px';
+        // overview: cap the frame's viewport at a real screen height, so vh-based layouts are not stretched
+        const vh = grid.dataset.show === 'all' ? Math.min(st.clientHeight / scale, 1000) : st.clientHeight / scale;
+        f.style.height = vh + 'px';
+        f.style.transform = 'scale(' + scale + ')';
+        f.style.marginLeft = (-(width * scale) / 2) + 'px';
+      });
+    }
+    document.querySelectorAll('[data-show]').forEach((b) => b.tagName === 'BUTTON' && b.addEventListener('click', () => {
+      grid.dataset.show = b.dataset.show;
+      document.querySelectorAll('button[data-show]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      fit();
+    }));
+    document.querySelectorAll('[data-width]').forEach((b) => b.addEventListener('click', () => {
+      width = +b.dataset.width;
+      document.querySelectorAll('button[data-width]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      fit();
+    }));
+    addEventListener('keydown', (e) => { const b = document.querySelector('button[data-show="' + ({ 1: 'A', 2: 'B', 3: 'C' })[e.key] + '"]'); if (b) b.click(); });
+    addEventListener('resize', fit);
+    fit();
+  </script>
+</body>
+</html>
