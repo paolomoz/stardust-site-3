@@ -31,3 +31,5 @@
 {"ts":"2026-12-15T13:18:18Z","skill":"stardust:prototype","phase":"render","event":"end","detail":"index-B-proposed.html, index-C-proposed.html, variants.html; validators 0 errors; no console errors at 1440/360"}
 {"ts":"2026-12-15T14:55:30Z","skill":"stardust:prototype","phase":"approval","event":"start"}
 {"ts":"2026-12-15T14:55:30Z","skill":"stardust:prototype","phase":"approval","event":"end","detail":"owner approved variant C (collapse, squares) for deploy; design/ and direction.json copied from candidates/C"}
+{"ts":"2026-12-15T15:20:23Z","skill":"stardust:deploy","phase":"10-reconcile","event":"start"}
+{"ts":"2026-12-15T15:20:23Z","skill":"stardust:deploy","phase":"10-reconcile","event":"end","detail":"branch preview /drafts/nebula: 17/17 blocks loaded, 0 errors; PR 1 opened; not published, not merged"}
