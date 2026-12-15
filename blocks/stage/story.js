@@ -308,7 +308,9 @@ export default function mountStory(hero, hooks = {}) {
       raf = 0;
       if (!stage.isConnected) return;
       const target = on ? progress() : 1;
-      cur = cur < 0 || Math.abs(target - cur) < 0.0005 ? target : cur + (target - cur) * 0.22;
+      // ease toward the scroll position; a jump (an anchor link, End, a dragged scrollbar) is taken at once, never played through
+      const gap = Math.abs(target - cur);
+      cur = cur < 0 || gap < 0.0005 || gap > 0.2 ? target : cur + (target - cur) * 0.22;
       draw(cur, on ? (now - t0) / 1000 : 0);
       if (on) {
         const o = Math.round(smooth(seg(cur, T.demo[0], T.demo[1])) * 1000) / 1000;

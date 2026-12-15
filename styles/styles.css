@@ -27,8 +27,8 @@ header .header[data-block-status="loaded"], footer .footer[data-block-status="lo
    and below stay linted. */
 /* stylelint-disable */
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--color-bg); scroll-behavior: smooth; scroll-padding-top: 72px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* anchors jump: a smooth scroll from the top would play the whole hero story on the way */
+html { background: var(--color-bg); scroll-padding-top: 72px; }
 body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--body-font-family); font-size: var(--body); line-height: 24px; font-weight: 400; -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; text-rendering: optimizeLegibility; overflow-x: clip; }
 h1, h2, h3, h4, p, figure, blockquote, ul { margin: 0; }
 ul { padding: 0; list-style: none; }

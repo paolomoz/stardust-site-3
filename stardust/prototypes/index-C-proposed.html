@@ -3,7 +3,7 @@
 <head>
   <!-- stardust:provenance
     writtenBy:         stardust:prototype
-    writtenAt:         2026-12-15T14:50:57Z
+    writtenAt:         2026-12-15T17:01:56Z
     variant:           C
     variantName:       collapse
     page:              index
@@ -849,6 +849,9 @@ html.motion-ok .fork:not(.is-in) .fork-lines { clip-path: inset(-2px 100% -2px 0
 .status.ok::before { background: var(--color-accent); }
 .status.run::before { background: var(--color-secondary); }
 .status.wait::before { background: var(--color-dim); }
+
+/* anchors jump: a smooth scroll from the top would play the whole hero story on the way */
+html { scroll-behavior: auto; }
 </style>
   <script>(function(){var d=document.documentElement,m=window.matchMedia;if(!m)return;var r=m('(prefers-reduced-motion: reduce)').matches;if(!r)d.classList.add('motion-ok');if(!r&&innerWidth>=760&&innerHeight>=660)d.classList.add('story-on');})();</script>
 </head>
@@ -1508,7 +1511,9 @@ document.querySelectorAll('[data-copy]').forEach((btn)=>{btn.addEventListener('c
     function frame(now) {
       raf = 0;
       const target = on ? progress() : 1;
-      cur = cur < 0 || Math.abs(target - cur) < 0.0005 ? target : cur + (target - cur) * 0.22;
+      // ease toward the scroll position; a jump (an anchor link, End, a dragged scrollbar) is taken at once, never played through
+      const gap = Math.abs(target - cur);
+      cur = cur < 0 || gap < 0.0005 || gap > 0.2 ? target : cur + (target - cur) * 0.22;
       draw(cur, on ? (now - t0) / 1000 : 0);
       if (on) {
         const o = Math.round(smooth(seg(cur, T.demo[0], T.demo[1])) * 1000) / 1000;
