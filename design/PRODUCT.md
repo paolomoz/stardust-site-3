@@ -34,15 +34,16 @@ writes, and get the visitor to install the plugin.
 
 <!-- _provenance: inferred — from the hero and the step copy; the page does not state a positioning line. -->
 The page shows the run itself: every step names the files it reads and writes, and the hero
-performs the product: a page goes in, the same page comes back as the demo.
+performs the product: the old site goes in, and the page it comes back as is the new site.
 
 ## Capabilities and Constraints
 
 - One page, authored in DA and served by Edge Delivery; every visible text stays authored content.
-- Copy is pinned verbatim. Variant C is a reimagined candidate: the hero layout and the layout of
-  "Two ways in" move; section order stays.
-- The hero keeps its two moving parts, the dust and the six-chapter demo, and joins them: in
-  variant C the dust is an old page that falls into the star and comes back as the demo.
+- Copy is pinned verbatim. The light design (approved 2026-12-16) changes the layout of every
+  section (route lines, each step beside its live mock); section order stays, except that the
+  platform rows close the Migrate chapter.
+- The hero keeps its two moving parts, the dust and the six-chapter demo, and joins them: the old
+  page falls into the star, the star lights the page, and the demo is the first thing it builds.
 
 ## Brand Commitments
 
@@ -72,6 +73,8 @@ performs the product: a page goes in, the same page comes back as the demo.
 
 ## Accessibility & Inclusion
 
-Starlight on void for text (17:1); every text-on-ground pair passes WCAG AA; visible focus rings;
-motion respects `prefers-reduced-motion`; decorative graphics are `aria-hidden`; the demo is
-presentational and its content is also on the page as text.
+Void on starlight for text (17:1), and starlight on the void cards; every text-on-ground pair
+passes WCAG AA; visible focus rings; motion respects `prefers-reduced-motion` (no story, no
+assembly: the light page as is); canvases and the dark opening are `aria-hidden` and the opening's
+links are out of the tab order; the demo is presentational and its content is also on the page as
+text.

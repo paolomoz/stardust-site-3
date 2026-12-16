@@ -37,10 +37,25 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
   });
 }
 
-// entrances (the fork lines of "Two ways in.") play only where motion is allowed
-if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('motion-ok');
-}
+// Same-page links are authored against the site root ("/#install"): where the target is on this
+// page they jump in place (also on a preview path), and the hero story takes the jump at once.
+document.addEventListener('click', (ev) => {
+  if (ev.defaultPrevented || ev.button) return;
+  if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+  const a = ev.target.closest && ev.target.closest('a[href^="/#"]');
+  const id = a && a.getAttribute('href').slice(2);
+  const target = id && document.getElementById(id);
+  if (!target) return;
+  ev.preventDefault();
+  target.scrollIntoView();
+  if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`);
+});
+
+// where the visitor was, for the first paint of a reload (head.html reads it: a reload below the
+// hero story must not open dark)
+window.addEventListener('pagehide', () => {
+  try { sessionStorage.setItem(`story-y:${window.location.pathname}`, String(Math.round(window.scrollY))); } catch (e) { /* do nothing */ }
+});
 
 /**
  * load fonts.css and set a session storage flag
@@ -109,45 +124,6 @@ function buildAutoBlocks(main) {
 }
 
 /**
- * Decorates formatted links to style them as buttons.
- * @param {HTMLElement} main The main container element
- */
-function decorateButtons(main) {
-  main.querySelectorAll('p a[href]').forEach((a) => {
-    a.title = a.title || a.textContent;
-    const p = a.closest('p');
-    const text = a.textContent.trim();
-
-    // quick structural checks
-    if (a.querySelector('img') || p.textContent.trim() !== text) return;
-
-    // skip URL display links
-    try {
-      if (new URL(a.href).href === new URL(text, window.location).href) return;
-    } catch { /* continue */ }
-
-    // require authored formatting for buttonization
-    const strong = a.closest('strong');
-    const em = a.closest('em');
-    if (!strong && !em) return;
-
-    p.className = 'button-wrapper';
-    a.className = 'button';
-    if (strong && em) { // high-impact call-to-action
-      a.classList.add('accent');
-      const outer = strong.contains(em) ? strong : em;
-      outer.replaceWith(a);
-    } else if (strong) {
-      a.classList.add('primary');
-      strong.replaceWith(a);
-    } else {
-      a.classList.add('secondary');
-      em.replaceWith(a);
-    }
-  });
-}
-
-/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -157,7 +133,6 @@ export function decorateMain(main) {
   buildAutoBlocks(main);
   decorateSections(main);
   decorateBlocks(main);
-  decorateButtons(main);
 }
 
 /**
@@ -173,6 +148,10 @@ async function loadEager(doc) {
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
+  // html.story-on (head.html) keeps the first paint dark until the stage block has put the dark
+  // opening up; a page whose first section did not do that is the light page
+  const root = document.documentElement;
+  if (root.classList.contains('story-on') && !root.classList.contains('story-live')) root.classList.remove('story-on', 'story-wait');
 
   try {
     /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
@@ -197,6 +176,18 @@ async function loadLazy(doc) {
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
   if (hash && element) element.scrollIntoView();
+  else {
+    // a reload or a step back in history returns to where the visitor was: the sections load one
+    // after the other, so the browser's own restoration stops wherever the page ended at the time
+    try {
+      const nav = performance.getEntriesByType('navigation')[0];
+      const y = Number(sessionStorage.getItem(`story-y:${window.location.pathname}`)) || 0;
+      if (nav && nav.type !== 'navigate' && y > 0) window.scrollTo({ top: y, behavior: 'instant' });
+    } catch (e) { /* do nothing */ }
+  }
+  // the page is whole and stands where it will: the hero story may show itself (blocks/stage)
+  window.storySettled = true;
+  window.dispatchEvent(new Event('story:settled'));
 
   loadFooter(doc.querySelector('body > footer'));
 

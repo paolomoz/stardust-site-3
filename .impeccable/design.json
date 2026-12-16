@@ -1,25 +1,25 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T14:57:26.062Z",
+  "generatedAt": "2026-12-16T13:03:15.854Z",
   "title": "stardust.style",
   "generatedFrom": "design/tokens (design-tokens.mjs sidecar)",
   "extensions": {
     "colorMeta": {
       "void": {
-        "role": "background",
-        "displayName": "Void — deep space, the ground of the page. A violet-leaning near-black, never #000."
+        "role": "text-primary",
+        "displayName": "Void — the ink of the light page, and the ground of the dark opening and of every product window. A violet-leaning near-black, never #000."
       },
       "starlight": {
-        "role": "text-primary",
-        "displayName": "Starlight — the warm white of the picture's wordmark; primary text."
+        "role": "background",
+        "displayName": "Starlight — the warm white of the picture’s wordmark: the page ground, and text on dark surfaces."
       },
       "gold": {
         "role": "accent",
-        "displayName": "Star gold — the newborn star. The one light source: accent, chapter bands, success."
+        "displayName": "Star gold — the newborn star. The one light source: the highlight under the hero’s close, success marks, the mark, the star of the story."
       },
       "ion": {
         "role": "secondary",
-        "displayName": "Ion teal — the nebula's ionised gas; second lane in diagrams, running states."
+        "displayName": "Ion teal — the picture’s ionised gas; the “after” page in drawings, running states, the dust."
       },
       "violet": {
         "role": "decorative",
@@ -34,104 +34,142 @@
         "displayName": "Ember — the copper of the dust lanes; decorative, handwritten ink."
       },
       "dust": {
-        "role": "text-secondary",
-        "displayName": "Dust — warm grey; secondary text."
+        "role": "text-secondary-on-dark",
+        "displayName": "Dust — warm grey; secondary text on dark surfaces, tertiary text inside product windows."
       },
       "ash": {
-        "role": "text-tertiary",
-        "displayName": "Ash — tertiary text, captions."
+        "role": "text-tertiary-on-dark",
+        "displayName": "Ash — tertiary text on the dark opening; at 50% the hairline inside product windows."
       },
       "pale": {
-        "role": "text-display-muted",
-        "displayName": "Pale — muted display text (step subtitles)."
+        "role": "surface-band",
+        "displayName": "Pale — the header and hero band of the light page; secondary text inside product windows."
       },
       "umbra": {
-        "role": "surface",
-        "displayName": "Umbra — first raised step: windows, quote paper, hover grounds."
+        "role": "window-surface",
+        "displayName": "Umbra — the ground of product windows; the window tiles of the story and the step squares."
       },
       "penumbra": {
-        "role": "surface-raised",
-        "displayName": "Penumbra — second raised step: chips, nodes, inputs."
+        "role": "window-surface-raised",
+        "displayName": "Penumbra — raised step inside product windows: the active demo step, chips, nodes."
       },
       "rule": {
-        "role": "border",
-        "displayName": "Rule — hairlines."
+        "role": "border-on-dark",
+        "displayName": "Rule — hairlines of the dark opening; a tile tint."
       },
       "steel": {
-        "role": "button-secondary",
-        "displayName": "Steel — secondary button ground."
-      },
-      "steel-light": {
-        "role": "button-secondary-hover",
-        "displayName": "Steel light — secondary button hover."
+        "role": "decorative",
+        "displayName": "Steel — a tile tint of the square assembly."
       },
       "starlight-bright": {
-        "role": "button-primary-hover",
-        "displayName": "Bright starlight — primary button hover."
-      },
-      "lane-dust": {
-        "role": "band-text-secondary",
-        "displayName": "Lane dust — secondary text on the dust-lane band."
-      },
-      "lane-rule": {
-        "role": "band-border",
-        "displayName": "Lane rule — hairlines on the dust-lane band."
-      },
-      "lane-deep": {
-        "role": "band-surface",
-        "displayName": "Lane deep — recessed surface on the dust-lane band."
-      },
-      "lane": {
-        "role": "band-surface-raised",
-        "displayName": "Dust lane — the warm umber band, the page's one change of ground."
+        "role": "decorative",
+        "displayName": "Bright starlight — the flat flare of the star as it ignites and of a cell the light has just reached."
       },
       "primary": {},
       "secondary": {},
-      "bg": {},
-      "fg": {},
+      "bg": {
+        "displayName": "Page ground."
+      },
+      "band": {
+        "displayName": "Header bar and hero band."
+      },
+      "fg": {
+        "displayName": "Ink: text, route lines, squares, dark cards."
+      },
       "accent": {},
-      "muted": {},
-      "dim": {},
-      "display-muted": {},
-      "surface": {},
-      "surface-raised": {},
-      "border": {},
-      "button-secondary": {},
-      "button-secondary-hover": {},
-      "button-hover": {},
-      "band-ink": {},
-      "band-ink-muted": {},
-      "band-line": {},
-      "band-tint": {},
-      "band-paper": {}
+      "on-dark": {
+        "displayName": "Text on the dark cards."
+      },
+      "on-dark-muted": {
+        "displayName": "Secondary text on the dark cards (terminal prompt and output)."
+      },
+      "dots": {
+        "displayName": "Dotted rules: void at 35%."
+      },
+      "window-bg": {
+        "displayName": "Product windows: deepest ground (wireframe hero, check strokes)."
+      },
+      "window-fg": {
+        "displayName": "Product windows: primary text."
+      },
+      "window-muted": {
+        "displayName": "Product windows: secondary text."
+      },
+      "window-dim": {
+        "displayName": "Product windows: tertiary text, row marks."
+      },
+      "window-surface": {
+        "displayName": "Product windows: ground."
+      },
+      "window-raised": {
+        "displayName": "Product windows: raised step."
+      },
+      "window-border": {
+        "displayName": "Product windows: hairlines, skeleton bars, rings — ash at 50%."
+      },
+      "night-bg": {
+        "displayName": "The dark opening: ground."
+      },
+      "night-fg": {
+        "displayName": "The dark opening: text."
+      },
+      "night-muted": {
+        "displayName": "The dark opening: secondary text."
+      },
+      "night-dim": {
+        "displayName": "The dark opening: tertiary text."
+      },
+      "night-surface": {
+        "displayName": "The dark opening: hover ground."
+      },
+      "night-border": {
+        "displayName": "The dark opening: hairlines and column guides."
+      }
     },
-    "typographyMeta": {},
+    "typographyMeta": {
+      "display": {
+        "purpose": "Giant headings at their largest (fluid: --heading-xxl), sentence case, -0.04em."
+      },
+      "headline": {
+        "purpose": "Section headings at their largest (fluid: --heading-xl), -0.02em."
+      },
+      "lede": {
+        "purpose": "Ledes at their largest (fluid: --body-lg)."
+      },
+      "night-display": {
+        "purpose": "The dark opening’s headline at rest (the live site’s hero)."
+      }
+    },
     "shadows": [
       {
         "name": "shadow-window",
-        "value": "0 0 0 1px rgb(45, 41, 54), 0 24px 80px rgba(0, 0, 0, 0.6)"
+        "value": "0 0 0 1px rgba(145, 135, 122, 0.5)",
+        "purpose": "The ring of a product window."
       }
     ],
     "motion": [
       {
-        "name": "motion-ease-expo",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Exponential ease-out for the quiet entrances after the story (fork lines, route drawings)."
-      },
-      {
-        "name": "motion-enter-duration",
-        "value": "700ms",
-        "purpose": "Duration of a quiet entrance after the story."
+        "name": "motion-ease-pop",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Entrances inside the demo’s playing chapter."
       }
     ],
     "breakpoints": [
       {
-        "name": "md",
+        "name": "story",
         "value": "760px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
       },
       {
         "name": "lg",
         "value": "960px"
+      },
+      {
+        "name": "xl",
+        "value": "1100px"
       }
     ]
   }

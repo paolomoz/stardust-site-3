@@ -1,48 +1,52 @@
-/* eslint-disable */
 /*
- * stage — the hero story ("collapse", squares). Ported from the approved prototype
- * (stardust/prototypes/index-C-proposed.html, stardust/.work/variant-C/parts/story-squares.js); the
- * drawing, the beats and the fit rule are verbatim. One 2D canvas behind the hero copy and the demo:
- *   dust (squares + hairline page fragments, palette colours) on a two-armed spiral around the star,
- *   an old page built from the mark's own square on a fixed module, exactly where the demo window sits,
- *   under a flat void veil, with the lede and seed line set on it;
- *   the statement fades and the veil lifts, the squares come loose, stream inward, warm to gold and feed
- *   the star (the mark, flat gold squares); the same squares go back out as the demo window, the real demo
- *   takes over and the lede and seed line return beside the headline.
- * Scroll position is the only clock for the story: progress = how far the pinned stage has travelled.
- * Short viewports: the stage compresses to fit; when it cannot, and with reduced motion or under 760px:
- * no pin, the finished hero, one still frame of dust. Decorative only: renders no text.
+ * The hero story: the previous design's dark opening, handing over to the light page.
+ * Ported from the approved prototype (stardust/.work/next/parts/story-next.js); the dust, the old
+ * page of squares, the statement, the collapse and the star are variant C's, re-timed. The ending:
+ * the headline grows to the size and place it has on the light page; the star ignites; light
+ * spreads from it in square steps (the dark layer is cut away cell by cell with clip-path, so the
+ * real page shows in every lit cell); the squares that made the star stream out and tile the demo
+ * window where it stands; the star settles in its address bar; the tiles give way to the real demo.
+ * Scroll position is the only clock: progress = scrollY / (--story-length viewport heights). Two
+ * canvases, one rAF loop. Where the story cannot play (reduced motion, under 760px wide, under
+ * 660px tall or a dark stage that does not fit, an error) html.story-on is removed and the page
+ * is the light page, static.
  *
- * EDS port (the only changes): a module with one export instead of an inline script; `hero` is the
- * section and the stage is the block (blocks/stage/stage.js builds the prototype's hero DOM); the header
- * is the <header> host; `hooks.open()` / `hooks.close()` bracket every measurement so the demo's mocks
- * are all mounted and its stage area unlocked while the story measures it (PSI hardening, stage.js);
- * `story:off` is sent whenever a layout ends without a story (the demo is built before the first
- * layout, so it cannot read its outcome from a class); the demo's box is observed,
- * so a late font or lock re-measures; a stage that left the document (Experience Workspace re-renders
- * the body) stops its loop. The fork lines of "Two ways in." are drawn by blocks/doors/doors.js.
+ * mountStory({ night, fx, track, pin, demo, hooks }): `night` is the dark layer and `fx` the top
+ * canvas (both built by the stage block), `track` the hero's section, `pin` the element pinned in
+ * it, `demo` the real demo. `hooks.open()` / `hooks.close()` bracket every measurement, so the
+ * demo's mocks are all mounted and its stage area unlocked while the story measures.
  */
-export default function mountStory(hero, hooks = {}) {
+/* eslint-disable -- the prototype's story script, ported as written (as the previous story module was) */
+export default function mountStory({
+  night, fx, track, pin, demo, hooks = {},
+}) {
   const root = document.documentElement;
-  const stage = hero && hero.querySelector('.story-stage');
-  if (!stage) return;
+  const sotd = pin;
+  const stage = night.querySelector('.story-stage');
   const open = hooks.open || (() => {}); const close = hooks.close || (() => {});
   const canvas = stage.querySelector('.story-canvas');
-  const demo = stage.querySelector('.demo');
+  const ph = stage.querySelector('.demo-ph'); // where the dark demo stood: the old page of squares sits here
   const copy = stage.querySelector('.story-copy');
-  const say = stage.querySelector('.story-say'); // lede + seed line: one element, two places
-  const header = document.querySelector('body > header');
+  const say = stage.querySelector('.story-say'); // lede + seed line, set on the old page
+  const head = stage.querySelector('.display');
+  const navDark = night.querySelector('.nav');
+  const lightH1 = sotd.querySelector('h1');
+  const lightMark = demo.querySelector('.addr .mark');
+  const off0 = () => root.classList.remove('story-on', 'story-wait');
   const sayRest = () => { say.classList.remove('is-over'); ['--say-o', '--say-x', '--say-y', '--say-fs', '--say-dy'].forEach((n) => say.style.removeProperty(n)); copy.style.minHeight = ''; };
-  const giveUp = () => { root.classList.remove('story-on'); hero.style.height = ''; ['--fit-body', '--fit-pad-t', '--fit-pad-b', '--fit-gap', '--fit-k'].forEach((n) => stage.style.removeProperty(n)); stage.style.removeProperty('--demo-o'); stage.classList.add('is-landed'); sayRest(); if (demo) demo.dispatchEvent(new Event('story:off')); };
+  const FIT = ['--fit-pad-t', '--fit-pad-b', '--fit-gap', '--fit-body', '--fit-k'];
+  const unpin = () => { track.style.removeProperty('--travel'); sotd.style.removeProperty('--pin-top'); sotd.style.removeProperty('--demo-o'); night.style.clipPath = ''; head.style.transform = ''; FIT.forEach((n) => stage.style.removeProperty(n)); sayRest(); };
+  const giveUp = () => { off0(); unpin(); demo.dispatchEvent(new Event('story:off')); };
   const ctx = canvas.getContext && canvas.getContext('2d');
-  if (!ctx) { giveUp(); return; }
+  const fxc = fx.getContext && fx.getContext('2d');
+  if (!ctx || !fxc || !lightH1 || !lightMark) { giveUp(); return; }
 
   try {
     const reducedMq = matchMedia('(prefers-reduced-motion: reduce)');
-    const cs = getComputedStyle(root);
+    const cs = getComputedStyle(night);
     const tok = (n) => cs.getPropertyValue(n).trim();
     const col = {};
-    ['void', 'umbra', 'penumbra', 'rule', 'steel', 'steel-light', 'gold', 'halo', 'ion', 'violet', 'ember', 'dust', 'ash', 'starlight'].forEach((n) => { col[n] = tok('--color-' + n); });
+    ['void', 'umbra', 'penumbra', 'rule', 'steel', 'gold', 'halo', 'ion', 'violet', 'ember', 'dust', 'ash', 'starlight', 'starlight-bright'].forEach((n) => { col[n] = tok('--color-' + n) || '#000'; });
     const LEN = parseFloat(tok('--story-length')) || 3;
     const SWIRL = parseFloat(tok('--story-swirl')) || 1.9;
 
@@ -52,7 +56,6 @@ export default function mountStory(hero, hooks = {}) {
     const easeOut = (t) => 1 - Math.pow(1 - t, 3);
     const lerp = (a, b, t) => a + (b - a) * t;
     const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-    // colours as [r,g,b], and a quantised mix (cached) so thousands of squares can change colour per frame
     const rgbOf = (() => { const m = new Map(); return (c) => { let v = m.get(c); if (!v) { v = c[0] === '#' ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number); m.set(c, v); } return v; }; })();
     const mixQ = (() => { const m = new Map(); return (a, b, t) => { const s = Math.round(clamp(t) * 16); if (s === 0) return a; if (s === 16) return b; const k = a + '|' + b + '|' + s; let v = m.get(k); if (!v) { const A = rgbOf(a); const B = rgbOf(b); v = 'rgb(' + A.map((x, i) => Math.round(x + (B[i] - x) * s / 16)).join(',') + ')'; m.set(k, v); } return v; }; })();
 
@@ -61,48 +64,42 @@ export default function mountStory(hero, hooks = {}) {
       sayOut: [0.02, 0.072], // the statement on the old page fades
       lift: [0.05, 0.1], // the veil lifts: the squares come up to full strength before anything moves
       loose: 0.108, // the first square comes loose (edges first)
-      fall: [0.15, 0.21, 0.18], // start, spread by depth, duration: last square arrives at 0.54
-      star: [0.34, 0.555],
-      mid: 0.57, // before: the way in; after: the way out
-      out: [0.585, 0.115, 0.2], // start, spread by distance, duration: last square lands by 0.912
-      mark: [0.64, 0.87], // the star travels into the address bar's mark
-      demo: [0.875, 0.95], // the real demo takes over
-      sayIn: [0.885, 0.95], // the lede and seed line return beside the headline
-      land: 0.9, unland: 0.86,
+      fall: [0.15, 0.17, 0.16], // start, spread by depth, duration: last square arrives at 0.48
+      star: [0.3, 0.485],
+      head: [0.39, 0.5], // the headline grows to the size and place it has on the light page
+      light: [0.52, 0.8], // the star ignites; the light front leaves it and reaches the farthest corner
+      win: [0.535, 0.15, 0.13], // window tiles leave the star: start, spread by distance, duration: last lands by 0.827
+      mark: [0.6, 0.84], // the star travels into the address bar's mark
+      demo: [0.85, 0.91], // the real demo is under the tiles from 0.85; the tiles give way by 0.91
+      land: 0.89, unland: 0.85,
     };
+    const VEIL = 0.80; // the flat void veil over the old page at rest: squares show at 20% of their strength
+    const G = 28; // the light's cell, and the window tile: two modules of the old page, the size x-structure-a's wide windows assemble in
+    const LEAD = 1.5; // cells ahead of the front: a gold square grows in the dark cell
+    const HOT = [[0.9, 'halo'], [1.8, 'starlight-bright']]; // cells behind the front: flat halo, then flat bright, then the page
+    const INK = ['umbra', 'umbra', 'umbra', 'umbra', 'penumbra', 'penumbra', 'rule', 'steel', 'gold', 'starlight'].map((n) => col[n]); // the tile tints of the step squares
 
-    const VEIL = 0.80; // the flat void veil over the old page at rest, as an alpha: squares show at 20% of their strength
-    let W = 0; let H = 0; let dpr = 1; let on = false;
-    let R = { x: 0, y: 0, w: 0, h: 0 }; let C = { x: 0, y: 0 }; let CP = null; let S = 120;
-    let markTo = { x: 0, y: 0, s: 12 };
+    let W = 0; let H = 0; let VW = 0; let VH = 0; let dpr = 1; let on = false; let top = 57; let travel = 1;
+    let R = { x: 0, y: 0, w: 0, h: 0 }; let C = { x: 0, y: 0 }; let CP = null; let CPL = null; let S = 120;
+    let markTo = { x: 0, y: 0, s: 12 }; let HT = null;
     let cells = []; let cellSq = 12; let dust = [];
+    let lat = []; let latCols = 0; let latRows = 0; let dMax = 1; let tiles = [];
 
-    // box of an element in stage coordinates, from layout offsets (immune to transforms and running animations)
+    // box of an element in stage coordinates, from layout offsets (immune to transforms)
     const off = (el) => { let x = 0; let y = 0; let n = el; while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
-    const textW = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
-    // a text element as a bar: where its text sits, as wide as its text
-    const textLine = (el) => {
-      const o = off(el); if (!o.w || !o.h) return null;
-      const s = getComputedStyle(el); const fs = parseFloat(s.fontSize); const pl = parseFloat(s.paddingLeft) || 0; const pt = parseFloat(s.paddingTop) || 0; const pb = parseFloat(s.paddingBottom) || 0;
-      const th = Math.max(4, Math.round(fs * 0.42)); const w = Math.min(o.w - pl, textW(el));
-      if (w < 2) return null;
-      return { x: o.x + pl, y: o.y + pt + (o.h - pt - pb - th) / 2, w, h: th, c: s.color };
-    };
+    const textRect = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
 
-    // ---------- the page made of squares, and the demo window in the same module
+    // ---------- the old page made of squares (variant C, unchanged) and the statement set on it
     function buildCells() {
-      const q = (s) => demo.querySelector(s); const qa = (s) => [...demo.querySelectorAll(s)];
       const m = Math.max(8, Math.round(R.w / 76)); const cols = Math.floor(R.w / m); const rows = Math.floor(R.h / m);
       const ox = Math.round(R.x + (R.w - cols * m) / 2); const oy = Math.round(R.y + (R.h - rows * m) / 2);
       cellSq = m - 2;
-
-      // the old page as opacity steps of one grey: ground, nav, image, headline, text, cards
       const A = new Float32Array(cols * rows).fill(0.09);
       const put = (u0, v0, u1, v1, a) => { const c0 = Math.round(u0 * cols); const c1 = Math.max(c0 + 1, Math.round(u1 * cols)); const r0 = Math.round(v0 * rows); const r1 = Math.max(r0 + 1, Math.round(v1 * rows)); for (let r = r0; r < Math.min(rows, r1); r += 1) for (let c = c0; c < Math.min(cols, c1); c += 1) A[r * cols + c] = a; };
       const row = (u0, r, u1, a) => { if (r < 0 || r >= rows) return; const c0 = Math.round(u0 * cols); const c1 = Math.round(u1 * cols); for (let c = c0; c < c1; c += 1) A[r * cols + c] = a; };
       const R0 = (v) => Math.round(v * rows);
       put(0, 0, 1, 3 / rows, 0.2); row(0.03, 1, 0.11, 0.9); for (let i = 0; i < 5; i += 1) row(0.42 + i * 0.09, 1, 0.42 + i * 0.09 + 0.055, 0.5); row(0.9, 1, 0.97, 0.75);
-      const im0 = R0(0.135); const im1 = R0(0.5); // the old page's hero image
+      const im0 = R0(0.135); const im1 = R0(0.5);
       put(0.03, 0.135, 0.97, 0.5, 0.26); put(0.03, 0.4, 0.97, 0.5, 0.36);
       { const c0 = Math.round(0.82 * cols); const r0 = R0(0.19); for (let r = r0; r < r0 + 5; r += 1) for (let c = c0; c < c0 + 5; c += 1) A[r * cols + c] = 0.55; }
       const hr = R0(0.56); row(0.03, hr, 0.5, 0.92); row(0.03, hr + 1, 0.5, 0.92); row(0.03, hr + 3, 0.36, 0.92); row(0.03, hr + 4, 0.36, 0.92);
@@ -111,8 +108,6 @@ export default function mountStory(hero, hooks = {}) {
       const cr = R0(0.79);
       for (let i = 0; i < 3; i += 1) { const u = 0.03 + i * 0.32; put(u, cr / rows, u + 0.3, (cr + 4) / rows, 0.3); row(u, cr + 5, u + 0.2, 0.5); row(u, cr + 6, u + 0.13, 0.34); }
 
-      // the statement: lede and seed line set on the old page, which lies under a flat void veil (every square at
-      // 1 - VEIL of its strength). The text sits over the old page's hero image, two cells in from its left edge.
       say.classList.add('is-over');
       say.style.setProperty('--say-fs', Math.max(18, Math.round(m * 3.6)) + 'px');
       const sh = say.offsetHeight;
@@ -120,28 +115,13 @@ export default function mountStory(hero, hooks = {}) {
       say.style.setProperty('--say-x', (ox + (Math.round(0.03 * cols) + 2) * m - k.x) + 'px');
       say.style.setProperty('--say-y', (oy + im0 * m + Math.round(((im1 - im0) * m - sh) / 2) - k.y) + 'px');
 
-      // the demo window, measured, in the same module: surface, edge, bar, step list, address field, swatches, type, text
-      const st = q('.dstage-extract');
-      const bar = off(q('.browser-bar')); const panel = off(q('.dnav-list')); const addr = off(q('.addr'));
-      markTo = { x: addr.x + 12 + 6, y: addr.y + addr.h / 2, s: 12 };
-      const NC = new Array(cols * rows).fill(col.penumbra); const NA = new Float32Array(cols * rows).fill(0.55);
-      const inC = (x) => Math.floor((x - ox) / m); const inR = (y) => Math.floor((y - oy) / m);
-      const area = (r, c, a) => { for (let r2 = Math.max(0, inR(r.y + m * 0.5)); r2 <= Math.min(rows - 1, inR(r.y + r.h - m * 0.5)); r2 += 1) for (let c2 = Math.max(0, inC(r.x + m * 0.5)); c2 <= Math.min(cols - 1, inC(r.x + r.w - m * 0.5)); c2 += 1) { NC[r2 * cols + c2] = c; NA[r2 * cols + c2] = a; } };
-      const strip = (r, c, a) => { const r2 = inR(r.y + r.h / 2); if (r2 < 0 || r2 >= rows) return; for (let c2 = Math.max(0, inC(r.x)); c2 <= Math.min(cols - 1, inC(r.x + r.w - 1)); c2 += 1) { NC[r2 * cols + c2] = c; NA[r2 * cols + c2] = a; } };
-      for (let i = 0; i < cols * rows; i += 1) { const r = Math.floor(i / cols); const c = i % cols; if (r <= inR(bar.y + bar.h - 1) || c <= inC(panel.x + panel.w - 1)) { NC[i] = col.steel; NA[i] = 0.38; } if (r === 0 || c === 0 || r === rows - 1 || c === cols - 1) { NC[i] = col['steel-light']; NA[i] = 0.7; } }
-      area(addr, col['steel-light'], 0.8);
-      st.querySelectorAll('.swatches i').forEach((el) => area(off(el), getComputedStyle(el).backgroundColor, 1));
-      const aa = st.querySelector('.aa'); if (aa) area(off(aa), getComputedStyle(aa).color, 0.95);
-      st.querySelectorAll('.rows i').forEach((el) => strip(off(el), col['steel-light'], 0.7));
-      const wb = st.querySelector('.win-bar'); if (wb) { const o = off(wb); strip({ x: o.x, y: o.y + o.h - 1, w: o.w, h: 1 }, col['steel-light'], 0.7); }
-      [...qa('.dnav-grp'), ...qa('.dnav-t'), ...qa('.dnav-s'), ...st.querySelectorAll('.win-url, .win-end, .mock-label, .chip')].forEach((el) => { const l = textLine(el); if (l) strip(l, l.c, 0.8); });
-
-      const rnd = rng(8862); const maxR = Math.hypot(R.w, R.h) / 2; const maxE = Math.min(cols, rows) / 2;
+      const rnd = rng(8862); const maxE = Math.min(cols, rows) / 2;
       cells = [];
       for (let r = 0; r < rows; r += 1) for (let c = 0; c < cols; c += 1) {
-        const x = ox + c * m + 1; const y = oy + r * m + 1; const dx = x + cellSq / 2 - C.x; const dy = y + cellSq / 2 - C.y; const r0 = Math.hypot(dx, dy);
+        const x = ox + c * m + 1; const y = oy + r * m + 1; const dx = x + cellSq / 2 - C.x; const dy = y + cellSq / 2 - C.y;
         const edge = Math.min(1, Math.min(c, r, cols - 1 - c, rows - 1 - r) / maxE);
-        cells.push({ x, y, a: A[r * cols + c], nc: NC[r * cols + c], na: NA[r * cols + c], r0, th0: Math.atan2(dy, dx), edge: clamp(edge + (rnd() - 0.5) * 0.16), s2: T.out[0] + T.out[1] * (r0 / maxR) + rnd() * 0.012, jx: (rnd() - 0.5) * 9, jy: (rnd() - 0.5) * 9 });
+        cells.push({ x, y, a: A[r * cols + c], r0: Math.hypot(dx, dy), th0: Math.atan2(dy, dx), edge: clamp(edge + (rnd() - 0.5) * 0.16), jx: (rnd() - 0.5) * 9, jy: (rnd() - 0.5) * 9 });
+        rnd(); // keeps the sequence of variant C (its cells drew one more number each)
       }
     }
 
@@ -162,10 +142,50 @@ export default function mountStory(hero, hooks = {}) {
       }
     }
 
-    // short viewports: the pinned stage gives up room in a fixed order (paddings, gap, demo body, step-list density)
-    // until all of it is visible under the header. Below MIN_H, or if it still does not fit: no story.
+    // ---------- the hand-over: one lattice over the viewport, anchored on the light page's demo window.
+    // A cell is lit when the front has passed it; the window's cells are also the tiles that build it.
+    function buildLattice() {
+      const sr = sotd.getBoundingClientRect(); const pin = parseFloat(sotd.style.getPropertyValue('--pin-top')) || 0;
+      const rel = (r) => ({ x: r.left - sr.left, y: r.top - sr.top + pin, w: r.width, h: r.height }); // where it is while the hero is pinned
+      const win = rel(demo.getBoundingClientRect());
+      const mk = rel(lightMark.getBoundingClientRect());
+      markTo = { x: mk.x + mk.w / 2, y: mk.y + mk.h / 2, s: mk.w };
+      const sx = C.x; const sy = C.y + top; // the star, in viewport coordinates
+      const ox = Math.round(win.x); const oy = Math.round(win.y);
+      const c0 = -Math.ceil(ox / G); const r0 = -Math.ceil(oy / G);
+      latCols = Math.ceil((VW - ox) / G) - c0; latRows = Math.ceil((VH - oy) / G) - r0;
+      const ar = Math.max(sy, VH - sy) / Math.max(sx, VW - sx); // the front is page-shaped: it reaches the four edges together
+      const rnd = rng(40213); lat = []; dMax = 1;
+      for (let r = 0; r < latRows; r += 1) for (let c = 0; c < latCols; c += 1) {
+        const x = ox + (c0 + c) * G; const y = oy + (r0 + r) * G;
+        const dx = Math.abs(x + G / 2 - sx) * ar; const dy = Math.abs(y + G / 2 - sy);
+        const d = Math.sqrt(Math.sqrt(dx * dx * dx * dx + dy * dy * dy * dy)) + (rnd() - 0.5) * 1.7 * G; // a rounded square, with a ragged edge
+        if (d > dMax) dMax = d;
+        lat.push({ x, y, d });
+      }
+      // the window's tiles: every lattice cell inside the window that is on screen
+      const tc = Math.ceil(win.w / G); const trn = Math.min(Math.ceil(win.h / G), Math.ceil((VH - oy) / G));
+      const rn2 = rng(977); tiles = []; let far = 1;
+      for (let r = 0; r < trn; r += 1) for (let c = 0; c < tc; c += 1) {
+        const x = ox + c * G; const y = oy + r * G; const w = Math.min(G, win.x + win.w - x); const h = Math.min(G, win.y + win.h - y);
+        const dx = x + w / 2 - sx; const dy = y + h / 2 - sy; const d = Math.hypot(dx, dy); if (d > far) far = d;
+        tiles.push({ x, y, w, h, d, th: Math.atan2(dy, dx), held: d < S * 0.8, j: rn2(), tint: INK[Math.floor(rn2() * INK.length)] });
+      }
+      tiles.forEach((t) => { t.s = T.win[0] + T.win[1] * (t.d / far) + t.j * 0.012; });
+      tiles.sort((a, b) => b.d - a.d); // the near ones are drawn last, over the ones still flying past
+
+      // the headline: from its place on the dark page to the light headline's box (same words, larger)
+      head.style.transform = '';
+      const hb = head.getBoundingClientRect(); const dt = textRect(head);
+      const lt0 = textRect(lightH1); const lt = rel(lt0);
+      const kx = lt.w / dt.width; const ky = parseFloat(getComputedStyle(lightH1).fontSize) / parseFloat(getComputedStyle(head).fontSize);
+      HT = { x: lt.x - hb.left - kx * (dt.left - hb.left), y: lt.y + lt.h / 2 - hb.top - ky * (dt.top + dt.height / 2 - hb.top), kx, ky };
+      CPL = { x: lt.x - 10, y: lt.y - top - 4, w: lt.w + 20, h: lt.h + 22 };
+    }
+
+    // short viewports: the pinned stage gives up room in a fixed order until all of it is visible under the header
     const MIN_H = 660;
-    const FIT = ['--fit-pad-t', '--fit-pad-b', '--fit-gap', '--fit-body', '--fit-k'];
+    const navH = () => navDark.offsetHeight || 57;
     function fits() {
       FIT.forEach((n) => stage.style.removeProperty(n));
       if (innerHeight < MIN_H) return false;
@@ -174,89 +194,60 @@ export default function mountStory(hero, hooks = {}) {
       const px = (n, from, to) => { const over = natural() - avail; if (over > 0) stage.style.setProperty(n, Math.max(to, from - Math.ceil(over)) + 'px'); return over > 0; };
       if (!px('--fit-pad-t', 40, 14) || !px('--fit-pad-b', 48, 16) || !px('--fit-gap', 40, 18) || !px('--fit-body', 480, 340)) return true;
       if (natural() <= avail) return true;
-      stage.style.setProperty('--fit-body', '340px'); // from here the demo is as tall as its content, and the content tightens
+      stage.style.setProperty('--fit-body', '340px');
       let k = 0;
       for (let i = 0; i < 6 && k < 1; i += 1) { const over = natural() - avail; if (over <= 0) return true; k = Math.min(1, k + over / 80); stage.style.setProperty('--fit-k', k.toFixed(3)); }
       return natural() <= avail + 0.5;
     }
 
-    let boxW = -1; let boxH = -1;
     function layout() {
-      if (!stage.isConnected) return;
-      open(); // every mock mounted, the demo's stage area unlocked: natural sizes from here to close()
       const base = !reducedMq.matches && innerWidth >= 760;
       root.classList.toggle('story-on', base);
-      hero.style.height = ''; sayRest();
-      const want = base && fits(); // the whole stage must be visible while pinned, or there is no story
-      if (!want) FIT.forEach((n) => stage.style.removeProperty(n));
-      on = want;
+      sayRest(); head.style.transform = '';
+      const want = base && fits(); // the whole dark stage must be visible, or there is no story
+      const was = on; on = want;
       root.classList.toggle('story-on', on);
-      if (on) {
-        copy.style.minHeight = copy.offsetHeight + 'px'; // the row keeps the room the lede needs when it comes back
-        hero.style.height = Math.round(stage.offsetHeight + LEN * innerHeight) + 'px';
-      } else { stage.style.removeProperty('--demo-o'); stage.classList.add('is-landed'); demo.dispatchEvent(new Event('story:off')); }
+      if (!on) { unpin(); cells = []; if (was) demo.dispatchEvent(new Event('story:off')); root.classList.remove('story-wait'); fxc.clearRect(0, 0, fx.width, fx.height); return; }
+      open(); // every mock mounted, the demo's stage area unlocked: natural sizes from here to close()
+      copy.style.minHeight = copy.offsetHeight + 'px';
+      top = navH(); VW = root.clientWidth; VH = innerHeight; travel = Math.round(LEN * VH);
+      // the light hero is pinned where it stands at the top of the page for the length of the story, then scrolls on
+      track.style.removeProperty('--travel');
+      sotd.style.setProperty('--pin-top', (track.getBoundingClientRect().top + scrollY) + 'px');
+      track.style.setProperty('--travel', travel + 'px');
       W = stage.clientWidth; H = stage.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      R = off(demo); C = { x: R.x + R.w / 2, y: R.y + R.h / 2 };
+      fx.width = Math.round(VW * dpr); fx.height = Math.round(VH * dpr);
+      R = off(ph); C = { x: R.x + R.w / 2, y: R.y + R.h / 2 };
       S = Math.round(Math.min(R.h * 0.36, R.w * 0.3, 200) / 32) * 32;
       const c = off(copy); CP = { x: c.x - 4, y: c.y - 14, w: c.w + 8, h: c.h + 18 };
-      buildDust();
-      if (on) buildCells(); else cells = [];
+      buildDust(); buildCells(); buildLattice();
       close();
-      boxW = demo.offsetWidth; boxH = demo.offsetHeight;
-      cur = -1; sayOver = null; lastSay = -1; kick();
+      cur = -1; lastSay = -1; lastHead = -1; lastLit = -1; lastO = -1; kick();
     }
 
-    // ---------- drawing
+    // ---------- drawing: the dark canvas (inside .night, so the light cuts it away with everything else)
     function drawCells(p) {
       const sq = cellSq; const veil = 1 - VEIL * (1 - smooth(seg(p, T.lift[0], T.lift[1])));
       for (let i = 0; i < cells.length; i += 1) {
         const c = cells[i];
-        if (p < T.mid) {
-          const s0 = T.fall[0] + T.fall[1] * c.edge; const u = seg(p, s0, s0 + T.fall[2]); if (u >= 1) continue;
-          const bj = smooth(seg(p, T.loose + 0.07 * c.edge, T.loose + 0.045 + 0.07 * c.edge)); // come loose: the edges first
-          if (bj <= 0) { ctx.globalAlpha = c.a * veil; ctx.fillStyle = col.dust; ctx.fillRect(c.x, c.y, sq, sq); continue; } // at rest, on the module, under the veil until it lifts
-          const rad = c.r0 * (1 - Math.pow(u, 2.2)); const th = c.th0 + SWIRL * Math.pow(u, 1.9); const k = smooth(u); const s = lerp(sq, 4, k); const j = bj * (1 - k);
-          ctx.globalAlpha = lerp(c.a, 0.95, smooth(seg(u, 0, 0.5))) * (1 - seg(u, 0.9, 1));
-          ctx.fillStyle = mixQ(col.dust, col.gold, smooth(seg(u, 0.2, 0.8))); // warm from grey to gold on the way in
-          ctx.fillRect(C.x + rad * Math.cos(th) + c.jx * j - s / 2, C.y + rad * Math.sin(th) + c.jy * j - s / 2, s, s);
-        } else {
-          const v = seg(p, c.s2, c.s2 + T.out[2]); if (v <= 0) continue;
-          if (v >= 1) { ctx.globalAlpha = c.na; ctx.fillStyle = c.nc; ctx.fillRect(c.x, c.y, sq, sq); continue; }
-          const e = easeOut(v); const th = c.th0 - SWIRL * Math.pow(1 - e, 1.15); const s = lerp(4, sq, smooth(e));
-          ctx.globalAlpha = lerp(0.95, c.na, e) * seg(v, 0, 0.1);
-          ctx.fillStyle = mixQ(col.gold, c.nc, smooth(seg(e, 0.3, 0.9)));
-          ctx.fillRect(C.x + c.r0 * e * Math.cos(th) - s / 2, C.y + c.r0 * e * Math.sin(th) - s / 2, s, s);
-        }
+        const s0 = T.fall[0] + T.fall[1] * c.edge; const u = seg(p, s0, s0 + T.fall[2]); if (u >= 1) continue;
+        const bj = smooth(seg(p, T.loose + 0.07 * c.edge, T.loose + 0.045 + 0.07 * c.edge));
+        if (bj <= 0) { ctx.globalAlpha = c.a * veil; ctx.fillStyle = col.dust; ctx.fillRect(c.x, c.y, sq, sq); continue; }
+        const rad = c.r0 * (1 - Math.pow(u, 2.2)); const th = c.th0 + SWIRL * Math.pow(u, 1.9); const k = smooth(u); const s = lerp(sq, 4, k); const j = bj * (1 - k);
+        ctx.globalAlpha = lerp(c.a, 0.95, smooth(seg(u, 0, 0.5))) * (1 - seg(u, 0.9, 1));
+        ctx.fillStyle = mixQ(col.dust, col.gold, smooth(seg(u, 0.2, 0.8)));
+        ctx.fillRect(C.x + rad * Math.cos(th) + c.jx * j - s / 2, C.y + rad * Math.sin(th) + c.jy * j - s / 2, s, s);
       }
       ctx.globalAlpha = 1;
     }
 
-    // the mark: [x, y, size, tone] on its 32-unit grid; core first, then the inner and outer rays
-    const MARK = [[13, 13, 6, 'halo', 1], [14, 8, 4, 'gold', 0.7], [20, 14, 4, 'gold', 0.7], [14, 20, 4, 'gold', 0.7], [8, 14, 4, 'gold', 0.7], [14, 2, 4, 'gold', 1], [26, 14, 4, 'gold', 1], [14, 26, 4, 'gold', 1], [2, 14, 4, 'gold', 1]];
-    function starPresence(p) { return seg(p, T.star[0], T.star[0] + 0.07) * (1 - seg(p, 0.9, 0.96)); }
-    function drawStar(p) {
-      const born = seg(p, T.star[0], T.star[1]); if (born <= 0 || p >= 0.96) return;
-      const out = smooth(seg(p, T.mark[0], T.mark[1]));
-      const size = lerp(S, markTo.s, out); const cx = lerp(C.x, markTo.x, out); const cy = lerp(C.y, markTo.y, out);
-      const un = size / 32; const fade = 1 - seg(p, 0.9, 0.96);
-      MARK.forEach((m, i) => {
-        const t = smooth(seg(born, (i / MARK.length) * 0.78, (i / MARK.length) * 0.78 + 0.22)); if (t <= 0) return;
-        const sz = m[2] * un * (0.4 + 0.6 * t);
-        const mx = cx + (m[0] + m[2] / 2 - 16) * un; const my = cy + (m[1] + m[2] / 2 - 16) * un;
-        ctx.globalAlpha = t * m[4] * fade; ctx.fillStyle = col[m[3]];
-        ctx.fillRect(Math.round(mx - sz / 2), Math.round(my - sz / 2), Math.round(sz), Math.round(sz));
-      });
-      ctx.globalAlpha = 1;
-    }
-
     function drawDust(p, time) {
-      // the pull: dust tightens and brightens toward the star beat, then relaxes to where it started
-      const g = on ? smooth(seg(p, 0.12, 0.5)) * (1 - smooth(seg(p, 0.6, 0.93))) : 0;
-      const turn = (on ? p * 1.15 : 0) + time * 0.012; // idle drift of the dust, with no scroll (was 0.004: barely moving)
-      const D = Math.hypot(W, H) / 2; const clear = S * 0.72 * starPresence(p);
-      const base = on ? 0.8 + 0.2 * g : 0.8; // resting strength of the dust (was 0.5: too faint)
-      const hold = on ? smooth(seg(p, T.loose, T.loose + 0.13)) : 1; // nothing drifts over the old page while it is whole
+      const g = smooth(seg(p, 0.12, 0.5)) * (1 - smooth(seg(p, 0.6, 0.93)));
+      const turn = p * 1.15 + time * 0.012;
+      const D = Math.hypot(W, H) / 2; const clear = S * 0.72 * seg(p, T.star[0], T.star[0] + 0.07);
+      const base = 0.8 + 0.2 * g;
+      const hold = smooth(seg(p, T.loose, T.loose + 0.13)); // nothing drifts over the old page while it is whole
       for (let i = 0; i < dust.length; i += 1) {
         const d = dust[i]; const f = d.r / D;
         const r2 = d.r * (1 - g * 0.42 * (1 - f * 0.55));
@@ -280,65 +271,145 @@ export default function mountStory(hero, hooks = {}) {
       ctx.globalAlpha = 1;
     }
 
-    // the void scrim: nothing, dust or square, shows behind the headline row
-    function scrim() {
+    // the void scrim: nothing, dust or square, shows behind the headline; it follows the headline as it grows
+    function scrim(hk) {
       if (!CP) return;
-      const F = 44; const x0 = CP.x; const y0 = CP.y; const x1 = CP.x + CP.w; const y1 = CP.y + CP.h;
+      const x0 = lerp(CP.x, CPL.x, hk); const y0 = lerp(CP.y, CPL.y, hk); const w = lerp(CP.w, CPL.w, hk); const h = lerp(CP.h, CPL.h, hk);
+      const F = 44; const x1 = x0 + w; const y1 = y0 + h;
       ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = 1;
-      ctx.fillStyle = '#000'; ctx.fillRect(x0, y0, CP.w, CP.h);
-      const band = (gx0, gy0, gx1, gy1, x, y, w, h) => { const g = ctx.createLinearGradient(gx0, gy0, gx1, gy1); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); };
-      band(0, y1, 0, y1 + F, x0, y1, CP.w, F); band(0, y0, 0, y0 - F, x0, y0 - F, CP.w, F);
-      band(x0, 0, x0 - F, 0, x0 - F, y0, F, CP.h); band(x1, 0, x1 + F, 0, x1, y0, F, CP.h);
+      ctx.fillStyle = '#000'; ctx.fillRect(x0, y0, w, h);
+      const band = (gx0, gy0, gx1, gy1, x, y, bw, bh) => { const g = ctx.createLinearGradient(gx0, gy0, gx1, gy1); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(x, y, bw, bh); };
+      band(0, y1, 0, y1 + F, x0, y1, w, F); band(0, y0, 0, y0 - F, x0, y0 - F, w, F);
+      band(x0, 0, x0 - F, 0, x0 - F, y0, F, h); band(x1, 0, x1 + F, 0, x1, y0, F, h);
       ctx.restore();
     }
 
-    function draw(p, time) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      drawDust(p, time);
-      if (on) { drawCells(p); drawStar(p); }
-      scrim();
+    // ---------- drawing: the top canvas (viewport): the light front, the window tiles, the star
+    // the mark: [x, y, size, tone, strength] on its 32-unit grid; core first, then the inner and outer rays
+    const MARK = [[13, 13, 6, 'halo', 1], [14, 8, 4, 'gold', 0.7], [20, 14, 4, 'gold', 0.7], [14, 20, 4, 'gold', 0.7], [8, 14, 4, 'gold', 0.7], [14, 2, 4, 'gold', 1], [26, 14, 4, 'gold', 1], [14, 26, 4, 'gold', 1], [2, 14, 4, 'gold', 1]];
+    const front = (p) => lerp(S * 0.62, dMax + 2 * G, Math.pow(seg(p, T.light[0], T.light[1]), 1.15)); // it leaves the star's own dark square at once
+    function drawFx(p) {
+      fxc.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fxc.clearRect(0, 0, VW, VH);
+      if (p <= T.star[0] || p >= T.demo[1]) return;
+      const sx = C.x; const sy = C.y + top;
+      // the light front: a gold square grows in each dark cell, the cell turns flat halo, flat bright, then it is the page
+      if (p > T.light[0] && p < T.light[1]) {
+        const f = front(p);
+        for (let i = 0; i < lat.length; i += 1) {
+          const c = lat[i]; const a = (f - c.d) / G;
+          if (a <= -LEAD || a >= HOT[1][0]) continue;
+          if (a < 0) { const s = Math.max(2, Math.round(G * (1 + a / LEAD) / 2) * 2); fxc.fillStyle = col.gold; fxc.fillRect(c.x + (G - s) / 2, c.y + (G - s) / 2, s, s); } else { fxc.fillStyle = col[a < HOT[0][0] ? HOT[0][1] : HOT[1][1]]; fxc.fillRect(c.x, c.y, G, G); }
+        }
+      }
+      // the window: tiles leave the star, nearest first, and land on the lattice; the ones under the star are there from the start
+      if (p >= T.light[0]) {
+        const out = 1 - smooth(seg(p, T.demo[0], T.demo[1])); const ground = mixQ(col.void, INK[0], seg(p, T.light[0] + 0.02, T.light[0] + 0.1)); // night under the star until the light surrounds it, then the window's ground
+        for (let i = 0; i < tiles.length; i += 1) {
+          const t = tiles[i]; const v = t.held ? 1 : seg(p, t.s, t.s + T.win[2]); if (v <= 0) continue;
+          if (v >= 1) { fxc.globalAlpha = out; fxc.fillStyle = ground; fxc.fillRect(t.x, t.y, t.w, t.h); continue; }
+          const e = easeOut(v); const th = t.th - 0.9 * Math.pow(1 - e, 1.15); const k = smooth(seg(e, 0.72, 1)); const w = lerp(7, t.w, k); const h = lerp(7, t.h, k); // a small square in flight, a tile as it lands
+          fxc.globalAlpha = seg(v, 0, 0.12);
+          fxc.fillStyle = e > 0.93 ? ground : mixQ(col.gold, t.tint, smooth(seg(e, 0.3, 0.75)));
+          fxc.fillRect(sx + t.d * e * Math.cos(th) - w / 2, sy + t.d * e * Math.sin(th) - h / 2, w - 1, h - 1);
+        }
+        fxc.globalAlpha = 1;
+      }
+      // the star: builds as the squares arrive, flares flat bright as it ignites, then travels into the address bar's mark
+      const born = seg(p, T.star[0], T.star[1]); if (born <= 0) return;
+      const go = smooth(seg(p, T.mark[0], T.mark[1]));
+      const size = lerp(S, markTo.s, go); const cx = lerp(sx, markTo.x, go); const cy = lerp(sy, markTo.y, go);
+      const un = size / 32; const fade = 1 - seg(p, T.demo[0], T.demo[1]);
+      const flare = p > T.light[0] - 0.012 && p < T.light[0] + 0.035;
+      MARK.forEach((m, i) => {
+        const t = smooth(seg(born, (i / MARK.length) * 0.78, (i / MARK.length) * 0.78 + 0.22)); if (t <= 0) return;
+        const sz = m[2] * un * (0.4 + 0.6 * t);
+        const mx = cx + (m[0] + m[2] / 2 - 16) * un; const my = cy + (m[1] + m[2] / 2 - 16) * un;
+        fxc.globalAlpha = t * (flare ? 1 : m[4]) * fade; fxc.fillStyle = flare ? col['starlight-bright'] : col[m[3]];
+        fxc.fillRect(Math.round(mx - sz / 2), Math.round(my - sz / 2), Math.round(sz), Math.round(sz));
+      });
+      fxc.globalAlpha = 1;
+    }
+
+    // the dark layer is cut away where the light has passed: one rectangle per run of unlit cells, per row
+    let lastLit = -1;
+    function cut(p) {
+      let lit = 0; let d = '';
+      if (p > T.light[0]) {
+        const f = front(p);
+        for (let r = 0; r < latRows; r += 1) {
+          let run = -1;
+          for (let c = 0; c <= latCols; c += 1) {
+            const dark = c < latCols && lat[r * latCols + c].d > f;
+            if (dark && run < 0) run = c;
+            else if (!dark && run >= 0) { const a = lat[r * latCols + run]; d += 'M' + a.x + ' ' + a.y + 'h' + ((c - run) * G) + 'v' + (G + 0.5) + 'h' + (-(c - run) * G) + 'z'; run = -1; }
+            if (!dark && c < latCols) lit += 1;
+          }
+        }
+      }
+      if (lit === lastLit) return lit;
+      lastLit = lit;
+      const all = lit >= lat.length;
+      night.classList.toggle('is-lit', all);
+      night.style.clipPath = lit === 0 || all ? '' : 'path("' + d + '")';
+      return lit;
     }
 
     // ---------- the clock: scroll position, eased a little so a notched wheel does not stutter
-    let cur = -1; let raf = 0; let visible = true; let landed = false; let lastO = -1; let sayOver = null; let lastSay = -1; const t0 = performance.now();
-    const navH = () => (header ? header.offsetHeight : 57);
-    const progress = () => { const span = hero.offsetHeight - stage.offsetHeight; return span > 0 ? clamp((navH() - hero.getBoundingClientRect().top) / span) : 1; };
+    let cur = -1; let raf = 0; let landed = false; let lastO = -1; let lastSay = -1; let lastHead = -1; const t0 = performance.now();
+    const progress = () => clamp(scrollY / travel);
     function frame(now) {
       raf = 0;
-      if (!stage.isConnected) return;
-      const target = on ? progress() : 1;
-      // ease toward the scroll position; a jump (an anchor link, End, a dragged scrollbar) is taken at once, never played through
+      if (!on) return;
+      const target = progress();
+      // a jump (an anchor link, End, a dragged scrollbar, a reload mid-page) is taken at once, never played through
       const gap = Math.abs(target - cur);
       cur = cur < 0 || gap < 0.0005 || gap > 0.2 ? target : cur + (target - cur) * 0.22;
-      draw(cur, on ? (now - t0) / 1000 : 0);
-      if (on) {
-        const o = Math.round(smooth(seg(cur, T.demo[0], T.demo[1])) * 1000) / 1000;
-        if (o !== lastO) { lastO = o; stage.style.setProperty('--demo-o', o); }
-        // the lede and seed line: on the old page until it starts to go, beside the headline once the demo lands; it changes place while invisible
-        const over = cur < 0.5; if (over !== sayOver) { sayOver = over; say.classList.toggle('is-over', over); }
-        const so = Math.round((over ? 1 - smooth(seg(cur, T.sayOut[0], T.sayOut[1])) : smooth(seg(cur, T.sayIn[0], T.sayIn[1]))) * 1000) / 1000;
-        if (so !== lastSay) { lastSay = so; say.style.setProperty('--say-o', so); say.style.setProperty('--say-dy', (over ? -8 * (1 - so) : 0).toFixed(1) + 'px'); }
-        if (!landed && cur >= T.land) { landed = true; stage.classList.add('is-landed'); demo.dispatchEvent(new Event('story:land')); } else if (landed && cur < T.unland) { landed = false; stage.classList.remove('is-landed'); demo.dispatchEvent(new Event('story:lift')); }
-        if (visible && !document.hidden) raf = requestAnimationFrame(frame); // the dust keeps a slow drift while the stage is on screen
+      const p = cur;
+      const lit = cut(p);
+      const dark = lit < lat.length;
+      if (dark) {
+        const hk = smooth(seg(p, T.head[0], T.head[1]));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+        drawDust(p, (now - t0) / 1000); drawCells(p); scrim(hk);
+        const hq = Math.round(hk * 2000) / 2000;
+        if (hq !== lastHead) { lastHead = hq; head.style.transform = hq ? 'translate(' + (HT.x * hq).toFixed(2) + 'px,' + (HT.y * hq).toFixed(2) + 'px) scale(' + lerp(1, HT.kx, hq).toFixed(4) + ',' + lerp(1, HT.ky, hq).toFixed(4) + ')' : ''; }
+        const so = Math.round((1 - smooth(seg(p, T.sayOut[0], T.sayOut[1]))) * 1000) / 1000;
+        if (so !== lastSay) { lastSay = so; say.style.setProperty('--say-o', so); say.style.setProperty('--say-dy', (-8 * (1 - so)).toFixed(1) + 'px'); }
       }
+      drawFx(p);
+      const o = p >= T.demo[0] ? 1 : 0; // the real demo is hidden until the tiles cover it
+      if (o !== lastO) { lastO = o; sotd.style.setProperty('--demo-o', o); }
+      if (!landed && p >= T.land) { landed = true; demo.dispatchEvent(new Event('story:land')); } else if (landed && p < T.unland) { landed = false; demo.dispatchEvent(new Event('story:lift')); }
+      if (window.storySettled || scrollY > 0) root.classList.remove('story-wait');
+      // keep going while the scroll is being caught up, or while the dark page is on screen (the dust drifts)
+      if (Math.abs(target - cur) > 0.0005 || (dark && !document.hidden)) raf = requestAnimationFrame(frame);
     }
     function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); }).observe(stage);
     addEventListener('scroll', kick, { passive: true });
     document.addEventListener('visibilitychange', kick);
-    let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { landed = false; lastO = -1; stage.classList.remove('is-landed'); layout(); }, 80); }, { passive: true });
+    let rz = 0; const relayout = () => { clearTimeout(rz); rz = setTimeout(layout, 80); };
+    addEventListener('resize', relayout, { passive: true });
     if (reducedMq.addEventListener) reducedMq.addEventListener('change', layout);
     addEventListener('load', layout);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-    // the demo's box changed without a resize (the brand font arrived, the stage area was locked): measure again
-    if ('ResizeObserver' in window) { let ro = 0; new ResizeObserver(() => { if (demo.offsetWidth === boxW && demo.offsetHeight === boxH) return; clearTimeout(ro); ro = setTimeout(() => { if (demo.offsetWidth !== boxW || demo.offsetHeight !== boxH) layout(); }, 60); }).observe(demo); }
-    // keyboard: focus entering the demo before it has landed takes the reader to the end of the story
-    demo.addEventListener('focusin', () => { if (on && !landed) scrollTo({ top: hero.offsetTop + hero.offsetHeight - stage.offsetHeight - navH() + 1, behavior: 'instant' }); });
+    // the light hero changes size when the brand font arrives (fonts.css is loaded after first paint)
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', relayout);
+    if ('ResizeObserver' in window) { let first = true; new ResizeObserver(() => { if (first) first = false; else relayout(); }).observe(sotd); }
+    // the page may be loading towards an anchor: scripts.js says when it has arrived
+    addEventListener('story:settled', kick);
+    // keyboard: the real header and demo lie under the dark page. A focused header link shows its ring on the dark twin;
+    // focus entering the demo before it has landed takes the reader to the end of the story.
+    const header = document.querySelector('body > header');
+    const twinOf = (a) => { const real = [...header.querySelectorAll('.header-main__container a')]; return navDark.querySelectorAll('a')[real.indexOf(a)]; };
+    const unring = () => navDark.querySelectorAll('.kb').forEach((n) => n.classList.remove('kb'));
+    if (header) {
+      header.addEventListener('focusin', (e) => { unring(); const a = e.target.closest('a'); const t = a && twinOf(a); if (t && a.matches(':focus-visible')) t.classList.add('kb'); });
+      header.addEventListener('focusout', unring);
+    }
+    demo.addEventListener('focusin', () => { if (on && !landed) scrollTo({ top: travel, behavior: 'instant' }); });
     layout();
   } catch (err) {
     giveUp();
     throw err;
   }
-
 }

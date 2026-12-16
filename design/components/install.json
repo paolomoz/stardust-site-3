@@ -4,27 +4,42 @@
   "title": "Install — install it, docs included",
   "anatomy": [
     {
+      "part": "card",
+      "selector": ".card-recommendation",
+      "description": "A void card; two side by side, stacked under 768px.",
+      "repeats": true
+    },
+    {
       "part": "heading",
-      "selector": ".final-head .h2"
+      "selector": ".card-recommendation__title"
     },
     {
       "part": "lede",
-      "selector": ".final-head .lede"
+      "selector": ".card-recommendation__text"
     },
     {
-      "part": "actions",
-      "selector": ".final-head .actions",
-      "description": "Copy-install (primary; copies the /plugin commands) and README (secondary)."
+      "part": "install",
+      "selector": ".card-recommendation__cta a",
+      "description": "Outlined button on the dark card: copies the authored /plugin commands and says “Copied”."
     },
     {
-      "part": "quote",
-      "selector": "figure.quote.compact",
-      "description": "Compact notebook quote."
+      "part": "readme",
+      "selector": ".card-recommendation__footer a",
+      "description": "Underlined link, bottom right of the first card."
+    },
+    {
+      "part": "terminal-title",
+      "selector": ".card-recommendation__eyebrow"
     },
     {
       "part": "terminal",
-      "selector": ".window.chat",
-      "description": "Chat-style terminal session."
+      "selector": ".t-lines",
+      "description": "The session: a prompt line shares its row with the command after it (.t-prompt, .t-cmd); output lines are muted (.t-out)."
+    },
+    {
+      "part": "quote",
+      "selector": "figure.card-directory-sp--wide",
+      "description": "The quote card under the two cards."
     }
   ],
   "properties": [
@@ -43,14 +58,14 @@
     {
       "name": "install",
       "type": "link",
-      "part": "actions",
+      "part": "install",
       "description": "<strong><a> “Copy install”.",
       "required": true
     },
     {
       "name": "readme",
       "type": "link",
-      "part": "actions",
+      "part": "readme",
       "description": "<em><a> README."
     },
     {

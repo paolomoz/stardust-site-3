@@ -10,14 +10,18 @@ lifecycle: interim
 
 ## 2. Rules and reasons
 
-the chapter opener (v3 prototype): a full-bleed accent band with the chapter
-label, then the chapter heading + lede. Variants: `redesign` | `migrate` (+ `band`) — the variant
-names the anchor the nav links to (#redesign, #migrate) and the section's look.
-Variant C: beside the heading sits the fork echo (`.chapter-fork`, aria-hidden): the old page A,
-an arrow, and where this chapter brings it (a new design; the same page on the new base). It is
-presentational: the two letters are clones of the doors block's authored A / B (instrumentation
-stripped, EW4); without a doors block the pages are drawn without letters. The chapter's quote
-block closes the chapter (authored after the last step), it no longer sits under the intro.
-Decode tier: template-slotted.
+The chapter opener (light design): a small label, the heading in the copy column under a rule
+that starts at the chapter's route line (13px square on the line), and the lede in the column
+beside it. `redesign` puts the chapter on the left line, `migrate` on the right one and mirrors
+it. The section takes the variant's name as its id (the anchor the header, the fork and the
+footer link to); another element holding that id (a heading auto-id) gives it up.
+The block also lays out its section: the opener and the section's step blocks go on the route
+line together (`.inner > .route-run > opener + .steps`), and whatever else the section holds
+(the platform rows of the flow block, the quote) follows below in authored order. Block wrappers
+are moved whole; nothing is re-created. So a flow block authored between the opener and the steps
+is displayed after the steps, as the design has it.
+Decode tier: template-slotted. The heading's authored line break is kept in the document and not
+displayed.
 
-Authoring rows: 1. <p> label · 2. <h2> heading (<br> = line break) · 3. <p> lede
+Authoring rows:
+  1. <p> label   2. <h2> heading   3. <p> lede

@@ -5,22 +5,23 @@
   "anatomy": [
     {
       "part": "heading",
-      "selector": ".sec-head .h2"
-    },
-    {
-      "part": "lede",
-      "selector": ".sec-head .lede"
-    },
-    {
-      "part": "action",
-      "selector": ".sec-action",
-      "description": "Secondary button."
+      "selector": ".c-heading__middle.heading-5"
     },
     {
       "part": "figure",
-      "selector": ".media-card",
-      "repeats": true,
-      "description": "Captioned screenshot; the second is the “after”."
+      "selector": ".grid-cards > li",
+      "description": "A screenshot (rounded 14px, cropped to 898:642) and its caption. The first is 5/12 wide, the second 7/12, bottom-aligned; the Redesign line turns into the first, crosses to the second and ends there in a square.",
+      "repeats": true
+    },
+    {
+      "part": "lede",
+      "selector": ".c-view-all__row span",
+      "description": "Under the second screenshot."
+    },
+    {
+      "part": "action",
+      "selector": ".c-view-all__row a",
+      "description": "Underlined link with an arrow drawn before it."
     }
   ],
   "properties": [

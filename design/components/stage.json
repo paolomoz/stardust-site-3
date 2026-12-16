@@ -1,42 +1,47 @@
 {
   "$schema": "https://stardust/schema/component/1",
   "name": "stage",
-  "title": "Stage — the hero story",
+  "title": "Stage — the hero, and the dark opening over it",
   "anatomy": [
     {
-      "part": "story",
-      "selector": ".story-canvas",
-      "description": "One 2D canvas behind the hero: the dust (squares and hairline page fragments), the old page as a mosaic of squares in the demo’s own rectangle, the star, and the same squares coming back as the demo window. Presentational, aria-hidden."
-    },
-    {
-      "part": "copy",
-      "selector": ".story-copy",
-      "description": "The headline row: the headline left, the statement right."
+      "part": "seed",
+      "selector": ".c-sotd__subtitle",
+      "description": "Seed line above the headline: a tag and its tail."
     },
     {
       "part": "headline",
-      "selector": ".display",
-      "description": "The page h1, left of the copy row."
-    },
-    {
-      "part": "statement",
-      "selector": ".story-say",
-      "description": "Lede and seed line as one element with two places: set on the veiled old page (.is-over, placed by the story) for the first half of the story, beside the headline for the second half and in every fallback."
+      "selector": ".c-heading__middle.heading-1",
+      "description": "The page h1, giant, sentence case."
     },
     {
       "part": "lede",
-      "selector": ".hero-lede",
-      "description": "Lede: <strong> = gold accent verbs, <em> = gold-highlighted close."
-    },
-    {
-      "part": "seed",
-      "selector": ".hero-seed",
-      "description": "Today’s seed line; the md5 hash is generated at runtime."
+      "selector": ".c-heading__short-desc",
+      "description": "In the right column under the headline: <strong> bold, <em> bold with a gold underline."
     },
     {
       "part": "demo",
-      "selector": ".story-demo .demo",
-      "description": "Browser-framed demo of the six chapter mocks, cloned from the step blocks. The story ends on it: the squares land as its window and it starts running when they have landed."
+      "selector": ".c-sotd__cover .demo",
+      "description": "Browser-framed live demo of the six chapter mocks, cloned from the step blocks; the trunk of the route lines starts at its bottom left."
+    },
+    {
+      "part": "opening",
+      "selector": ".night",
+      "description": "The dark opening: a fixed, aria-hidden twin of the previous design’s first screen (header, headline, statement, canvas), appended to the body only where the story plays, and cut away by the light."
+    },
+    {
+      "part": "statement",
+      "selector": ".night .story-say",
+      "description": "Lede and seed line set on the old page of squares; gone before the first square moves."
+    },
+    {
+      "part": "story",
+      "selector": ".night .story-canvas",
+      "description": "2D canvas inside the dark layer: dust, the old page as a mosaic of squares, the collapse."
+    },
+    {
+      "part": "light",
+      "selector": ".story-fx",
+      "description": "2D canvas over everything: the star, the light front, the window tiles. aria-hidden."
     }
   ],
   "properties": [
@@ -51,14 +56,14 @@
       "name": "lede",
       "type": "richtext",
       "part": "lede",
-      "description": "Line 1, <br>, <strong>accent verbs</strong>, <em>highlighted close</em>.",
+      "description": "Line 1, <br>, <strong>bold verbs</strong>, <em>the close, underlined in gold</em>.",
       "required": true
     },
     {
       "name": "seed",
       "type": "richtext",
       "part": "seed",
-      "description": "<strong>seed</strong> then the tail text; the hash is inserted between."
+      "description": "<strong>seed</strong> (a tag) then the tail text. The dark opening shows today’s md5 hash between the two."
     }
   ],
   "looks": [
@@ -69,7 +74,8 @@
   "related": {
     "uses": [
       "chapter-intro",
-      "step"
+      "step",
+      "header"
     ]
   }
 }

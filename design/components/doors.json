@@ -1,62 +1,58 @@
 {
   "$schema": "https://stardust/schema/component/1",
   "name": "doors",
-  "title": "Doors — two ways in, as a fork",
+  "title": "Doors — two ways in, the fork of the route lines",
   "anatomy": [
     {
       "part": "head",
-      "selector": ".sec-head",
-      "description": "The section’s default content (h2 + lede) moved into the band."
-    },
-    {
-      "part": "source",
-      "selector": ".fork-src",
-      "description": "The one old page (A) both routes start from, on its old base; it carries the first door’s A letter. aria-hidden."
+      "selector": ".c-heading",
+      "description": "The section’s default content (h2 as a giant heading, lede in the right column), moved into the block."
     },
     {
       "part": "fork",
-      "selector": ".fork-lines",
-      "description": "Two hairlines from A to the two routes; they wipe in once when the section enters."
+      "selector": ".fork",
+      "description": "Where the Migrate line leaves the trunk: a 13px square, a line across the container that turns down the right side."
     },
     {
-      "part": "door",
-      "selector": ".route",
-      "repeats": true,
-      "description": "A whole-row link to the door’s action; the rows stack. Row: drawing, body (name, sub, route, extra), action."
+      "part": "way",
+      "selector": ".way",
+      "description": "One column per route: card, then row. A tick with a 9px square ties the card to its line.",
+      "repeats": true
     },
     {
-      "part": "name",
-      "selector": ".plan-name"
+      "part": "card",
+      "selector": ".way .card-directory-sp",
+      "description": "The void card: sub-line, name, and the skill chain at the bottom."
     },
     {
       "part": "sub",
-      "selector": ".plan-sub"
+      "selector": ".card-directory-sp__content > p"
+    },
+    {
+      "part": "name",
+      "selector": ".card-directory-sp__title"
     },
     {
       "part": "route",
-      "selector": ".plan-flow",
-      "description": "The skill chain, in code."
+      "selector": ".card-directory-sp__footer",
+      "description": "The skill chain."
     },
     {
-      "part": "drawing",
-      "selector": ".route .ab",
-      "description": "The B drawing of the route: redesign (a new page) or migrate (the same old page on the new base), chosen by the action href. aria-hidden."
-    },
-    {
-      "part": "extra",
-      "selector": ".plan-extra",
-      "description": "Optional shortcut: label, command, note."
+      "part": "shortcut",
+      "selector": ".tb-dotteds .col-a, .tb-dotteds .col-b",
+      "description": "Label, command (.col-cmd) and note (.col-sub) of the dotted row."
     },
     {
       "part": "action",
-      "selector": ".plan-action .btn-like"
+      "selector": ".col-bt a",
+      "description": "Outlined button."
     }
   ],
   "properties": [
     {
       "name": "doors",
       "type": "list",
-      "part": "door",
+      "part": "way",
       "description": "One row per door.",
       "required": true,
       "of": [
@@ -81,36 +77,36 @@
         {
           "name": "a",
           "type": "text",
-          "part": "source",
-          "description": "One-letter label of the “before” page. The page is drawn once for both doors with the first door’s letter; the other doors’ letter is not displayed (declared @ew-exempt)."
+          "part": "way",
+          "description": "One-letter label of the previous design’s page drawings. Not displayed in this design (declared @ew-exempt); it can be deleted from the document."
         },
         {
           "name": "b",
           "type": "text",
-          "part": "drawing",
-          "description": "One-letter label of the “after” page."
+          "part": "way",
+          "description": "One-letter label of the previous design’s page drawings. Not displayed in this design (declared @ew-exempt); it can be deleted from the document."
         },
         {
           "name": "shortcut-label",
           "type": "text",
-          "part": "extra"
+          "part": "shortcut"
         },
         {
           "name": "shortcut-command",
           "type": "text",
-          "part": "extra",
+          "part": "shortcut",
           "description": "Paragraph holding <code>."
         },
         {
           "name": "note",
           "type": "text",
-          "part": "extra"
+          "part": "shortcut"
         },
         {
           "name": "action",
           "type": "link",
           "part": "action",
-          "description": "The row’s href; ending in #migrate selects the migrate drawing.",
+          "description": "The outlined button of the route’s row.",
           "required": true
         }
       ]
