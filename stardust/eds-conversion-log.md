@@ -176,6 +176,29 @@ Decisions:
    document can be edited before or after the merge.
 4. Not measured on the deployed page yet: CLS, LCP, PSI, AI readability, Experience Workspace itself.
 
+<<<<<<< HEAD
+## Go-live of the nebula redesign (2026-12-15)
+
+PR 1 merged to `main` (merge commit feeb63e). The live DA document `/index` was replaced with the
+reviewed copy (`content/drafts/nebula-copy.html`: revised copy after the audit in
+`stardust/reports/copy-audit-2026-12-15.md`, no impeccable mentions, the nebula share image),
+previewed and published. The redirects sheet now sends `/og/stardust.jpg` to the new share image
+(`/media_1d63da3c1329407b56c9adfd0259bc8c189827b6e.jpg`). The previous document and sheet are in
+`stardust/backups/`.
+
+Verified on `main--stardust-site-3--paolomoz.aem.live`: 17/17 blocks loaded, 0 errors, story on,
+canonical and og:image under `x-forwarded-host: stardust.style`, `/og/stardust.jpg` 301 to the new image.
+Lighthouse on the branch preview before go-live: mobile 96 / a11y 100 / LCP 2.2 s / CLS 0.006;
+desktop 100 / LCP 0.3 s / CLS 0.001.
+
+stardust.style itself: Cloudflare kept serving cached objects after the merge, and they do not expire
+together (per file and per encoding, 4 h each). A browser still got the old page in full; curl already
+got new HTML, tokens.css, doors.js and stardust.js with the old styles.css and stage.js. A manual
+"Purge Everything" on the zone ends that; no purge credentials are available to the agent.
+
+Rollback: revert the merge commit on `main`, PUT `stardust/backups/index.live-2026-12-15-before-nebula.html`
+back to `/index` and `redirects-2026-12-15-before-nebula.json` to `/redirects.json`, preview and publish both.
+=======
 ## 2026-12-16 — light design ported ("next": the dark opening hands over to the light page)
 
 **Source prototype:** `stardust/prototypes/index-next-proposed.html` (approved 2026-12-16; brief
@@ -273,3 +296,18 @@ How to regenerate and verify:
   `cls.mjs`, `fontratio.mjs`, `shot404.mjs`.
 - Not measured on a deployed page: CLS, LCP, PSI, AI readability, Experience Workspace itself,
   Safari and Firefox (the story needs `clip-path: path()`: Safari 13.1 / Firefox 97).
+>>>>>>> origin/main
+
+## Go-live of the after-collapse design (2026-12-16T13:21:27Z)
+
+PR 3 merged to `main` (merge commit b5b94f1). No content was republished: the new code renders the
+live document as authored. Verified on `main--stardust-site-3--paolomoz.aem.live`: 17/17 blocks loaded,
+0 errors at 1440 and 390, story on at 1440 and off at 390, anchors land at 86px within 50 ms.
+Lighthouse on the branch preview before the merge: 100 / 100 / 100 on mobile (LCP 1.1 s, CLS 0.001) and
+desktop (LCP 0.3 s, CLS 0.002).
+
+stardust.style: right after the merge Cloudflare served the old page and stylesheet from cache with the
+new hero scripts (a broken mix). The owner was asked to purge the zone at once. For the next code
+release: purge immediately after merging, or merge at a quiet hour.
+
+Rollback: revert merge commit b5b94f1 on `main`, then purge the zone. No content to restore.
