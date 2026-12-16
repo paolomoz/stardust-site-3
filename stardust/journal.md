@@ -97,3 +97,31 @@ See `skills/stardust/reference/journal-format.md` for entry format.
 **Next:** review the branch preview; merge the PR to go live; Cloudflare caches code for 4 h.
 
 ---
+
+## 2026-12-16T13:14:01Z — prototype, deploy — after-collapse design: the whole page comes back redesigned
+
+**Prompt:** After the old site collapses into the star, bring back the whole page in a new design, not just the mock. Explore directions, then ship the chosen one.
+
+**Decisions:**
+- Explored three own directions (first light, full spectrum, the star stays) and a synthesis (lit, square, in colour): `stardust/prototypes/after-*.html`, comparison in `after-collapse.html`.
+- Ran a faithful-donor build with awwwards.com as donor (outside this repo, `~/stardust/2026-12/stardust-site-awwwards/`), then three variants each changing three axes of it (surface, voice, structure). The owner chose the structure variant, contained layout, with fixes (logo chip, sentence-case headlines, raised demo contrast, no sticky mocks, no floating menu).
+- The owner chose to ship that design as is, knowing it derives from the awwwards copy (the agent recommended moving shape and borrowed details further first; recorded here as the owner's call).
+- Hand-over: the star ignites and light spreads in square cells, cutting a dark layer away from the light page; where the story is off, the light page shows directly.
+- Combined prototype `stardust/prototypes/index-next-proposed.html` approved for deploy; ported to the site code with no content change.
+
+**Artifacts touched:**
+- stardust/prototypes/after-*.html, after-collapse.html, index-next-proposed.html, index-next-shape.md, assets/media/ — created
+- design/ (tokens, DESIGN.md, PRODUCT.md, components), styles/, blocks/*, scripts/, head.html, 404.html, fonts/ (Caveat removed) — updated
+- stardust/eds-conversion-log.md — dated entry for the port
+
+**Findings worth flagging:**
+- Local parity with the prototype: 0.045 % / 0.167 % / 0.098 % at 1440 / 768 / 390 (0.007–0.015 % with the same showcase images), equal heights; story state identical at 14 offsets.
+- First paint depends on an inline script in head.html that sets the story state before paint.
+- Three authored things are no longer displayed (the doors' A/B letters, the footer wordmark section, the footer md5 line).
+
+**Open questions:**
+- Browsers other than Chromium are untested.
+
+**Next:** push the branch, check the preview, open the PR; merge on the owner's go-ahead.
+
+---
