@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- stardust:provenance
+    writtenBy:         stardust:prototype
+    writtenAt:         2026-12-16T00:00:00Z
+    exploration:       after-collapse
+    direction:         L first light
+    page:              index
+    pageUrl:           https://stardust.style/
+    scope:             partial, static (header, finished hero, two-ways-in, redesign chapter: band + heading + Extract step, minimal footer). No scroll story.
+    readArtifacts:
+      - stardust/prototypes/index-C-proposed.html (all copy, the demo window and mocks, the demo and seed scripts, the token block)
+      - design/DESIGN.md
+      - design/PRODUCT.md
+      - /Users/paolo/stardust/source/151226-v1-announce/out/4-nebula.png
+    renderedBy:        impeccable (craft floor) through stardust/.work/after-L/build.py
+    fontDeck:          brand-inherited (interVariable, system mono; Caveat not loaded, the quote is out of scope)
+    paletteSource:     design/DESIGN.md palette; light roles derived from starlight #f6eedc, halo #f8e3ae, gold #f4cb6f, void #0b0a10
+    motion:            "demo run (ported unchanged); fork lines wipe in once (IntersectionObserver); reduced motion: none"
+    unsourcedContent:  []
+  -->
+  <meta charset="utf-8">
+  <title>Stardust — Redesign the Web.</title>
+  <link rel="canonical" href="https://stardust.style/">
+  <meta name="description" content="Stardust takes a website and brings it back redesigned, fixed, migrated, or all of it all together. AI skills from Adobe. Open source, Apache 2.0.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8e3ae">
+  <style>
+/* Direction L — First light. The star has ignited; the page comes back in daylight.
+   Every colour of the direction is declared here, by role. Source palette: design/DESIGN.md (4-nebula.png). */
+:root {
+  /* light: the star's own light, flat */
+  --light-source: #f4cb6f;   /* palette gold, unchanged: the chapter plate, marks, the highlight inside instruments */
+  --light-near: #f8e3ae;     /* palette halo, unchanged: the ground closest to the star (header, hero, footer) */
+  --light-day: #fcf8ee;      /* starlight #f6eedc lifted two thirds of the way to white: the daylight ground */
+  --light-raised: #fffdf6;   /* starlight-bright #fffaf0 lifted: panels that sit above the daylight ground */
+  --light-shade: #f4edda;    /* starlight #f6eedc, a step down: hover and pressed grounds */
+  /* ink: the void, and warm darks derived from it */
+  --ink: #0b0a10;            /* palette void, unchanged: text, rules, primary buttons */
+  --ink-soft: #423d37;       /* void mixed toward dust #b9ad9d: secondary text */
+  --ink-quiet: #5e5546;      /* void mixed toward ash #91877a: labels, the seed line */
+  --ink-rule: rgba(11, 10, 16, 0.16);  /* void at a fixed alpha: hairlines on any light ground */
+  --amber: #7a5000;          /* gold #f4cb6f deepened to text strength: gold as text on light */
+  /* night: what came out of the collapse keeps its own colours (product UI only) */
+  --night: #0b0a10;          /* palette void */
+  --night-raised: #14121a;   /* palette umbra */
+  --night-chip: #1f1c27;     /* palette penumbra */
+  --night-rule: #2d2936;     /* palette rule */
+  --night-text: #f6eedc;     /* palette starlight */
+  --night-text-soft: #b9ad9d;/* palette dust */
+  --night-text-quiet: #91877a;/* palette ash */
+  --night-dust: #4e4858;     /* palette steel-light #443e4f, a step up: the bars of the old page in the A drawing */
+  /* data colours: diagrams only, never text or controls */
+  --data-ion: #58a6b2;       /* palette ion teal */
+  --data-violet: #9c86c8;    /* palette nebula violet */
+  /* depth on light: real shadows, offset and blurred, tinted from the gold's shadow side */
+  --shadow-instrument: 0 2px 4px rgba(64, 42, 0, 0.18), 0 28px 56px -18px rgba(64, 42, 0, 0.42);
+  --shadow-panel: 0 1px 2px rgba(64, 42, 0, 0.08), 0 14px 28px -16px rgba(64, 42, 0, 0.22);
+
+  --font: interVariable, "interVariable Fallback", "SF Pro Display", -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --container: 1160px;
+  --gutter: 32px;
+  --nav-height: 64px;
+  --sec: 112px;
+  --r: 4px;
+  --r-window: 10px;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --enter-duration: 700ms;
+}
+@media (max-width: 760px) { :root { --gutter: 16px; --sec: 72px; --nav-height: 56px; } }
+
+@font-face { font-family: interVariable; src: url("assets/fonts/inter-variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "interVariable Fallback"; src: local("Arial"); size-adjust: 90.06%; ascent-override: 107.57%; descent-override: 26.78%; line-gap-override: 0%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--light-day); color-scheme: light; scrollbar-color: var(--ink-quiet) var(--light-day); scroll-padding-top: calc(var(--nav-height) + 16px); }
+body { margin: 0; background: var(--light-day); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 26px; font-weight: 400; -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; text-rendering: optimizeLegibility; overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+code { font-family: var(--mono); font-size: inherit; font-variant-ligatures: none; }
+::selection { background: var(--ink); color: var(--light-near); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.ico { width: 16px; height: 16px; flex: none; }
+.mark { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.container { max-width: calc(var(--container) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.line { display: block; }
+
+/* the brand: the star in its own square of night */
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.03em; }
+.brand-tile { display: grid; place-items: center; width: 28px; height: 28px; background: var(--night); }
+.brand-tile .mark { width: 20px; height: 20px; }
+.brand-tile .rays { fill: var(--light-source); }
+.brand-tile .core { fill: var(--light-near); }
+
+/* buttons: ink on light, square-shouldered */
+.btn, .nav-btn, .btn-like { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: var(--r); background: var(--ink); color: var(--light-near); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.btn:hover, .nav-btn:hover { background: var(--ink-soft); }
+.btn-secondary, .btn-like.is-quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn-secondary:hover { background: var(--ink); color: var(--light-near); }
+
+/* header: a lit bar */
+.nav { position: sticky; top: 0; z-index: 50; background: var(--light-near); border-bottom: 1px solid var(--ink-rule); }
+.nav-inner { display: flex; align-items: center; gap: 12px; height: var(--nav-height); }
+.nav-links { display: flex; gap: 2px; margin: 0 auto 0 20px; }
+.nav-links a, .nav-gh { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: var(--r); font-size: 15px; font-weight: 500; color: var(--ink-soft); transition: color .2s ease, background-color .2s ease; }
+.nav-links a:hover, .nav-gh:hover { color: var(--ink); background: rgba(11, 10, 16, 0.07); }
+.nav-btn { height: 36px; }
+
+/* hero: the ground nearest the star, the instrument standing in it */
+.hero { background: var(--light-near); padding: 72px 0 0; }
+.display { font-size: 96px; line-height: 0.96; font-weight: 720; letter-spacing: -0.04em; margin-left: -5px; }
+.display .line { display: inline; }
+.hero-say { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px 48px; margin-top: 28px; }
+.hero-lede { font-size: 26px; line-height: 34px; letter-spacing: -0.02em; color: var(--ink-soft); max-width: 24em; }
+.hero-lede .ink-accent { color: var(--ink); font-weight: 650; }
+.hero-lede em { white-space: nowrap; font-style: normal; font-weight: 600; padding: 1px .28em 2px; background: var(--ink); color: var(--light-near); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hero-seed { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-bottom: 6px; font-size: 13px; line-height: 18px; color: var(--ink-quiet); font-variant-numeric: tabular-nums; }
+.hero-seed strong { font-weight: 600; color: var(--ink); }
+.hero-seed .hash { font-family: var(--mono); }
+.hero-demo { margin-top: 56px; }
+/* the window stands half in the star's light, half in the day */
+.hero-foot { background: linear-gradient(var(--light-near), var(--light-near)) top / 100% calc(100% - 120px) no-repeat, var(--light-day); padding-bottom: 8px; }
+
+/* ---------------------------------------------------------------- night: product UI that came out of the collapse */
+.night { --page: var(--night); --fg: var(--night-text); --muted: var(--night-text-soft); --dim: var(--night-text-quiet); --s1: var(--night-raised); --s2: var(--night-chip); --border: var(--night-rule); --accent: var(--light-source); --blue: var(--data-ion); color: var(--fg); color-scheme: dark; font-size: 16px; line-height: 24px; }
+.night ::selection { background: var(--light-source); color: var(--night); }
+.night :focus-visible { outline-color: var(--night-text); }
+.window { background: var(--s1); border-radius: var(--r-window); box-shadow: var(--shadow-instrument); overflow: hidden; }
+.win-bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 18px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+.win-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); font-weight: 500; font-family: var(--mono); }
+.win-end { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.win-end.ok { color: var(--accent); }
+.mock-label { font-size: 12px; line-height: 14.52px; letter-spacing: -0.15px; color: var(--muted); }
+
+.demo { position: relative; text-align: left; background: var(--page); }
+.browser-bar { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-bottom: 1px solid var(--border); background: var(--s1); }
+.browser-nav { display: inline-flex; gap: 4px; color: var(--dim); }
+.addr { flex: 1; max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 6px; background: var(--s2); box-shadow: inset 0 0 0 1px var(--border); font-size: 13px; color: var(--fg); white-space: nowrap; overflow: hidden; }
+.addr .mark { width: 12px; height: 12px; color: var(--accent); }
+.addr-t { overflow: hidden; text-overflow: ellipsis; font-family: var(--mono); }
+.caret { width: 1.5px; height: 15px; background: var(--fg); flex: none; }
+.browser-body { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 480px; }
+.dnav-list { display: flex; flex-direction: column; gap: 4px; padding: 18px 14px; margin: 0; list-style: none; border-right: 1px solid var(--border); background: var(--s1); }
+.dnav-grp { padding: 10px 10px 4px; font-size: 11px; letter-spacing: .04em; color: var(--dim); }
+.dnav-grp:first-child { padding-top: 0; }
+.dnav { position: relative; display: grid; grid-template-columns: 1fr; width: 100%; padding: 9px 10px 11px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: inherit; text-align: left; cursor: pointer; overflow: hidden; transition: color .25s ease; }
+.dnav:hover, .dnav.on { color: var(--fg); }
+.dnav-t { font-size: 14px; line-height: 20px; font-weight: 500; }
+.dnav-s { font-size: 12px; line-height: 16px; color: var(--dim); }
+.dnav.on .dnav-s { color: var(--muted); }
+.dnav-bar { position: absolute; left: 10px; right: 10px; bottom: 4px; height: 2px; background: transparent; transform-origin: left; transform: scaleX(0); }
+.dnav.on .dnav-bar { background: var(--accent); }
+.dnav.past .dnav-bar { transform: scaleX(0); }
+.dnav:focus-visible { outline-offset: -2px; }
+.dstages { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; align-items: center; padding: 32px 40px; }
+.dstage { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transform: translateY(10px) scale(.985); transition: opacity .18s ease, transform .3s ease, visibility 0s linear .18s; }
+.dstage.on { opacity: 1; visibility: visible; transform: none; transition: opacity .4s ease .22s, transform .6s cubic-bezier(.2, .7, .2, 1) .22s, visibility 0s linear .22s; }
+.dstage .mock { max-width: 640px; margin: 0 auto; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.dstage .mock .win-bar { padding: 0 0 12px; height: auto; }
+.dstage .mock .mock-body { padding: 18px 0 0; }
+.dstage .mock .mock-foot { padding: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo.auto .dnav.on .dnav-bar { animation: fill var(--dur, 4200ms) linear both; }
+  .dstage.play .mock { --e: cubic-bezier(.2, .7, .2, 1); }
+  .dstage.play .swatches i { animation: pop .45s var(--e) calc(.35s + var(--i, 0) * .09s) both; }
+  .dstage.play .typecard { animation: rise .5s var(--e) .9s both; }
+  .dstage.play .chips .chip { animation: rise .4s var(--e) calc(1.2s + var(--i, 0) * .08s) both; }
+  .dstage.play .hashes span { animation: pop .4s var(--e) calc(.3s + var(--i, 0) * .1s) both; }
+  .dstage.play .seed .eq { animation: rise .4s var(--e) 1.2s both; }
+  .dstage.play .seed .tr { animation: rise .4s var(--e) calc(1.4s + var(--i, 0) * .14s) both; }
+  .dstage.play .wf-before { animation: rise .45s var(--e) .3s both; }
+  .dstage.play .wf-after { animation: wipe .9s var(--e) 1s both; }
+  .dstage.play .ba > .ico { animation: rise .4s var(--e) .8s both; }
+  .dstage.play .seg b { transition: background-color .3s ease, color .3s ease; }
+  .dstage.play .thumb { animation: rise .45s var(--e) calc(.3s + var(--i, 0) * .15s) both; }
+  .dstage.play .scan { animation: scan 1.6s ease-in-out .7s both; }
+  .dstage.play .chip.ok { animation: pop .4s var(--e) calc(2.1s + var(--i, 0) * .18s) both; }
+  .dstage.play .win-end.ok { animation: rise .4s var(--e) 2.7s both; }
+  .dstage.play .chain .gnode { animation: rise .4s var(--e) calc(.3s + var(--i, 0) * .32s) both; }
+  .dstage.play .chain .glink { animation: grow-y .3s var(--e) calc(.55s + var(--i, 0) * .32s) both; }
+  .dstage.play .chain .gnode-ok { animation: pop .35s var(--e) calc(.6s + var(--i, 0) * .32s) both; }
+  .dstage.play .meter i { animation: grow 2.4s cubic-bezier(.3, .6, .2, 1) .3s both; transform-origin: left; }
+  .dstage.play .sheet .tr { animation: rise .35s var(--e) calc(.4s + var(--i, 0) * .26s) both; }
+  .dstage.play .sheet .status { animation: pop .3s var(--e) calc(.6s + var(--i, 0) * .26s) both; }
+  .dstage.play .mock-foot-line { animation: rise .4s var(--e) 2.4s both; }
+}
+@keyframes pop { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes scan { 0% { top: 4%; opacity: 0; } 15% { opacity: .9; } 85% { opacity: .9; } 100% { top: 92%; opacity: 0; } }
+@keyframes grow-y { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* mocks */
+.mock-body { padding: 24px; display: grid; gap: 16px; }
+.swatches { display: flex; gap: 6px; }
+.swatches i { flex: 1; height: 44px; border-radius: 3px; }
+.swatches .sw-cream { background: var(--fg); }
+.typecard { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+.aa { font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -2px; color: var(--fg); }
+.rows { display: grid; gap: 8px; }
+.rows i { height: 6px; border-radius: 3px; background: var(--border); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--muted); }
+.chips .chip.on, .chip.ok { color: var(--fg); }
+.chip.ok .check { color: var(--accent); width: 14px; height: 14px; }
+.hashes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.hashes span { padding: 10px 8px; border-radius: 4px; background: var(--s2); text-align: center; font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--fg); font-variant-numeric: tabular-nums; }
+.hashes span:first-child { box-shadow: inset 0 0 0 1px var(--accent); }
+.eq { font-size: 13px; color: var(--muted); }
+.table { display: grid; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.tr { display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 12px; padding: 10px 0; font-size: 14px; line-height: 20px; border-top: 1px solid var(--border); }
+.tr:first-child { border-top: 0; }
+.td.k { color: var(--muted); }
+.td.v { color: var(--fg); font-weight: 500; }
+.pill { font-family: var(--mono); font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.ba { grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--dim); }
+.seg { display: inline-flex; gap: 14px; }
+.seg b { padding: 0 0 3px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.seg b.on { color: var(--fg); box-shadow: inset 0 -1.5px 0 var(--accent); }
+.wf { display: grid; gap: 8px; padding: 10px; border-radius: 4px; background: var(--s2); box-shadow: inset 0 0 0 1px var(--border); }
+.wf i { display: block; height: 6px; border-radius: 3px; background: var(--border); }
+.wf .wf-nav { height: 8px; width: 100%; }
+.wf .wf-hero { height: 40px; border-radius: 3px; }
+.wf-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.wf-row i { height: 26px; border-radius: 3px; }
+.wf-txt { display: grid; gap: 6px; }
+.wf-txt i:nth-child(2) { width: 80%; } .wf-txt i:nth-child(3) { width: 60%; }
+.wf-after { background: var(--fg); }
+.wf-after i { background: rgb(209, 210, 210); }
+.wf-after .wf-hero { background: var(--page); height: 52px; }
+.wf-after .wf-row { grid-template-columns: repeat(2, 1fr); }
+.wf-after .wf-row i:first-child { background: var(--blue); }
+.pair { grid-template-columns: 1fr 1fr; }
+.thumb { position: relative; display: grid; gap: 8px; }
+.scan { position: absolute; left: 0; right: 0; top: 40%; height: 2px; background: var(--accent); opacity: .9; }
+.mock-foot { padding: 0 24px 24px; }
+.chain { gap: 0; }
+.gnode { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 6px; background: var(--s2); box-shadow: 0 0 0 1px var(--border); font-size: 15px; font-weight: 500; color: var(--fg); white-space: nowrap; }
+.gnode.wide { display: flex; width: 100%; }
+.gnode-ico { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 4px; background: var(--s1); color: var(--muted); }
+.gnode-ok { margin-left: auto; color: var(--accent); }
+.glink.v { flex: none; width: 0; height: 18px; border-left: 1.5px dashed var(--border); margin-left: 28px; }
+.sheet .meter { height: 6px; background: var(--s2); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); }
+.sheet .tr { grid-template-columns: 20px 1fr auto; }
+.td.idx { width: 8px; height: 8px; background: var(--border); }
+.td.path { color: var(--fg); font-family: var(--mono); font-size: 13px; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.status::before { content: ""; width: 6px; height: 6px; background: currentColor; }
+.status.ok::before { background: var(--accent); }
+.status.run::before { background: var(--blue); }
+.status.wait::before { background: var(--dim); }
+.mock-foot-line { font-size: 12px; color: var(--muted); }
+
+/* ---------------------------------------------------------------- sections on the daylight ground */
+.sec { padding: var(--sec) 0; }
+.h2 { font-size: 60px; line-height: 1.02; font-weight: 700; letter-spacing: -0.038em; text-wrap: balance; }
+.lede { font-size: 20px; line-height: 30px; letter-spacing: -0.01em; color: var(--ink-soft); max-width: 32em; text-wrap: pretty; }
+.label { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-quiet); }
+
+/* the A and B drawings: A is the page from the night, B is what comes back */
+.ab-col { display: grid; gap: 7px; }
+.ab-pg { position: relative; display: grid; align-content: start; gap: 5px; width: 132px; height: 86px; padding: 9px; border-radius: 3px; }
+.ab-pg i { display: block; }
+.ab-pg b { position: absolute; left: 9px; bottom: 6px; font-size: 11px; line-height: 14px; font-weight: 600; }
+.pg-old { background: var(--night-chip); }
+.pg-old b { color: var(--night-text-soft); }
+.pg-old .o-nav { height: 5px; background: var(--night-dust); }
+.pg-old .o-body { display: grid; grid-template-columns: 30% 1fr; gap: 5px; }
+.pg-old .o-side { height: 38px; background: var(--night-dust); }
+.pg-old .o-txt { display: grid; gap: 4px; align-content: start; }
+.pg-old .o-txt i { height: 3px; background: var(--night-dust); }
+.pg-old .o-txt i:nth-child(2) { width: 80%; } .pg-old .o-txt i:nth-child(4) { width: 60%; }
+.pg-new { background: var(--light-raised); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.pg-new b { color: var(--ink); }
+.pg-new .n-title { height: 11px; width: 78%; background: var(--light-source); margin-top: 2px; }
+.pg-new .n-sub { height: 4px; width: 52%; background: var(--ink); }
+.pg-new .n-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 3px; }
+.pg-new .n-cards i { height: 18px; background: var(--light-shade); box-shadow: inset 0 0 0 1px var(--ink-rule); }
+.pg-new .n-cards i:first-child { background: var(--data-ion); box-shadow: none; }
+.base { display: flex; width: 132px; }
+.base-old { flex-direction: column; gap: 2px; }
+.base-old i { height: 5px; background: var(--night-chip); position: relative; }
+.base-old i::after { content: ""; position: absolute; right: 5px; top: 1.5px; width: 2px; height: 2px; background: var(--night-text-quiet); }
+.base-edge { position: relative; justify-content: space-between; align-items: center; height: 19px; padding: 0 4px; }
+.base-edge::before { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; margin-top: -1px; border-top: 2px solid var(--ink); }
+.base-edge i { position: relative; width: 9px; height: 9px; background: var(--light-source); box-shadow: 0 0 0 1.5px var(--ink); }
+
+/* "Two ways in." — the old page at the top, one stem, two square-cornered branches down to two routes */
+.ways-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 16px 48px; }
+.ways-head .lede { justify-self: end; padding-bottom: 6px; }
+.fork-fig { --pad: 32px; --gap: 32px; margin-top: 64px; }
+.fork-src { display: grid; justify-content: center; }
+.fork-lines { position: relative; height: 72px; margin: 10px 0 0; transition: clip-path var(--enter-duration) var(--ease-expo); clip-path: inset(0 0 -8px 0); }
+.fork-lines::before { content: ""; position: absolute; left: 50%; top: 0; height: 36px; margin-left: -1px; border-left: 2px solid var(--ink); }
+.fork-lines i { position: absolute; top: 36px; bottom: 0; left: calc(var(--pad) + 66px); width: calc(50% + var(--gap) / 2); border: 2px solid var(--ink); border-bottom: 0; }
+.fork-lines i::before, .fork-lines i::after { content: ""; position: absolute; bottom: -5px; width: 10px; height: 10px; background: var(--ink); }
+.fork-lines i::before { left: -6px; } .fork-lines i::after { right: -6px; }
+html.motion-ok .fork:not(.is-in) .fork-lines { clip-path: inset(0 0 100% 0); }
+@media (prefers-reduced-motion: reduce) { .fork-lines { transition: none; } }
+.fork-routes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); }
+.route { display: grid; grid-template-rows: auto auto 1fr auto; padding: var(--pad); background: var(--light-raised); border: 1px solid var(--ink-rule); border-radius: var(--r); box-shadow: var(--shadow-panel); transition: box-shadow .3s ease, transform .3s var(--ease-expo), border-color .3s ease; }
+.route:hover { border-color: var(--ink); box-shadow: 0 2px 4px rgba(64, 42, 0, 0.1), 0 24px 40px -18px rgba(64, 42, 0, 0.34); }
+@media (prefers-reduced-motion: no-preference) { .route:hover { transform: translateY(-2px); } }
+.route .ab { display: flex; align-items: flex-start; min-height: 112px; }
+.route-body { display: grid; gap: 6px; margin-top: 20px; }
+.plan-name { font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -0.035em; }
+.plan-sub { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.015em; }
+.plan-flow { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--ink-soft); }
+.plan-extra { display: grid; gap: 4px; align-content: start; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--ink-rule); }
+.plan-extra .cmd { font-size: 15px; line-height: 22px; font-weight: 500; }
+.note { font-size: 15px; line-height: 22px; color: var(--ink-soft); }
+.plan-action { margin-top: 28px; }
+.route .btn-like { display: flex; height: 44px; }
+.route:not(.plan-2) .btn-like { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.route:not(.plan-2):hover .btn-like { background: var(--ink); color: var(--light-near); }
+.route.plan-2:hover .btn-like { background: var(--ink-soft); }
+
+/* chapter plate: the light source at full strength, the chapter's name set as a title */
+.chapter { padding: 0 0 var(--sec); }
+.intro-label { background: var(--light-source); }
+.intro-label .container { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 40px; padding-bottom: 44px; }
+.intro-label .tab { font-size: 96px; line-height: 0.92; font-weight: 720; letter-spacing: -0.04em; margin-left: -6px; }
+.chapter-fork .ab { display: flex; align-items: flex-start; gap: 16px; }
+.chapter-fork .ab > .ico { align-self: center; margin-bottom: 20px; width: 20px; height: 20px; color: var(--ink); }
+.chapter-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 20px 48px; padding-top: 72px; }
+.chapter-head .lede { padding-bottom: 6px; }
+
+/* step: the name and its command on an ink rule; the instrument left, the words right */
+.step { margin-top: 96px; }
+.step-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+.step-name { font-size: 44px; line-height: 48px; font-weight: 700; letter-spacing: -0.038em; }
+.step-head .cmd { font-size: 15px; line-height: 22px; color: var(--ink-soft); }
+.step-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: center; margin-top: 40px; }
+.step-copy { display: grid; gap: 14px; }
+.step-title { font-size: 26px; line-height: 32px; font-weight: 650; letter-spacing: -0.025em; }
+.step-title .line { display: inline; }
+.step-copy .lede { font-size: 17px; line-height: 27px; letter-spacing: 0; max-width: 34em; }
+.step-cta { margin-top: 10px; }
+.plain-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin-top: 56px; }
+.plain-list li { display: grid; align-content: start; gap: 14px; padding: 16px 0 0; border-top: 1px solid var(--ink-rule); font-size: 16px; line-height: 24px; font-weight: 500; text-wrap: balance; }
+.plain-list li::before { content: ""; width: 10px; height: 10px; background: var(--light-source); box-shadow: 0 0 0 1.5px var(--ink); }
+
+/* footer: back in the star's light; the name in ink */
+.foot { background: var(--light-near); border-top: 1px solid var(--ink-rule); padding: 56px 0 0; overflow: clip; }
+.foot-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; font-size: 15px; line-height: 22px; }
+.foot-brand .brand { margin-right: auto; }
+.foot-gold { color: var(--ink-soft); font-weight: 500; }
+.foot-wrap { container-type: inline-size; }
+.foot-big { margin: 36px 0 -0.03em -0.045em; font-size: 27.5cqw; line-height: .86; font-weight: 720; letter-spacing: -0.04em; white-space: nowrap; color: var(--ink); user-select: none; }
+.foot-big span { display: inline-block; transition: color .5s ease; cursor: default; }
+.foot-big span:hover { color: var(--amber); transition-duration: .12s; }
+
+@media (max-width: 960px) {
+  .display { font-size: 80px; }
+  .hero-say { grid-template-columns: minmax(0, 1fr); }
+  .browser-body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .dnav-list { flex-direction: row; overflow-x: auto; gap: 6px; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+  .dnav-grp { display: none; }
+  .dnav { width: auto; white-space: nowrap; padding: 6px 10px 8px; }
+  .dnav-s { display: none; }
+  .dstages { padding: 20px 16px; }
+  .browser-nav { display: none; }
+  .ways-head, .chapter-head { grid-template-columns: minmax(0, 1fr); }
+  .ways-head .lede { justify-self: start; }
+  .step-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .plain-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin-top: 40px; }
+  .intro-label .tab { font-size: 88px; }
+}
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .nav-gh { margin-left: auto; padding: 0 8px; }
+  .nav-gh span { display: none; }
+  .brand { font-size: 17px; }
+  .hero { padding-top: 44px; }
+  .display { font-size: 58px; line-height: 0.98; margin-left: -3px; }
+  .display .line { display: block; }
+  .hero-say { margin-top: 20px; }
+  .hero-lede { font-size: 20px; line-height: 28px; }
+  .hero-demo { margin-top: 36px; }
+  .hero-foot { background-size: 100% calc(100% - 72px); }
+  .h2 { font-size: 40px; line-height: 1.05; }
+  .lede { font-size: 18px; line-height: 27px; }
+  .hashes { grid-template-columns: 1fr 1fr; }
+  .pair, .ba { grid-template-columns: minmax(0, 1fr); }
+  .ba .ico { transform: rotate(90deg); justify-self: center; }
+  .tr { grid-template-columns: 80px 1fr auto; }
+  .mock-body { padding: 18px; }
+  .fork-fig { --pad: 20px; margin-top: 36px; }
+  .fork-src { justify-content: start; padding-left: var(--pad); }
+  .fork-lines { height: 28px; margin: 6px 0 0; }
+  .fork-lines::before { left: calc(var(--pad) + 66px); height: 100%; }
+  .fork-lines i { display: none; }
+  .fork-routes { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .plan-name { font-size: 30px; line-height: 34px; }
+  .route-body { margin-top: 22px; }
+  .intro-label .container { flex-direction: column; align-items: flex-start; gap: 24px; padding-top: 28px; padding-bottom: 28px; }
+  .intro-label .tab { font-size: 60px; margin-left: -3px; }
+  .chapter-head { padding-top: 48px; }
+  .step { margin-top: 64px; }
+  .step-name { font-size: 36px; line-height: 40px; }
+  .step-grid { margin-top: 28px; }
+  .step-title { font-size: 22px; line-height: 28px; }
+  .plain-list { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 32px; border-bottom: 1px solid var(--ink-rule); }
+  .plain-list li { grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding: 12px 0; text-wrap: wrap; }
+  .foot { padding-top: 40px; }
+  .foot-big { margin-top: 24px; }
+}
+  </style>
+  <script>(function(){var d=document.documentElement,m=window.matchMedia;if(!m)return;if(!m('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion-ok');})();</script>
+</head>
+<body>
+
+<header class="nav" data-section="header" data-intent="navigate and install" data-layout="full-bleed">
+  <div class="container nav-inner">
+    <a class="brand" href="https://stardust.style/"><span class="brand-tile"><svg class="mark mark-color" viewBox="0 0 32 32" aria-hidden="true"><g class="rays"><rect x="14" y="2" width="4" height="4"/><rect x="14" y="26" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="26" y="14" width="4" height="4"/><rect x="14" y="8" width="4" height="4" opacity=".7"/><rect x="14" y="20" width="4" height="4" opacity=".7"/><rect x="8" y="14" width="4" height="4" opacity=".7"/><rect x="20" y="14" width="4" height="4" opacity=".7"/></g><rect class="core" x="13" y="13" width="6" height="6"/></svg></span><span>stardust</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="https://stardust.style/#redesign">Redesign</a>
+      <a href="https://stardust.style/#migrate">Migrate</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/adobe/skills/tree/main/plugins/stardust" aria-label="GitHub"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg><span>GitHub</span></a>
+    <a class="nav-btn" href="https://stardust.style/#install">Install Stardust</a>
+  </div>
+</header>
+<main data-template="landing">
+
+<section class="hero" data-section="hero" data-intent="show the product working" data-layout="stack" data-interactive="tabs" aria-labelledby="h-hero">
+  <div class="container">
+    <h1 id="h-hero" class="display"><span class="line">Redesign</span> <span class="line">the Web<span class="h1-dot">.</span></span></h1>
+    <div class="hero-say">
+      <p class="hero-lede"><span>Takes a website &amp; brings it back,</span><br><span><span class="ink-accent">redesigned, fixed, migrated</span>.</span> <em>Or all three.</em></p>
+      <p class="hero-seed"><strong class="">seed</strong> <span class="hash" data-seed="brand">md5(&quot;brand&quot; · 2026-10-12) → 734513cd ·</span> <span>yours alone, today only</span></p>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="container hero-demo night">
+  <div class="demo window" role="region" aria-label="Demo: a stardust run, step by step">
+    <div class="browser-bar">
+      
+      <span class="browser-nav" aria-hidden="true"><svg viewBox="0 0 16 16" class="ico"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" class="ico"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="addr" aria-hidden="true"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g><rect x="14" y="2" width="4" height="4"/><rect x="14" y="26" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="26" y="14" width="4" height="4"/><rect x="14" y="8" width="4" height="4" opacity=".7"/><rect x="14" y="20" width="4" height="4" opacity=".7"/><rect x="8" y="14" width="4" height="4" opacity=".7"/><rect x="20" y="14" width="4" height="4" opacity=".7"/></g><rect x="13" y="13" width="6" height="6"/></svg><span class="addr-t">/stardust:extract &lt;url&gt;</span><i class="caret"></i></div>
+      
+    </div>
+    <div class="browser-body">
+      <ol class="dnav-list"><li class="dnav-grp">Redesign</li><li><button type="button" class="dnav on" data-go="0" aria-pressed="true"><span class="dnav-t">Extract</span><span class="dnav-s">Read the site you already have.</span><i class="dnav-bar" aria-hidden="true"></i></button></li><li><button type="button" class="dnav" data-go="1" aria-pressed="false"><span class="dnav-t">Direct</span><span class="dnav-s">One sentence in. A direction out.</span><i class="dnav-bar" aria-hidden="true"></i></button></li><li><button type="button" class="dnav" data-go="2" aria-pressed="false"><span class="dnav-t">Prototype</span><span class="dnav-s">Before and after, side by side.</span><i class="dnav-bar" aria-hidden="true"></i></button></li><li class="dnav-grp">Migrate as is</li><li><button type="button" class="dnav" data-go="3" aria-pressed="false"><span class="dnav-t">Replica</span><span class="dnav-s">The site you have, rebuilt clean.</span><i class="dnav-bar" aria-hidden="true"></i></button></li><li><button type="button" class="dnav" data-go="4" aria-pressed="false"><span class="dnav-t">Deploy</span><span class="dnav-s">One page into blocks.</span><i class="dnav-bar" aria-hidden="true"></i></button></li><li><button type="button" class="dnav" data-go="5" aria-pressed="false"><span class="dnav-t">Rollout</span><span class="dnav-s">The whole site, then the check.</span><i class="dnav-bar" aria-hidden="true"></i></button></li></ol>
+      <div class="dstages" aria-hidden="true"><div class="dstage dstage-extract on" data-cmd="/stardust:extract &lt;url&gt;"><div class="window mock">
+      <div class="win-bar"><span class="win-url">https://www.example.com/</span><span class="win-end">5 pages</span></div>
+      <div class="mock-body capture">
+        <p class="mock-label">Brand surface</p>
+        <div class="swatches" aria-hidden="true"><i style="background:rgb(75, 141, 248)"></i><i style="background:rgb(247, 202, 110)"></i><i style="background:rgb(224, 30, 90)"></i><i style="background:rgb(187, 62, 255)"></i><i style="background:rgb(255, 35, 35)"></i><i class="sw-cream"></i></div>
+        <div class="typecard"><span class="aa">Aa</span><span class="rows" aria-hidden="true"><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i><i style="width:45%"></i></span></div>
+        <div class="chips"><span class="chip on">serif display</span> <span class="chip">1.25 scale</span> <span class="chip">radius 12px</span> <span class="chip">voice: assured</span> <span class="chip">5 pages</span> <span class="chip">gradient blob hero</span></div>
+      </div>
+    </div></div><div class="dstage dstage-direct" data-cmd="/stardust:direct"><div class="window mock">
+      <div class="win-bar"><span class="win-url">/stardust:direct</span><span class="win-end">seed · <span data-today>2026-10-12</span></span></div>
+      <div class="mock-body seed">
+        <p class="mock-label">md5(&quot;example.com&quot; · today)</p>
+        <div class="hashes"><span>a3f7c92e</span> <span>8b1d488a</span> <span>0c5ef691</span> <span>3427bbd1</span></div>
+        <p class="eq">→ resolves to</p>
+        <div class="table"><div class="tr"><span class="td k">decade</span> <span class="td v">1970s</span> <span class="td p"><span class="pill">a3</span></span></div><div class="tr"><span class="td k">craft</span> <span class="td v">letterpress</span> <span class="td p"><span class="pill">f7</span></span></div><div class="tr"><span class="td k">register</span> <span class="td v">editorial</span> <span class="td p"><span class="pill">c9</span></span></div><div class="tr"><span class="td k">ground</span> <span class="td v">inherited</span> <span class="td p"><span class="pill">—</span></span></div></div>
+      </div>
+    </div></div><div class="dstage dstage-prototype" data-cmd="/stardust:prototype"><div class="window mock">
+      <div class="win-bar"><span class="seg"><b class="on">Before</b> <b class="">After</b></span><span class="win-end">6 viewports</span></div>
+      <div class="mock-body ba"><div class="wf wf-before" aria-hidden="true"><i class="wf-nav"></i><i class="wf-hero"></i><span class="wf-row"><i></i><i></i><i></i></span><span class="wf-txt"><i></i><i></i><i></i></span></div><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wf wf-after" aria-hidden="true"><i class="wf-nav"></i><i class="wf-hero"></i><span class="wf-row"><i></i><i></i><i></i></span><span class="wf-txt"><i></i><i></i><i></i></span></div></div>
+    </div></div><div class="dstage dstage-replica" data-cmd="/stardust:replica &lt;url&gt;"><div class="window mock">
+      <div class="win-bar"><span class="win-url">gate · 2 breakpoints</span><span class="win-end ok">diff &lt; 2% ✓</span></div>
+      <div class="mock-body pair">
+        <div class="thumb"><p class="mock-label">live</p><div class="wf" aria-hidden="true"><i class="wf-nav"></i><i class="wf-hero"></i><span class="wf-row"><i></i><i></i><i></i></span><span class="wf-txt"><i></i><i></i></span></div></div><div class="thumb"><p class="mock-label">replica</p><div class="wf" aria-hidden="true"><i class="wf-nav"></i><i class="wf-hero"></i><span class="wf-row"><i></i><i></i><i></i></span><span class="wf-txt"><i></i><i></i></span></div><i class="scan" aria-hidden="true"></i></div>
+      </div>
+      <div class="mock-foot chips"><span class="chip ok"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>structure ✓</span></span> <span class="chip ok"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>visuals ✓</span></span> <span class="chip ok"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>pixel diff ✓</span></span></div>
+    </div></div><div class="dstage dstage-deploy" data-cmd="/stardust:deploy"><div class="window mock">
+      <div class="win-bar"><span class="win-url">index.html → blocks</span><span class="win-end">preview · publish · check</span></div>
+      <div class="mock-body chain"><div class="gnode wide"><span class="gnode-ico"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="gnode-t">hero</span><span class="gnode-ok" aria-hidden="true"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><i class="glink v" aria-hidden="true"></i><div class="gnode wide"><span class="gnode-ico"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="gnode-t">cards</span><span class="gnode-ok" aria-hidden="true"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><i class="glink v" aria-hidden="true"></i><div class="gnode wide"><span class="gnode-ico"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="gnode-t">text</span><span class="gnode-ok" aria-hidden="true"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><i class="glink v" aria-hidden="true"></i><div class="gnode wide"><span class="gnode-ico"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="gnode-t">quote</span><span class="gnode-ok" aria-hidden="true"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+    </div></div><div class="dstage dstage-rollout" data-cmd="/stardust:rollout"><div class="window mock">
+      <div class="win-bar"><span class="win-url">stardust/rollout/ledger.json</span><span class="win-end">delivered 112 / 134</span></div>
+      <div class="mock-body sheet">
+        <div class="meter" aria-hidden="true"><i style="width:83.6%"></i></div>
+        <div class="table"><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/</span> <span class="td"><span class="status ok">delivered</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/about</span> <span class="td"><span class="status ok">delivered</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/products</span> <span class="td"><span class="status ok">delivered</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/products/beans</span> <span class="td"><span class="status ok">delivered</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/news/2026</span> <span class="td"><span class="status run">deploying</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/contact</span> <span class="td"><span class="status wait">pending</span></span></div></div>
+        <p class="mock-foot-line">shared blocks ✓ · sitemap ✓ · redirects ✓ · links ✓</p>
+      </div>
+    </div></div></div>
+    </div>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ways fork" data-section="two-ways-in" data-intent="route the visitor" data-layout="fork" data-items="2" id="ways" aria-labelledby="h-ways">
+  <div class="container">
+    <div class="ways-head"><h2 id="h-ways" class="h2">Two ways in.</h2><p class="lede">Say what you want in a sentence and the master skill picks the route.</p></div>
+    <div class="fork-fig">
+      <div class="ab fork-src" aria-hidden="true"><span class="ab-col"><span class="ab-pg pg-old"><i class="o-nav"></i><span class="o-body"><i class="o-side"></i><span class="o-txt"><i></i><i></i><i></i><i></i></span></span><b>A</b></span><span class="base base-old"><i></i><i></i><i></i></span></span></div>
+      <div class="fork-lines" aria-hidden="true"><i></i></div>
+      <div class="fork-routes"><a class="route" href="https://stardust.style/#redesign">
+        <div class="ab ab-redesign" aria-hidden="true"><span class="ab-pg pg-new"><i class="n-title"></i><i class="n-sub"></i><span class="n-cards"><i></i><i></i></span><b>B</b></span></div>
+        <div class="route-body">
+          <h3 class="plan-name">Redesign</h3>
+          <p class="plan-sub">New design on the site you have.</p>
+          <p class="plan-flow"><code>extract → direct → prototype → migrate</code></p>
+        </div>
+        <div class="plan-extra"><p class="label">Shortcut</p><p class="cmd"><code>/stardust:uplift &lt;url&gt;</code></p><p class="note">one URL, three pitch variants, one cinematic</p></div>
+        <p class="plan-action"><span class="btn-like">Follow the redesign</span></p>
+      </a><a class="route plan-2" href="https://stardust.style/#migrate">
+        <div class="ab ab-migrate" aria-hidden="true"><span class="ab-col"><span class="ab-pg pg-old"><i class="o-nav"></i><span class="o-body"><i class="o-side"></i><span class="o-txt"><i></i><i></i><i></i><i></i></span></span><b>B</b></span><span class="base base-edge"><i></i><i></i><i></i><i></i></span></span></div>
+        <div class="route-body">
+          <h3 class="plan-name">Migrate as is</h3>
+          <p class="plan-sub">Same design, new platform.</p>
+          <p class="plan-flow"><code>replica → deploy → rollout</code></p>
+        </div>
+        <div class="plan-extra"><p class="label">Shortcut</p><p class="cmd"><code>/stardust:replica &lt;url&gt;</code></p></div>
+        <p class="plan-action"><span class="btn-like">Follow the migration</span></p>
+      </a></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="redesign" data-section="redesign-chapter" data-intent="explain mechanic" data-layout="stack" data-items="1" aria-label="Redesign">
+  <div class="intro-label"><div class="container"><span class="tab">Redesign</span><div class="chapter-fork" aria-hidden="true"><div class="ab ab-redesign"><span class="ab-col"><span class="ab-pg pg-old"><i class="o-nav"></i><span class="o-body"><i class="o-side"></i><span class="o-txt"><i></i><i></i><i></i><i></i></span></span><b>A</b></span><span class="base base-old"><i></i><i></i><i></i></span></span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg><span class="ab-pg pg-new"><i class="n-title"></i><i class="n-sub"></i><span class="n-cards"><i></i><i></i></span><b>B</b></span></div></div></div></div>
+  <div class="container">
+    <div class="chapter-head"><h2 class="h2"><span class="line">Take a live site.</span> <span class="line">Bring it back redesigned.</span></h2><p class="lede">Three skills, three steps. Each writes its files and the next one reads them. Or say what you want in a sentence and the master skill picks the route.</p></div>
+
+    <article class="step" aria-labelledby="h-s06">
+      <div class="step-head"><h3 id="h-s06" class="step-name">Extract</h3><p class="cmd"><code>/stardust:extract &lt;url&gt;</code></p></div>
+      <div class="step-grid">
+        <div class="night">
+    <div class="window mock">
+      <div class="win-bar"><span class="win-url">https://www.example.com/</span><span class="win-end">5 pages</span></div>
+      <div class="mock-body capture">
+        <p class="mock-label">Brand surface</p>
+        <div class="swatches" aria-hidden="true"><i style="background:rgb(75, 141, 248)"></i><i style="background:rgb(247, 202, 110)"></i><i style="background:rgb(224, 30, 90)"></i><i style="background:rgb(187, 62, 255)"></i><i style="background:rgb(255, 35, 35)"></i><i class="sw-cream"></i></div>
+        <div class="typecard"><span class="aa">Aa</span><span class="rows" aria-hidden="true"><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i><i style="width:45%"></i></span></div>
+        <div class="chips"><span class="chip on">serif display</span> <span class="chip">1.25 scale</span> <span class="chip">radius 12px</span> <span class="chip">voice: assured</span> <span class="chip">5 pages</span> <span class="chip">gradient blob hero</span></div>
+      </div>
+    </div>
+        </div>
+        <div class="step-copy">
+          <h4 class="step-title"><span class="line">Read the site</span> <span class="line">you already have.</span></h4>
+          <p class="lede">Point it at a URL. Stardust renders each page in a real browser and writes down the palette, the type scale, the motifs, the voice and every block of copy. Five pages by default, the whole site on request. It invents nothing at this stage. The capture is the evidence the next steps argue from.</p>
+          <p class="step-cta"><a class="btn btn-secondary" href="https://github.com/adobe/skills/tree/main/plugins/stardust/skills/extract"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg><span>Read extract on GitHub</span></a></p>
+        </div>
+      </div>
+      <ul class="plain-list"><li>Real browser render, not view-source</li><li>Palette, type scale, motifs, voice</li><li>Every line of copy, counted</li><li>PRODUCT.md and DESIGN.md as output</li></ul>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" data-section="footer" data-intent="navigate" data-layout="full-bleed">
+  <div class="container">
+    <div class="foot-brand"><a class="brand" href="https://stardust.style/"><span class="brand-tile"><svg class="mark mark-color" viewBox="0 0 32 32" aria-hidden="true"><g class="rays"><rect x="14" y="2" width="4" height="4"/><rect x="14" y="26" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="26" y="14" width="4" height="4"/><rect x="14" y="8" width="4" height="4" opacity=".7"/><rect x="14" y="20" width="4" height="4" opacity=".7"/><rect x="8" y="14" width="4" height="4" opacity=".7"/><rect x="20" y="14" width="4" height="4" opacity=".7"/></g><rect class="core" x="13" y="13" width="6" height="6"/></svg></span><span>stardust</span></a><span class="foot-gold">Open Source · Apache 2.0</span><span class="foot-gold">AI skills from Adobe</span></div>
+    <div class="foot-wrap"><div class="foot-big" aria-label="stardust"><span>s</span><span>t</span><span>a</span><span>r</span><span>d</span><span>u</span><span>s</span><span>t</span></div></div>
+  </div>
+</footer>
+<script type="module">
+// Daily seed (ported from stardust.style scripts/seed.js: md5 of "<name> · <YYYY-MM-DD>", local date)
+const K=Array.from({length:64},(_, i)=>Math.floor(Math.abs(Math.sin(i+1))*2**32));const S=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];
+const rot=(x,n)=>(x<<n)|(x>>>(32-n));const hx=(n)=>Array.from({length:4},(_, k)=>((n>>>(k*8))&255).toString(16).padStart(2,'0')).join('');
+function md5(str){const b=new TextEncoder().encode(str);const w=[];for(let i=0;i<b.length;i+=1)w[i>>2]|=b[i]<<((i%4)*8);w[b.length>>2]|=0x80<<((b.length%4)*8);w[(((b.length+8)>>6)<<4)+14]=b.length*8;let a=0x67452301,bb=0xefcdab89,c=0x98badcfe,d=0x10325476;for(let i=0;i<w.length;i+=16){let A=a,B=bb,C=c,D=d;for(let j=0;j<64;j+=1){let f,g;if(j<16){f=(B&C)|(~B&D);g=j;}else if(j<32){f=(D&B)|(~D&C);g=(5*j+1)%16;}else if(j<48){f=B^C^D;g=(3*j+5)%16;}else{f=C^(B|~D);g=(7*j)%16;}const t=D;D=C;C=B;B=(B+rot((A+f+K[j]+(w[i+g]|0))|0,S[(j>>4)*4+(j%4)]))|0;A=t;}a=(a+A)|0;bb=(bb+B)|0;c=(c+C)|0;d=(d+D)|0;}return [a,bb,c,d].map(hx).join('');}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const seedHash=(n)=>md5(n+' · '+today()).slice(0,8);
+function paintSeeds(){
+  document.querySelectorAll('[data-seed]').forEach((el)=>{const n=el.dataset.seed;el.textContent='md5("'+n+'" · '+today()+') → '+seedHash(n)+' ·';});
+  document.querySelectorAll('[data-seed-foot]').forEach((el)=>{el.textContent='md5("stardust" · '+today()+') → '+seedHash('stardust');});
+  document.querySelectorAll('[data-today]').forEach((el)=>{el.textContent=today();});
+}
+paintSeeds();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)paintSeeds();});
+
+// Hero demo: play the chapter mocks as one stardust run (rev 4). Reduced motion: no autoplay, steps stay clickable.
+(() => {
+  const demo = document.querySelector('.demo'); if (!demo) return;
+  const stages = [...demo.querySelectorAll('.dstage')]; const btns = [...demo.querySelectorAll('.dnav')]; const addr = demo.querySelector('.addr-t');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = 4600; let cur = 0; let timer = 0; let visible = false; let started = false; const live = [];
+  const STAGGER = ['.swatches i', '.chips .chip', '.hashes span', '.seed .tr', '.thumb', '.chip.ok', '.chain .gnode', '.chain .glink', '.chain .gnode-ok', '.sheet .tr', '.sheet .status'];
+  stages.forEach((st) => {
+    STAGGER.forEach((sel) => st.querySelectorAll(sel).forEach((el, i) => el.style.setProperty('--i', i)));
+    st.querySelectorAll('.hashes span').forEach((h) => { h.dataset.final = h.textContent; });
+  });
+  demo.style.setProperty('--dur', DUR + 'ms');
+  const clearLive = () => { live.splice(0).forEach((id) => { clearInterval(id); clearTimeout(id); }); };
+  const type = (text) => {
+    addr.textContent = '';
+    let i = 0;
+    const iv = setInterval(() => { i += 1; addr.textContent = text.slice(0, i); if (i >= text.length) clearInterval(iv); }, 26);
+    live.push(iv);
+  };
+  const effects = (st) => {
+    st.querySelectorAll('.hashes span').forEach((h, i) => {
+      const f = h.dataset.final; let t = 0;
+      const iv = setInterval(() => {
+        t += 60;
+        if (t > 700 + i * 140) { clearInterval(iv); h.textContent = f; return; }
+        h.textContent = [...f].map(() => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('');
+      }, 60);
+      live.push(iv);
+    });
+    const seg = [...st.querySelectorAll('.seg b')];
+    if (seg.length === 2) {
+      seg[0].classList.add('on'); seg[1].classList.remove('on');
+      live.push(setTimeout(() => { seg[0].classList.remove('on'); seg[1].classList.add('on'); }, 1300));
+    }
+  };
+  const go = (n) => {
+    cur = n; clearTimeout(timer); clearLive();
+    stages.forEach((st, k) => { st.classList.toggle('on', k === n); st.classList.remove('play'); });
+    btns.forEach((b, k) => { b.classList.remove('on'); b.classList.toggle('past', k < n); b.setAttribute('aria-pressed', String(k === n)); });
+    void demo.offsetWidth;
+    btns[n].classList.add('on');
+    const list = btns[n].closest('.dnav-list');
+    if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: btns[n].parentElement.offsetLeft - 12, behavior: reduced ? 'auto' : 'smooth' });
+    const st = stages[n];
+    demo.classList.toggle('done', false);
+    if (reduced) { addr.textContent = st.dataset.cmd; return; }
+    st.classList.add('play');
+    type(st.dataset.cmd);
+    effects(st);
+    timer = setTimeout(() => {
+      if (n === stages.length - 1) { demo.classList.add('done'); timer = setTimeout(() => visible && go(0), 1600); return; }
+      if (visible) go(n + 1);
+    }, DUR);
+  };
+  btns.forEach((b, k) => b.addEventListener('click', () => go(k)));
+  // variant C: while the hero story plays, the demo rests on its first chapter; it starts running when the story lands.
+  let held = document.documentElement.classList.contains('story-on');
+  const rest = () => {
+    clearTimeout(timer); clearLive(); cur = 0;
+    stages.forEach((st, k) => { st.classList.toggle('on', k === 0); st.classList.remove('play'); });
+    btns.forEach((b, k) => { b.classList.toggle('on', k === 0); b.classList.remove('past'); b.setAttribute('aria-pressed', String(k === 0)); });
+    demo.classList.remove('auto', 'done'); addr.textContent = stages[0].dataset.cmd;
+  };
+  demo.addEventListener('story:land', () => {
+    held = false; if (reduced) return;
+    started = true; void demo.offsetWidth; demo.classList.add('auto');
+    clearTimeout(timer); timer = setTimeout(() => visible && go(1), DUR);
+  });
+  demo.addEventListener('story:lift', () => { held = true; rest(); });
+  demo.addEventListener('story:off', () => { if (!held) return; held = false; if (!reduced) { demo.classList.add('auto'); if (visible) { started = true; go(0); } } });
+  if (!reduced && !held) demo.classList.add('auto');
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    if (reduced || held) return;
+    if (visible && !started) { started = true; go(0); } else if (visible) go(cur); else { clearTimeout(timer); clearLive(); }
+  }, { threshold: 0.25 }).observe(demo);
+})();
+
+// "Two ways in.": the fork lines wipe in once.
+const fork=document.querySelector('.fork');
+if(fork){if('IntersectionObserver' in window&&document.documentElement.classList.contains('motion-ok')){const io=new IntersectionObserver(([en])=>{if(en.isIntersecting){fork.classList.add('is-in');io.disconnect();}},{threshold:0.35});io.observe(fork);}else fork.classList.add('is-in');}
+
+// Same-page anchors are absolute (content fidelity); keep them in-page here. Sections outside this partial are dead anchors.
+const canon=document.querySelector('link[rel=canonical]')?.href;
+document.addEventListener('click',(e)=>{const a=e.target.closest('a[href]');if(!a||!canon)return;const u=new URL(a.href);const c=new URL(canon);if(u.origin+u.pathname!==c.origin+c.pathname)return;e.preventDefault();const t=u.hash?document.getElementById(u.hash.slice(1)):document.body;if(!t)return;t.scrollIntoView({block:'start'});});
+</script>
+</body>
+</html>

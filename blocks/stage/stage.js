@@ -1,15 +1,13 @@
 /**
- * stage — the hero story: headline, lede + seed (one statement with two places), the story canvas
- * and the demo browser the story ends on.
+ * stage — the hero: the light hero (seed line, giant headline, lede, the live demo) and, where
+ * the story can play, the dark opening laid over it (a visual twin of the previous design's first
+ * screen) that the story hands over to the light page.
  * Contract: design/components/stage.json (rules and authoring rows: stage.md).
  * @ew-exempt <p> demo clones — presentational copies of the step blocks' authored lines
  */
 import {
-  ICONS, MOCKS, el, html, seedHash, todayISO, stripInstrumentation,
+  ICONS, MOCKS, el, html, slot, seedHash, todayISO, stripInstrumentation, fillTwinNav,
 } from '../../scripts/stardust.js';
-import mountStory from './story.js';
-
-const wrap = (node, cls) => el('div', cls, node);
 
 /** Build the demo from the page's (not yet decorated) chapter-intro + step blocks. */
 function buildDemo(main) {
@@ -62,16 +60,16 @@ function buildDemo(main) {
     el('div', 'browser-body', nav, stages),
   );
   demo.setAttribute('role', 'region');
-  demo.setAttribute('aria-label', 'Demo: a stardust run, step by step');
+  demo.setAttribute('aria-label', 'The Stardust demo: the six skills and the brand surface captured by extract');
   demo.querySelector('.addr').setAttribute('aria-hidden', 'true');
   return demo;
 }
 
 /**
  * The prototype's sequencer: type the command, play the active mock, advance. While the hero
- * story plays (html.story-on) the demo rests on its first chapter; it starts running when the
- * story lands (`story:land`), goes back to rest when the story is scrubbed back (`story:lift`),
- * and runs on its own when there is no story (`story:off`).
+ * story plays (html.story-on) the demo rests on its first chapter under the dark opening; it
+ * starts running when the story lands (`story:land`), goes back to rest when the story is
+ * scrubbed back (`story:lift`), and runs on its own when there is no story (`story:off`).
  * Returns the two halves of the stage-area lock, for the story to bracket its measurements.
  */
 function runDemo(demo) {
@@ -118,8 +116,11 @@ function runDemo(demo) {
       live.push(setTimeout(() => { seg[0].classList.remove('on'); seg[1].classList.add('on'); }, 1300));
     }
   };
+  const mocks = stages.map((st) => st.firstElementChild);
+  // a hash still scrambling when its chapter is left shows its authored value again
+  const settle = () => mocks.forEach((m) => m.querySelectorAll('.hashes span').forEach((h) => { h.textContent = h.dataset.final; }));
   const go = (n) => {
-    cur = n; clearTimeout(timer); clearLive();
+    cur = n; clearTimeout(timer); clearLive(); settle();
     demo.dispatchEvent(new CustomEvent('stage:go', { detail: n }));
     stages.forEach((st, k) => { st.classList.toggle('on', k === n); st.classList.remove('play'); });
     btns.forEach((b, k) => { b.classList.remove('on'); b.classList.toggle('past', k < n); b.setAttribute('aria-pressed', String(k === n)); });
@@ -129,13 +130,12 @@ function runDemo(demo) {
     const list = btns[n].closest('.dnav-list');
     if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: btns[n].parentElement.offsetLeft - 12, behavior: reduced ? 'auto' : 'smooth' });
     const st = stages[n];
-    demo.classList.toggle('done', false);
     if (reduced) { addr.textContent = st.dataset.cmd; return; }
     st.classList.add('play');
     type(st.dataset.cmd);
     effects(st);
     timer = setTimeout(() => {
-      if (n === stages.length - 1) { demo.classList.add('done'); timer = setTimeout(() => visible && go(0), 1600); return; }
+      if (n === stages.length - 1) { timer = setTimeout(() => visible && go(0), 1600); return; }
       if (visible) go(n + 1);
     }, DUR);
   };
@@ -149,7 +149,6 @@ function runDemo(demo) {
   // released, and autoplay starts. Nothing can change the stage area's height afterwards, so a
   // stage change never shifts layout (CLS), whatever the font timing.
   const box = demo.querySelector('.dstages');
-  const mocks = stages.map((st) => st.firstElementChild);
   let locked = false;
   let settled = false; // the brand font has loaded (or timed out): the stage area may be locked
   const open = () => {
@@ -210,32 +209,21 @@ function runDemo(demo) {
     } else {
       clearTimeout(timer);
       clearLive();
+      settle();
     }
   }, { threshold: 0.25 }).observe(demo);
 
   // the hero story hands the demo over and takes it back
   const rest = () => {
-    clearTimeout(timer); clearLive(); cur = 0;
+    clearTimeout(timer); clearLive(); settle(); cur = 0; started = false;
     mount(0);
     stages.forEach((st, k) => { st.classList.toggle('on', k === 0); st.classList.remove('play'); });
     btns.forEach((b, k) => { b.classList.toggle('on', k === 0); b.classList.remove('past'); b.setAttribute('aria-pressed', String(k === 0)); });
-    demo.classList.remove('auto', 'done');
+    demo.classList.remove('auto');
     addr.textContent = stages[0].dataset.cmd;
     release();
   };
-  demo.addEventListener('story:land', () => {
-    held = false;
-    if (reduced) return;
-    started = true;
-    // eslint-disable-next-line no-void
-    void demo.offsetWidth;
-    demo.classList.add('auto');
-    clearTimeout(timer);
-    timer = setTimeout(() => visible && go(1), DUR);
-  });
-  demo.addEventListener('story:lift', () => { held = true; rest(); });
-  demo.addEventListener('story:off', () => {
-    if (!held) return;
+  const run = () => {
     held = false;
     if (reduced) return;
     demo.classList.add('auto');
@@ -243,61 +231,137 @@ function runDemo(demo) {
       started = true;
       ready.then(() => { if (visible && !held) go(0); });
     }
-  });
+  };
+  demo.addEventListener('story:land', run);
+  demo.addEventListener('story:lift', () => { held = true; rest(); });
+  demo.addEventListener('story:off', () => { if (held) run(); });
   return { open, close };
 }
 
+/**
+ * The dark opening: the previous design's first screen (header, headline, the statement, the
+ * canvas of dust and the old page of squares) as a fixed layer over the pinned hero, and the
+ * canvas the hand-over is drawn on. A visual twin: every word and link is on the page underneath,
+ * so it is built from presentational clones, hidden from assistive technology and out of the tab
+ * order. The header's links are filled in by fillTwinNav() when the header block has loaded.
+ */
+function buildNight(h1, lede, seed) {
+  const copy = (node) => (node ? stripInstrumentation(node.cloneNode(true)) : null);
+  const display = el('p', 'display', h1 ? h1.textContent.trim() : '');
+  const say = el('div', 'story-say');
+  if (lede) say.append(el('div', 'hero-lede', copy(lede)));
+  if (seed) {
+    // runtime value: today's hash between the authored "seed" label and its tail
+    const label = seed.querySelector('strong');
+    const tail = [...seed.childNodes].filter((n) => n !== label).map((n) => n.textContent).join('').trim();
+    say.append(el(
+      'p',
+      'hero-seed',
+      copy(label),
+      ' ',
+      el('span', 'hash', `md5("brand" · ${todayISO()}) → ${seedHash('brand')} ·`),
+      ' ',
+      el('span', null, tail),
+    ));
+  }
+  const night = el(
+    'div',
+    'night',
+    el('div', 'nav', el('div', 'container nav-inner')),
+    el(
+      'div',
+      'story-stage',
+      html('<canvas class="story-canvas"></canvas>'),
+      el('div', 'container story-copy', display, say),
+      el('div', 'container story-demo', el('div', 'demo-ph')),
+    ),
+  );
+  night.setAttribute('aria-hidden', 'true');
+  const fx = html('<canvas class="story-fx" aria-hidden="true"></canvas>');
+  return { night, fx };
+}
+
 export default async function decorate(block) {
+  const root = document.documentElement;
   const h1 = block.querySelector('h1');
   const ps = [...block.querySelectorAll('p')];
   const seed = ps.find((p) => /^\s*seed\b/i.test(p.textContent) && p.querySelector('strong'));
   const lede = ps.find((p) => p !== seed);
 
-  // the story is on only where it can play: motion allowed, 760px wide and 660px tall at least
-  // (the story module then checks that the whole stage fits, and switches it off when it does not)
-  const root = document.documentElement;
-  const canvas = html('<canvas class="story-canvas" aria-hidden="true"></canvas>');
-  const story = !matchMedia('(prefers-reduced-motion: reduce)').matches
-    && window.innerWidth >= 760 && window.innerHeight >= 660 && !!canvas.getContext;
-  root.classList.toggle('story-on', story);
+  // the story plays only where it can: motion allowed, 760px wide and 660px tall at least (the
+  // story module then checks that the whole dark stage fits, and switches itself off when not).
+  // head.html sets html.story-on before first paint; this is the same decision for a page served
+  // without that script.
+  const mq = matchMedia('(min-width: 760px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)');
+  if (mq.matches && !window.storyOff && !root.classList.contains('story-on')) {
+    root.classList.add('story-on');
+    if (window.location.hash.length > 1) root.classList.add('story-wait');
+  }
 
   const section = block.closest('.section');
-  if (section) section.classList.add('hero', 'story');
-
-  // headline left; lede + seed are one statement with two places: on the old page, and beside
-  // the headline
-  const say = el('div', 'story-say');
-  if (lede) say.append(wrap(lede, 'lede hero-lede'));
-  if (seed) {
-    // runtime value: today's hash after the authored "seed" label
-    const hash = el('span', 'hash', `md5("brand" · ${todayISO()}) → ${seedHash('brand')} ·`);
-    seed.querySelector('strong').after(' ', hash);
-    say.append(wrap(seed, 'hero-seed'));
-  }
-  const copy = el('div', 'container story-copy', h1 ? wrap(h1, 'display') : null, say);
+  const pin = block.parentElement;
+  if (section) section.classList.add('story-track');
+  pin.classList.add('content-header');
+  block.classList.add('blk');
 
   const main = block.closest('main') || document;
   const demo = buildDemo(main);
-  block.classList.add('story-stage');
-  block.replaceChildren(canvas, copy, el('div', 'container story-demo', demo));
-
+  block.replaceChildren(
+    el('div', 'inner', el(
+      'div',
+      'c-heading',
+      el('div', 'c-heading__top', slot(seed, 'c-sotd__subtitle')),
+      slot(h1, 'c-heading__middle heading-1'),
+      el('div', 'c-heading__bottom c-heading__offset', slot(lede, 'c-heading__short-desc is-wide')),
+    )),
+    el('div', 'c-sotd__cover', demo),
+  );
   const hooks = runDemo(demo);
-  // The story measures the stage, so it starts once the section is displayed (the runtime shows a
-  // section when its blocks have loaded): in the frame of the section's first paint, so the
-  // headline, the old page of squares and the statement on it arrive together, before the fonts.
-  // If it throws, the finished hero stays and the demo runs.
-  const start = () => {
-    if (!block.isConnected) return;
-    if (!block.offsetWidth) { requestAnimationFrame(start); return; }
-    try {
-      mountStory(section || block.parentElement, hooks);
-    } catch (err) {
-      root.classList.remove('story-on');
-      block.classList.add('is-landed');
-      demo.dispatchEvent(new Event('story:off'));
-      // eslint-disable-next-line no-console
-      console.error('stage: the hero story failed', err);
-    }
+
+  // The dark opening is built and shown at once (headline and header are plain CSS); the story
+  // module is fetched beside it and draws the old page, the statement and the dust when it
+  // arrives. Neither the light hero (the LCP element is its headline) nor the fonts wait for it.
+  // If anything fails, the light page stays and the demo runs.
+  const off = (err) => {
+    root.classList.remove('story-on', 'story-wait');
+    demo.dispatchEvent(new Event('story:off'));
+    // eslint-disable-next-line no-console
+    if (err) console.error('stage: the hero story failed', err);
   };
-  requestAnimationFrame(start);
+  let started = false;
+  const start = async () => {
+    if (started) return;
+    started = true;
+    try {
+      const { night, fx } = buildNight(h1, lede, seed);
+      if (!fx.getContext) throw new Error('no canvas');
+      document.body.append(night, fx);
+      fillTwinNav();
+      root.classList.add('story-live');
+      const { default: mountStory } = await import('./story.js');
+      // the story measures the light hero, so it starts once the section is displayed (the
+      // runtime shows a section when its blocks have loaded)
+      const mount = () => {
+        if (!block.isConnected) return;
+        if (!block.offsetWidth) { requestAnimationFrame(mount); return; }
+        try {
+          mountStory({
+            night, fx, track: section || pin, pin, demo, hooks,
+          });
+        } catch (err) { off(err); }
+      };
+      mount();
+    } catch (err) { off(err); }
+  };
+  if (root.classList.contains('story-on')) start();
+  else if (!window.storyOff) {
+    // a window that grows into the story's limits gets it then; it waits to learn where the page is
+    const grow = () => {
+      if (!mq.matches) return;
+      mq.removeEventListener('change', grow);
+      root.classList.add('story-on', 'story-wait');
+      start();
+    };
+    mq.addEventListener('change', grow);
+  }
 }

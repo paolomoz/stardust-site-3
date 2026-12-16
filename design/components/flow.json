@@ -1,32 +1,40 @@
 {
   "$schema": "https://stardust/schema/component/1",
   "name": "flow",
-  "title": "Flow — the migrate pipeline",
+  "title": "Flow — platform rows on the Migrate line",
   "anatomy": [
     {
-      "part": "stop",
-      "selector": ".flow li",
-      "repeats": true,
-      "description": "A stop; drawn arrows join consecutive stops."
+      "part": "row",
+      "selector": ".flow-row",
+      "description": "One row per stop, 100px tall under a dotted rule: the name by the line (right quarter), its caption beside it; a 9px square where the row meets the line. The line ends at the last row in a 13px square.",
+      "repeats": true
+    },
+    {
+      "part": "name",
+      "selector": ".flow-row strong"
+    },
+    {
+      "part": "caption",
+      "selector": ".flow-row span"
     }
   ],
   "properties": [
     {
       "name": "stops",
       "type": "list",
-      "part": "stop",
+      "part": "row",
       "description": "One row per stop: <strong>name</strong> caption.",
       "required": true,
       "of": [
         {
           "name": "name",
           "type": "text",
-          "part": "stop"
+          "part": "name"
         },
         {
           "name": "caption",
           "type": "text",
-          "part": "stop"
+          "part": "caption"
         }
       ]
     }

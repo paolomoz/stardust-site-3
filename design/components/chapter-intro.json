@@ -1,25 +1,26 @@
 {
   "$schema": "https://stardust/schema/component/1",
   "name": "chapter-intro",
-  "title": "Chapter intro — the chapter opener, with the fork echo",
+  "title": "Chapter intro — the chapter opener on its route line",
   "anatomy": [
     {
       "part": "label",
-      "selector": ".intro-label .tab",
-      "description": "Chapter label on the full-bleed gold band."
+      "selector": ".c-heading__top"
     },
     {
       "part": "heading",
-      "selector": ".sec-head .h2"
+      "selector": ".c-heading__main .heading-5",
+      "description": "In the 500px column, under a rule from the route line with a 13px square on the line."
     },
     {
       "part": "lede",
-      "selector": ".sec-head .lede"
+      "selector": ".c-heading__side",
+      "description": "In the column beside the heading."
     },
     {
-      "part": "echo",
-      "selector": ".chapter-fork",
-      "description": "Beside the heading: the way taken, echoed from the “Two ways in.” fork (the old page A, an arrow, where this chapter brings it B). Presentational, aria-hidden; its letters are clones of the doors block’s authored letters."
+      "part": "steps",
+      "selector": ".steps",
+      "description": "Layout part: the step blocks of the section, placed in one grid on the route line with the opener."
     }
   ],
   "properties": [
@@ -46,22 +47,24 @@
     {
       "name": "redesign",
       "class": "redesign",
-      "description": "The Redesign chapter: the section takes the #redesign anchor the nav links to; the echo ends on a new design."
+      "description": "The Redesign chapter: the section takes the #redesign anchor and the left route line (.chapter--a)."
     },
     {
       "name": "migrate",
       "class": "migrate",
-      "description": "The Migrate chapter: the section takes the #migrate anchor the nav links to; the echo ends on the same page on the new base."
+      "description": "The Migrate chapter: the section takes the #migrate anchor and the right route line (.chapter--b); heading, steps and platform rows are mirrored."
     },
     {
       "name": "band",
       "class": "band",
-      "description": "Adds the section `band` style (a flat band) to the chapter section."
+      "description": "Accepted for documents authored for the previous design; it has no effect in this one."
     }
   ],
   "related": {
     "uses": [
-      "doors"
+      "step",
+      "flow",
+      "quote"
     ]
   }
 }

@@ -176,6 +176,7 @@ Decisions:
    document can be edited before or after the merge.
 4. Not measured on the deployed page yet: CLS, LCP, PSI, AI readability, Experience Workspace itself.
 
+<<<<<<< HEAD
 ## Go-live of the nebula redesign (2026-12-15)
 
 PR 1 merged to `main` (merge commit feeb63e). The live DA document `/index` was replaced with the
@@ -197,3 +198,116 @@ got new HTML, tokens.css, doors.js and stardust.js with the old styles.css and s
 
 Rollback: revert the merge commit on `main`, PUT `stardust/backups/index.live-2026-12-15-before-nebula.html`
 back to `/index` and `redirects-2026-12-15-before-nebula.json` to `/redirects.json`, preview and publish both.
+=======
+## 2026-12-16 — light design ported ("next": the dark opening hands over to the light page)
+
+**Source prototype:** `stardust/prototypes/index-next-proposed.html` (approved 2026-12-16; brief
+`stardust/prototypes/index-next-shape.md`; built by `stardust/.work/next/build.mjs` from
+`../stardust-site-awwwards/x-structure-a/` and variant C's opening). Branch `after-collapse`.
+Local only at the time of writing: nothing committed, pushed, previewed or published.
+
+| Gate | Result |
+|---|---|
+| Pixel diff vs prototype, local harness (full page, reduced motion) | 1440: **0.045 %** · 768: **0.167 %** · 390: **0.098 %**; heights identical (9967 / 12076 / 12152). With the two showcase screenshots routed to the same files on both sides: 0.007 % / 0.010 % / 0.015 %. Also equal heights and ≤ 0.015 % at 1920, 1100, 1000 and 960 |
+| Scroll story (motion on, 1440×900, 13 offsets and back to 0) | measured state identical to the prototype at every step (dark / cut / lit, header, demo opacity, both headline boxes, statement, demo running), document height 12667 on both; 1920×1080 identical; 1280×720 identical but for a 1px rounding of the headline's top after the hero unpins; 1280×650 and 390×844 story off, the light page directly |
+| First paint (story module delayed 2 s, fonts 4 s) | 1440: dark from the first rendered frame (curtain, then the dark header and headline, the old page and statement when the module arrives); 390: light throughout; `#migrate`: light throughout, lands lit |
+| Functional (1440) | 17/17 blocks `loaded`, 0 page errors, one `<h1>` in the accessibility tree, the dark twin absent from it; anchors from header, fork rows and footer land at 86px (header bottom 62px) without a dark frame; `#migrate` / `#install` on load land lit; demo six chapters + autoplay; Copy install → the two `/plugin` lines; tab order header → demo (focus in the demo ends the story); reload at the top opens dark, reload far down stays light; mobile menu at 390 |
+| Experience Workspace (`ew-editability-probe --simulate-editor`, local) | 154 authored, 150 editable, 0 dead, 0 duplicated, 4 exempt (the A / B letters of both doors); edit-mode block Δh = 0 for every block |
+| qa-gate | PASS (40 ok, 1 warn: cap-probe not installed, 0 fail) |
+| davids-model-lint | unchanged (1 🔴 D15 justified, 8 🟡) |
+| Lint | eslint clean on `blocks/` and `scripts/`; stylelint, `lint:tokens`, `lint:design` (0 errors) pass; `eslint .` still fails on `stardust/reskin/renderers/nebula.client.js` and `stardust/scripts/deploy/sanitise.js`, as on `main` |
+| Lighthouse 13.8, local harness (simulate; not comparable with the deployed 96 / 2.2 s / 0.006) | mobile ×3: 100, LCP 1.4 s, CLS 0.001, TBT 0; desktop: 100, LCP 0.3 s, CLS 0; LCP element `<h1>` in both. CLS with the font delayed 1.5 s: 0.001 at 412×823, 0.0025 at 1440×900 (story on) |
+
+The residual pixel diff is (a) the Frescopa screenshots (the media bus rendition against the
+prototype's 900px files), (b) the lede's full stop, authored outside the `<strong>` and bold in the
+prototype, (c) a 0.03px offset of the text after an authored `<br>` in a heading, (d) the "≤" of the
+Replica mock, which is not in the Inter subset and comes from a different fallback face.
+
+What changed in the code:
+- `design/tokens/` → `styles/tokens.css`: the roles are the light page's (`bg` starlight, `band`
+  pale, `fg` void, `on-dark`, `dots`), with `window-*` for the product windows and `night-*` for the
+  dark opening; fluid type (`--heading-xxl`, `--heading-xl`, `--body-lg`); layout (`--max-width`
+  1180, `--spacing-gutter`, `--rail`, `--col-copy`, `--col-mock`, `--section-gap`, `--nav-*`,
+  `--anchor-offset`, `--night-*`). Dust-lane, steel-light, the handwritten face and the old motion
+  tokens are gone.
+- `styles/styles.css` rewritten: the light page's cascade (the prototype's override layers folded
+  in, unused rules left out), the dark opening under `html.story-on`, then the adaptation layer.
+- Every block renders the prototype's DOM from the same authored rows. `stage.js` builds the light
+  hero, the demo and (only where the story plays) the dark twin; `story.js` is the prototype's
+  `story-next.js`; `chapter-intro.js` lays out its section (opener and steps on the route line,
+  the flow rows and the quote after them); `step.js` carries the square assembly; `header.js` the
+  mobile menu and the twin's links.
+- `scripts/scripts.js`: `decorateButtons()` removed (links are styled by their slot and look the
+  same in the editor), `/#id` links resolve in place, the scroll offset is kept for a reload.
+  `scripts/stardust.js`: the old/new page drawings removed, slot helpers added.
+- `head.html`: one inline script sets `html.story-on` / `story-wait` before first paint.
+- Caveat is no longer used: `fonts/caveat-*.woff2` deleted, `styles/fonts.css` loads Inter only.
+- `404.html`: the light hero band with the home page's heading pattern.
+
+Decisions (they extend 1–12 above; 1–4 and 8 hold as written):
+13. **Class names are the prototype's** (the donor build's `c-heading`, `card-directory-sp`,
+    `tb-dotteds`, …), so its rules apply as written. Collisions: the prototype's `.block` is `.blk`
+    (EDS puts `block` on every block), its `#header` / `#content` / `#sotd` are `body > header` /
+    `main` / `.content-header`, its section class `showcase` is `showcase-sec`; `.step` is the step
+    block itself, which is the prototype's grid.
+14. **No class on an authored element in `main`.** Buttons and links are named by their slot
+    (`.col-bt a`, `.card-recommendation__cta a`, `.step__link a`), arrows are drawn in CSS
+    (`::before` / `::after` masks), so nothing is added inside an authored link and the editor shows
+    the same thing (probe: block Δh = 0). This replaced `decorateButtons()` and the EW3 repaint rules.
+15. **Authored line breaks in headings stay in the document and are not displayed.** The design sets
+    headings as one balanced sentence; `softBreaks()` puts a space before each `<br>`, CSS hides it.
+16. **The flow block is displayed after the steps** although it is authored before them:
+    `chapter-intro` moves the block wrappers of its section (whole) into the route layout.
+17. **The dark opening is appended to `<body>`**, not kept in the block: a sticky ancestor would
+    trap its `z-index` under the header. It exists only where the story plays (no hidden twin text
+    on phones), is `aria-hidden`, and its links have `tabindex="-1"`.
+18. **First paint is decided in `head.html`**, on `readystatechange` (the body is parsed, the
+    render-blocking stylesheets are still loading): `story-on` only for a page with a stage block,
+    so other pages never go dark. A curtain on the root keeps the page dark until the block has put
+    the layer up; `scripts.js` drops `story-on` if the first section did not. `story-wait` (a hash,
+    or a reload more than 1.5 viewport heights down) keeps the layer hidden until the sections have
+    loaded and the story has read the scroll position; the prototype's own rule (first frame) would
+    show a dark frame here, because sections load one after the other.
+19. **`story.js` is imported on demand** (decision 1 of 2026-12-15 reversed): the LCP element is now
+    the light headline, built by `stage.js`, so nothing visible waits for the module, and phones
+    never fetch it. The travel is reserved in CSS (`.story-track::after`), so its arrival moves
+    nothing.
+20. **Fallback faces re-measured.** The light design sets small bold text in the first viewport;
+    with the old single face (Arial at 90.06 %, right for the 72px headline only) the swap shifted it
+    (CLS 0.047 on a phone). Now Arial 106 % up to weight 500, Arial Bold 95.5 % from 600, and the old
+    face kept as `interVariable Display Fallback` for the dark headline.
+21. **Reload returns to where the visitor was.** `scripts.js` stores the scroll offset on `pagehide`
+    and restores it after the sections have loaded (the browser's own restoration stops wherever
+    the page ended while loading).
+22. **Content: no change needed.** The live document renders the new design. Not displayed any
+    more, and safe to delete in DA when convenient: the `A` / `B` paragraphs of the two doors
+    (`@ew-exempt`), the fifth section of `/footer` (the wordmark). The footer's generated md5 line
+    is gone with the design; the seed hash is generated in the dark opening only.
+
+How to regenerate and verify:
+- Tokens: edit `design/tokens/tokens.json`, `npm run tokens`, `npm run lint`.
+- Serve: `aem up --no-open --no-livereload --port 3221 --html-folder content`, then
+  `node stardust/.work/deploy2/qa/harness.mjs` (builds `stardust/.work/deploy2/harness/index.html`
+  from `content/index.html` and mirrors `head.html`'s token link and first-paint script) and open
+  http://localhost:3221/stardust/.work/deploy2/harness/index.html.
+- QA scripts in `stardust/.work/deploy2/qa/`: `full.mjs` + `diff.py` (pixel diff; `SAMEIMG=1` routes
+  the showcase images to the prototype's files), `story.mjs` + `sheet.py`, `paint.mjs` (first
+  paint under throttle, frames through CDP because `page.screenshot` waits for fonts), `func.mjs`,
+  `cls.mjs`, `fontratio.mjs`, `shot404.mjs`.
+- Not measured on a deployed page: CLS, LCP, PSI, AI readability, Experience Workspace itself,
+  Safari and Firefox (the story needs `clip-path: path()`: Safari 13.1 / Firefox 97).
+>>>>>>> origin/main
+
+## Go-live of the after-collapse design (2026-12-16T13:21:27Z)
+
+PR 3 merged to `main` (merge commit b5b94f1). No content was republished: the new code renders the
+live document as authored. Verified on `main--stardust-site-3--paolomoz.aem.live`: 17/17 blocks loaded,
+0 errors at 1440 and 390, story on at 1440 and off at 390, anchors land at 86px within 50 ms.
+Lighthouse on the branch preview before the merge: 100 / 100 / 100 on mobile (LCP 1.1 s, CLS 0.001) and
+desktop (LCP 0.3 s, CLS 0.002).
+
+stardust.style: right after the merge Cloudflare served the old page and stylesheet from cache with the
+new hero scripts (a broken mix). The owner was asked to purge the zone at once. For the next code
+release: purge immediately after merging, or merge at a quiet hour.
+
+Rollback: revert merge commit b5b94f1 on `main`, then purge the zone. No content to restore.

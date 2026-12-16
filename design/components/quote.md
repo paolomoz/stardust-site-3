@@ -10,9 +10,11 @@ lifecycle: interim
 
 ## 2. Rules and reasons
 
-a notebook-page pull quote (v3 prototype `figure.quote`): handwritten quote on ruled
-lines, attribution with the stardust mark. Block Collection shape: quote, then attribution.
-In a chapter it closes its chapter: authored after the last step (variant C).
-Decode tier: template-slotted.
+A pull quote on a void card (figure > blockquote + figcaption), set in the headline type with its
+attribution at the bottom right. Authored after the steps of a chapter, it closes the chapter.
+The install block builds the same card for its own quote (`quoteCard`, exported by quote.js).
+Decode tier: template-slotted. Block Collection name and shape.
 
-Authoring rows: 1. <p> quote · 2. <p> attribution
+Authoring rows:
+  1. <p> the quote, with its quotation marks
+  2. <p> attribution

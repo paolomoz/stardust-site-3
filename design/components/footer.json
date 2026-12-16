@@ -1,28 +1,28 @@
 {
   "$schema": "https://stardust/schema/component/1",
   "name": "footer",
-  "title": "Footer — site footer and wordmark",
+  "title": "Footer — site footer",
   "anatomy": [
     {
       "part": "brand",
-      "selector": ".foot-brand",
-      "description": "Brand link and two gold lines."
+      "selector": ".footer__logo",
+      "description": "The mark on a void chip, and the name, linked home."
     },
     {
-      "part": "column",
-      "selector": ".foot-col",
-      "repeats": true,
-      "description": "A heading and its links."
+      "part": "menu",
+      "selector": ".footer__menu",
+      "description": "A link column: heading (.footer__menu-head) and the authored list.",
+      "repeats": true
     },
     {
-      "part": "seed",
-      "selector": ".seedline",
-      "description": "Generated md5 seed line."
+      "part": "lines",
+      "selector": ".footer__bottom .footer__nav:first-child",
+      "description": "The lines authored under the brand link, left of the dotted rule’s row."
     },
     {
-      "part": "wordmark",
-      "selector": ".foot-big",
-      "description": "The wordmark; each letter lights up in a palette colour on hover."
+      "part": "closing",
+      "selector": ".footer__bottom .footer__nav:last-child",
+      "description": "The closing line, right."
     }
   ],
   "properties": [
@@ -36,26 +36,20 @@
     {
       "name": "stardust-links",
       "type": "richtext",
-      "part": "column",
+      "part": "menu",
       "description": "/footer section 2."
     },
     {
       "name": "source-links",
       "type": "richtext",
-      "part": "column",
+      "part": "menu",
       "description": "/footer section 3."
     },
     {
-      "name": "seed-heading",
+      "name": "closing",
       "type": "text",
-      "part": "seed",
-      "description": "/footer section 4."
-    },
-    {
-      "name": "wordmark",
-      "type": "text",
-      "part": "wordmark",
-      "description": "/footer section 5."
+      "part": "closing",
+      "description": "The closing line at the right of the dotted rule."
     }
   ],
   "looks": [

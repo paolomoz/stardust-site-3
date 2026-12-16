@@ -10,9 +10,16 @@ lifecycle: interim
 
 ## 2. Rules and reasons
 
-site chrome (v3 prototype `header.nav`), template-slotted from the authored /nav
-document's three sections: 1. brand link · 2. <ul> of section links
-· 3. GitHub link, install CTA.
-Behaviour: in-page anchors scroll natively (CSS scroll-behavior); no menus.
-@ew-exempt <p> nav wrappers — the anchors move into the chrome bar
-  (chrome; the link labels stay editable)
+The site header (light design, 2026-12-16): a pale bar in the 1180px container, sticky 8px under
+the top of the window, with the mark on a void chip, the in-page links, GitHub and the install
+button. Under 768px the bar is flush and full width, shows a menu button and the name, and the
+four links move to a full-screen panel (`#nav-panel`) that the button toggles; a tap on a link or
+Escape closes it.
+Decode tier: template-slotted from the authored `/nav` document (three sections: brand link, link
+list, GitHub + install). The anchors are moved and carry the chrome's classes (decision 8 of the
+conversion log); the panel's links are presentational copies of them.
+While the hero story plays, the dark opening shows a twin of this header (`.night .nav`): it is
+filled by `fillTwinNav()` (scripts/stardust.js) from copies of these links, out of the tab order
+and hidden from assistive technology. Keyboard focus goes to the real links; the story shows the
+focus ring on the twin.
+@ew-exempt <p> nav wrappers — the anchors move into the chrome bar (the link labels stay editable)

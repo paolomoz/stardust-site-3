@@ -1,16 +1,19 @@
 /**
- * flow — the migrate pipeline: stops joined by drawn arrows.
+ * flow — the migrate pipeline as platform rows on the Migrate line: the name by the line, its
+ * caption beside it, a square where the row meets the line; the line ends at the last row.
  * Contract: design/components/flow.json (rules and authoring rows: flow.md).
  */
-import { ICONS, el, html } from '../../scripts/stardust.js';
+import { el } from '../../scripts/stardust.js';
 
 export default async function decorate(block) {
   const stops = [...block.querySelectorAll(':scope > div > div > p')];
-  const ol = el('ol', 'flow');
-  stops.forEach((p, k) => {
-    const li = el('li', null, p);
-    if (k < stops.length - 1) li.append(html(`<i class="flow-arrow" aria-hidden="true">${ICONS.arrow}</i>`));
-    ol.append(li);
+  const rows = stops.map((p) => {
+    // the caption (the text after the <strong> name) becomes the row's second cell: its text
+    // nodes are moved into a span, the paragraph stays the authored one
+    const name = p.querySelector('strong');
+    const rest = [...p.childNodes].filter((n) => n !== name);
+    if (name && rest.length) p.append(el('span', null, rest));
+    return el('div', 'flow-row', p);
   });
-  block.replaceChildren(el('div', 'container', ol));
+  block.replaceChildren(el('div', 'box-table box-table--flow', rows));
 }

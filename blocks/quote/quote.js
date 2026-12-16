@@ -1,16 +1,20 @@
 /**
- * quote — a notebook-page pull quote.
+ * quote — a pull quote on a dark card that closes its chapter.
  * Contract: design/components/quote.json (rules and authoring rows: quote.md).
  */
-import { ICONS, el, html } from '../../scripts/stardust.js';
+import { el } from '../../scripts/stardust.js';
+
+/** The dark quote card (also used by the install block). */
+export function quoteCard(quote, who) {
+  return el(
+    'figure',
+    'card-directory-sp card-directory-sp--wide',
+    el('blockquote', 'card-directory-sp__content', el('div', 'card-directory-sp__title', quote)),
+    el('figcaption', 'card-directory-sp__footer', el('span'), el('span', null, who)),
+  );
+}
 
 export default async function decorate(block) {
   const [quote, who] = [...block.querySelectorAll('p')];
-  const figure = el(
-    'figure',
-    'quote',
-    el('blockquote', null, quote),
-    el('figcaption', null, html(`<span class="quote-mark" aria-hidden="true">${ICONS.mark}</span>`), who),
-  );
-  block.replaceChildren(el('div', 'container', figure));
+  block.replaceChildren(quoteCard(quote, who));
 }

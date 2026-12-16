@@ -26,14 +26,11 @@
       if (document.referrer) {
         const { origin, pathname } = new URL(document.referrer);
         if (origin === window.location.origin) {
-          const p = document.createElement('p');
-          p.className = 'button-wrapper';
           const back = document.createElement('a');
-          back.className = 'button secondary';
+          back.className = 'button button--small button--outline';
           back.href = pathname;
           back.textContent = 'Go back';
-          p.append(back);
-          document.querySelector('.hero-cta').append(p);
+          document.querySelector('.error-cta').append(back);
         }
       }
     });
@@ -46,29 +43,45 @@
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/styles.css">
   <style>
-    main.error .section.hero {
-      min-height: calc(100vh - var(--nav-height));
+    /* the light hero band, as tall as the window, with the home page's heading pattern */
+    main.error .content-header {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding-bottom: var(--section-padding);
+      min-height: 100vh;
+      padding-bottom: var(--nav-underlap);
     }
 
-    main.error .hero-cta { order: 3; }
-    main.error .hero-seed { order: 4; }
-    main.error .hero-seed .error-path { color: var(--color-muted); }
+    main.error { margin-bottom: 86.4px; }
+
+    main.error .error-cta {
+      display: flex;
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    main.error .button--outline {
+      background: none;
+      color: var(--color-fg);
+      border: 1px solid var(--color-fg);
+      font-weight: 400;
+    }
   </style>
 </head>
 
 <body>
   <header></header>
   <main class="error">
-    <div class="section hero">
-      <div class="container hero-inner">
-        <div class="display"><h1>Nothing here but stardust.</h1></div>
-        <div class="lede hero-lede"><p>This page isn't part of stardust.style, or it has moved.</p></div>
-        <div class="hero-cta"><p><strong><a href="/">Back to the home page</a></strong></p></div>
-        <p class="hero-seed"><strong>404</strong> <span class="error-path"></span></p>
+    <div class="content-header">
+      <div class="blk">
+        <div class="inner">
+          <div class="c-heading">
+            <div class="c-heading__top"><p class="c-sotd__subtitle"><strong>404</strong> <span class="error-path"></span></p></div>
+            <div class="c-heading__middle heading-1"><h1>Nothing here but stardust.</h1></div>
+            <div class="c-heading__bottom c-heading__offset"><div class="c-heading__short-desc is-wide"><p>This page isn't part of stardust.style, or it has moved.</p></div></div>
+            <div class="error-cta"><a class="button button--small" href="/">Back to the home page</a></div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
