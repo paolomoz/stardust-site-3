@@ -1,12 +1,12 @@
 /*
- * Shared stardust runtime helpers: icons, the brand mark, today's seed (md5) and the six chapter
- * mocks. Used by the step blocks (which MOVE their authored mock paragraphs into a mock) and by the
- * stage block (which builds the hero demo from presentational clones of the same paragraphs).
+ * Shared stardust runtime helpers: icons, the brand mark, today's seed (md5), the six chapter
+ * mocks, and the small helpers the template-slotted blocks share. Used by the step blocks (which
+ * MOVE their authored mock paragraphs into a mock) and by the stage block (which builds the hero
+ * demo from presentational clones of the same paragraphs).
  *
- * Mock templates mirror stardust/reskin/renderers/home.mjs (index-v3) one-to-one: same classes,
- * same nesting, so the prototype's stylesheet applies unchanged (variant C keeps the mocks'
- * markup). Text is never synthesized — every
- * slot receives an authored <p> (EW1); only runtime values (today's date) are generated.
+ * Mock templates keep the classes and nesting of the prototype's product windows, so the one
+ * stylesheet applies unchanged. Text is never synthesized: every slot receives an authored <p>
+ * (EW1); only runtime values (today's date) are generated.
  */
 
 /* ---------------------------------------------------------------- icons (decorative, no text) */
@@ -19,10 +19,10 @@ export const ICONS = {
   markColor: MARK_SVG.replace('class="mark"', 'class="mark mark-color"').replace('<g>', '<g class="rays">')
     .replace('<rect x="13" y="13" width="6" height="6"/>', '<rect class="core" x="13" y="13" width="6" height="6"/>'),
   arrow: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  check: '<svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--color-bg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  check: '<svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--color-window-bg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   node: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
   github: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg>',
-  chev: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  menu: '<svg viewBox="0 0 16 14" width="16" height="14" aria-hidden="true"><path d="M0 1h16M0 7h16M0 13h16" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>',
 };
 
 /** Build an element from a trusted, text-free template (the boilerplate's default TT policy). */
@@ -49,25 +49,62 @@ export function stripInstrumentation(node) {
   return node;
 }
 
-/* ---------------------------------------------------------------- the fork's pages (decorative) */
-// The A → B drawings of "Two ways in." (doors) and their echo beside each chapter heading
-// (chapter-intro). A page carries its letter: an authored <p> (doors) or a clone of one (the echo).
+/* ---------------------------------------------------------------- slotting helpers */
 
-const OLD_PAGE = '<span class="ab-pg pg-old"><i class="o-nav"></i><span class="o-body"><i class="o-side"></i><span class="o-txt"><i></i><i></i><i></i><i></i></span></span></span>';
-const NEW_PAGE = '<span class="ab-pg pg-new"><i class="n-title"></i><i class="n-sub"></i><span class="n-cards"><i></i><i></i></span></span>';
-const drawnPage = (markup, letter) => {
-  const pg = html(markup);
-  if (letter) pg.append(el('b', null, letter));
-  return pg;
-};
+/** A class-carrying wrapper around a moved authored node (EW2: the wrapper owns the type). */
+export const slot = (node, cls, tag = 'div') => (node ? el(tag, cls, node) : null);
 
-/** A: the old page on its old base, where both routes start. */
-export const oldPage = (letter) => el('span', 'ab-col', drawnPage(OLD_PAGE, letter), html('<span class="base base-old"><i></i><i></i><i></i></span>'));
+/**
+ * An authored heading keeps its line breaks in the document; the light design sets it as one
+ * balanced sentence (styles.css hides the <br>). Put a space before each break that has none, so
+ * the words on either side do not join. Adds a text node; the authored nodes stay as they are.
+ */
+export function softBreaks(heading) {
+  if (!heading) return heading;
+  heading.querySelectorAll('br').forEach((br) => {
+    const prev = br.previousSibling;
+    if (!prev || prev.nodeType !== Node.TEXT_NODE || !/\s$/.test(prev.textContent)) br.before(' ');
+  });
+  return heading;
+}
 
-/** B: a new design (redesign), or the same old page on the new base (migrate). */
-export const newPage = (migrate, letter) => (migrate
-  ? el('span', 'ab-col', drawnPage(OLD_PAGE, letter), html('<span class="base base-edge"><i></i><i></i><i></i><i></i></span>'))
-  : drawnPage(NEW_PAGE, letter));
+/** A token's value, read from the page (the canvases draw in the palette). */
+export const token = (name) => getComputedStyle(document.documentElement)
+  .getPropertyValue(name).trim();
+
+/**
+ * The dark opening's header (blocks/stage) is a visual twin of the real one (blocks/header): built
+ * from clones of the real links, out of the tab order. Called by whichever of the two arrives last.
+ */
+export function fillTwinNav() {
+  const twin = document.querySelector('.night .nav-inner');
+  const real = document.querySelector('body > header .header-main__container');
+  if (!twin || !real || twin.firstElementChild) return;
+  const copy = (sel, cls, icon) => {
+    const src = real.querySelector(sel);
+    if (!src) return null;
+    const a = el('a', cls);
+    a.href = src.getAttribute('href');
+    a.tabIndex = -1;
+    const label = src.querySelector('span')?.textContent || src.textContent;
+    if (icon) a.append(html(icon), el('span', null, label.trim()));
+    else a.textContent = label.trim();
+    return a;
+  };
+  const links = el('div', 'nav-links', [...real.querySelectorAll('.nav-header-main__link')].map((a) => {
+    const c = el('a');
+    c.href = a.getAttribute('href');
+    c.tabIndex = -1;
+    c.textContent = a.textContent.trim();
+    return c;
+  }));
+  twin.append(...[
+    copy('.header-main__logo', 'brand', ICONS.markColor),
+    links,
+    copy('.header-main__link', 'nav-gh', ICONS.github),
+    copy('.button', 'nav-btn'),
+  ].filter(Boolean));
+}
 
 /* ---------------------------------------------------------------- today's seed */
 // Port of stardust.style scripts/seed.js: md5 of "<name> · <YYYY-MM-DD>" (local date), 8 hex chars.

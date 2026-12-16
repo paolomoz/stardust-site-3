@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- stardust:provenance
+    writtenBy:         stardust:prototype
+    writtenAt:         2026-12-16T12:00:00Z
+    exploration:       after-collapse
+    direction:         R (lit, square, in colour)
+    page:              index
+    pageUrl:           https://stardust.style/
+    scope:             full page, static, as it stands after the collapse (header, finished hero, two-ways-in, redesign chapter, showcase, migrate chapter, install, footer). No scroll story.
+    readArtifacts:
+      - content/index.html (authority for every word, link and the order of content)
+      - content/nav.html
+      - content/footer.html
+      - stardust/prototypes/index-C-proposed.html (demo window, six step mocks, md5 and demo scripts, A/B drawings)
+      - stardust/prototypes/after-L-proposed.html
+      - stardust/prototypes/after-L-shape.md
+      - stardust/prototypes/after-S-proposed.html
+      - stardust/prototypes/after-S-shape.md
+      - /Users/paolo/stardust/2026-12/stardust-site-awwwards/awwwards/index.html (internal reference only)
+      - /Users/paolo/stardust/2026-12/stardust-site-awwwards/awwwards/REPORT.md
+      - design/DESIGN.md
+      - design/PRODUCT.md
+      - design/tokens/tokens.json
+      - stardust/current/assets/logo.svg
+    renderedBy:        impeccable (craft floor) through stardust/.work/after-R/build.py
+    fontDeck:          brand-inherited (interVariable, system mono, Caveat)
+    paletteSource:     design/DESIGN.md palette; light grounds and text-strength inks derived, each named in :root
+    motion:            "the demo's own run (carried; off under reduced motion), hover and focus states; nothing else moves"
+    unsourcedContent:  []
+  -->
+  <meta charset="utf-8">
+  <title>Stardust — Redesign the Web.</title>
+  <link rel="canonical" href="https://stardust.style/">
+  <meta name="description" content="Stardust takes a website and brings it back redesigned, fixed, migrated, or all three. AI skills from Adobe. Open source, Apache 2.0.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7ec">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0a10'/%3E%3Cg fill='%23f4cb6f'%3E%3Crect x='14' y='2' width='4' height='4'/%3E%3Crect x='14' y='26' width='4' height='4'/%3E%3Crect x='2' y='14' width='4' height='4'/%3E%3Crect x='26' y='14' width='4' height='4'/%3E%3Crect x='14' y='8' width='4' height='4'/%3E%3Crect x='14' y='20' width='4' height='4'/%3E%3Crect x='8' y='14' width='4' height='4'/%3E%3Crect x='20' y='14' width='4' height='4'/%3E%3C/g%3E%3Crect x='13' y='13' width='6' height='6' fill='%23f8e3ae'/%3E%3C/svg%3E">
+  <style>
+/* Direction R — lit, square, in colour.
+   A daylight page on a 24px square module. Gold is the star's light (hero, install). Two rails leave
+   the fork's old page: ion teal carries the Redesign route, nebula violet the Migrate route. Product
+   windows stay dark and sit on a plate in the colour of the route that owns them. Ember is testimony. */
+
+:root {
+  /* grounds */
+  --ground-day: #fbf7ec;        /* starlight #f6eedc lifted toward white: the page */
+  --ground-raised: #fffdf7;     /* starlight lifted further: the lit page in the B drawing */
+  --ground-shade: #ece4d0;      /* starlight a step down toward pale #dfd6c4: quiet tile, hover on outline buttons */
+  /* fields: flat colour with one meaning each */
+  --field-gold: #f4cb6f;        /* star gold, unchanged: the star's light (hero, install, the demo's plate) */
+  --field-teal: #58a6b2;        /* ion teal, unchanged: the Redesign route */
+  --field-violet: #9c86c8;      /* nebula violet, unchanged: the Migrate route */
+  --field-ember: #c98e5a;       /* ember, unchanged: testimony */
+  /* ink */
+  --ink: #0b0a10;               /* void, unchanged: text, rules, buttons, nodes */
+  --ink-hover: #1f1c27;         /* penumbra, unchanged: pressed/hover step of an ink button */
+  --ink-soft: #423d37;          /* void toward dust: body copy on day */
+  --ink-quiet: #5e5546;         /* void toward ash: labels and notes on day */
+  --ink-on-gold: #2e271e;       /* void 85% into gold: secondary text on gold */
+  --ink-on-teal: #172128;       /* void 85% into teal: secondary text on teal */
+  --ink-on-violet: #211d2c;     /* void 85% into violet: secondary text on violet */
+  --ink-on-ember: #281e1b;      /* void 85% into ember: secondary text on ember */
+  --rule-soft: #d5ccb8;         /* pale #dfd6c4 a step down: separators inside a list on day */
+  --light-on-ink: #f8e3ae;      /* halo, unchanged: text on an ink block or button */
+  /* night: the product's own surfaces, used only inside .night */
+  --night-void: #0b0a10;        /* void */
+  --night-umbra: #14121a;       /* umbra */
+  --night-penumbra: #1f1c27;    /* penumbra */
+  --night-rule: #2d2936;        /* rule */
+  --night-steel: #36313f;       /* steel */
+  --night-starlight: #f6eedc;   /* starlight */
+  --night-dust: #b9ad9d;        /* dust */
+  --night-ash: #91877a;         /* ash */
+  --night-pale: #d1d2d2;        /* pale, cooled: the wireframe lines of the proposed page in the mock */
+
+  --font: interVariable, "interVariable Fallback", "SF Pro Display", -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --hand: Caveat, caveat-fallback, "Segoe Print", "Bradley Hand", cursive;
+
+  /* the module: one square is 24px; everything structural is a whole number of squares */
+  --m: 24px;
+  --nav-h: 72px;
+  --gut: max(24px, calc((100vw - 1248px) / 2));
+  --rail-w: 8px;
+  --rail-x: max(8px, calc(var(--gut) / 2 - 4px));
+  --reach: calc(var(--gut) - var(--rail-x));   /* from a rail to the content edge */
+  --node: 24px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+@font-face { font-family: interVariable; src: url("assets/fonts/inter-variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: Caveat; src: url("assets/fonts/caveat-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: Caveat; src: url("assets/fonts/caveat-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "interVariable Fallback"; src: local("Arial"); size-adjust: 90.06%; ascent-override: 107.57%; descent-override: 26.78%; line-gap-override: 0%; }
+@font-face { font-family: caveat-fallback; src: local("Arial"); size-adjust: 91.23%; ascent-override: 105.23%; descent-override: 32.88%; line-gap-override: 0%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground-day); color-scheme: light; scroll-padding-top: calc(var(--nav-h) + var(--m)); scrollbar-color: var(--ink-quiet) var(--ground-day); }
+body { margin: 0; background: var(--ground-day); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 28px; font-weight: 400; -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; text-rendering: optimizeLegibility; overflow-x: clip; }
+h1, h2, h3, h4, p, figure, blockquote, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+code, .mono { font-family: var(--mono); font-size: inherit; font-variant-ligatures: none; }
+::selection { background: var(--field-gold); color: var(--ink); }
+.night ::selection { background: var(--field-gold); color: var(--night-void); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 0; }
+.ico { width: 16px; height: 16px; flex: none; }
+.ico path { stroke-linecap: square; stroke-linejoin: miter; }
+.mark { width: 18px; height: 18px; fill: currentColor; flex: none; shape-rendering: crispEdges; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { position: relative; padding-inline: var(--gut); }
+.line { display: block; }
+
+/* buttons: square, ink */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 2px solid var(--ink); background: var(--ink); color: var(--light-on-ink); font-size: 16px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+.btn:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
+.btn:active { transform: translateY(1px); }
+.btn-line { background: transparent; color: var(--ink); }
+.btn-line:hover { background: var(--ink); border-color: var(--ink); color: var(--light-on-ink); }
+.btn-sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
+
+/* header */
+.nav { position: sticky; top: 0; z-index: 50; background: var(--ground-day); border-bottom: 1px solid var(--ink); }
+.nav-inner { display: flex; align-items: center; gap: 8px; height: var(--nav-h); }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; letter-spacing: -0.03em; margin-right: 32px; }
+.brand-sq { display: grid; place-items: center; width: 32px; height: 32px; background: var(--ink); }
+.brand-sq .mark { width: 22px; height: 22px; }
+.mark-color .rays { fill: var(--field-gold); }
+.mark-color .core { fill: var(--light-on-ink); }
+.nav-links { display: flex; gap: 4px; margin-right: auto; }
+.nav-links a, .nav-gh { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; font-size: 16px; font-weight: 500; color: var(--ink); transition: background-color .18s ease; }
+.nav-links a:hover, .nav-gh:hover { background: var(--ground-shade); }
+.sq { display: inline-block; flex: none; width: 10px; height: 10px; background: var(--ink); }
+.sq-teal { background: var(--field-teal); }
+.sq-violet { background: var(--field-violet); }
+.sq-gold { background: var(--field-gold); }
+.nav-gh { margin-right: 8px; }
+
+/* hero: the headline on day, the star's gold wrapping it on the right and below, the demo as the cover */
+.hero { position: relative; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 34fr) minmax(0, 18fr); }
+.display { padding: 52px 0 40px; font-size: clamp(64px, 12.2vw, 176px); line-height: .94; font-weight: 700; letter-spacing: -0.04em; margin-left: -0.045em; }
+.hero-say { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; margin-right: calc(-1 * var(--gut)); padding: 48px var(--gut) 40px 40px; background: var(--field-gold); }
+.hero-star { width: 96px; height: 96px; fill: var(--ink); shape-rendering: crispEdges; align-self: flex-end; }
+.hero-lede { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.4; letter-spacing: -0.015em; color: var(--ink-on-gold); }
+.hero-lede strong { color: var(--ink); font-weight: 700; }
+.hero-lede em { font-style: normal; font-weight: 600; padding: 1px .3em 2px; background: var(--ink); color: var(--light-on-ink); white-space: nowrap; }
+.hero-cover { background: var(--field-gold); padding-bottom: calc(var(--m) * 4); }
+.hero-seed { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-height: calc(var(--m) * 3); padding: 12px 0; font-size: 14px; line-height: 20px; color: var(--ink-on-gold); font-variant-numeric: tabular-nums; }
+.hero-seed strong { font-weight: 700; color: var(--ink); }
+.hero-seed .hash { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+.hashchip { display: inline-block; padding: 2px 8px; border: 1px solid var(--ink); font-family: var(--mono); font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ---------- night: the product's windows (lifted from the dark page, squared) ---------- */
+.night { --page: var(--night-void); --fg: var(--night-starlight); --muted: var(--night-dust); --dim: var(--night-ash); --s1: var(--night-umbra); --s2: var(--night-penumbra); --border: var(--night-rule); --accent: var(--field-gold); --blue: var(--field-teal); color: var(--fg); color-scheme: dark; font-size: 16px; line-height: 24px; text-align: left; }
+.night :focus-visible, .night:focus-visible { outline-color: var(--night-starlight); }
+.window { background: var(--s1); overflow: hidden; }
+.win-bar { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 20px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+.win-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); font-weight: 500; font-family: var(--mono); }
+.win-end { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.win-end.ok { color: var(--accent); }
+.mock-label { font-size: 12px; line-height: 16px; color: var(--muted); }
+.mock-body { padding: 24px; display: grid; gap: 16px; }
+.swatches { display: flex; gap: 6px; }
+.swatches i { flex: 1; height: 48px; }
+.swatches .sw-cream { background: var(--fg); }
+.typecard { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+.aa { font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -2px; color: var(--fg); }
+.rows { display: grid; gap: 8px; }
+.rows i { height: 6px; background: var(--border); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--muted); }
+.chips .chip.on, .chip.ok { color: var(--fg); }
+.chip.ok .check { color: var(--accent); width: 12px; height: 12px; }
+.hashes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.hashes span { padding: 10px 8px; background: var(--s2); text-align: center; font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--fg); font-variant-numeric: tabular-nums; }
+.hashes span:first-child { box-shadow: inset 0 0 0 1px var(--accent); }
+.eq { font-size: 13px; color: var(--muted); }
+.table { display: grid; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.tr { display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 12px; padding: 10px 0; font-size: 14px; line-height: 20px; border-top: 1px solid var(--border); }
+.tr:first-child { border-top: 0; }
+.td.k { color: var(--muted); }
+.td.v { color: var(--fg); font-weight: 500; }
+.pill { font-family: var(--mono); font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.ba { grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--dim); }
+.seg { display: inline-flex; gap: 14px; }
+.seg b { padding: 0 0 3px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.seg b.on { color: var(--fg); box-shadow: inset 0 -2px 0 var(--accent); }
+.wf { display: grid; gap: 8px; padding: 10px; background: var(--s2); box-shadow: inset 0 0 0 1px var(--border); }
+.wf i { display: block; height: 6px; background: var(--border); }
+.wf .wf-nav { height: 8px; width: 100%; }
+.wf .wf-hero { height: 40px; }
+.wf-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.wf-row i { height: 26px; }
+.wf-txt { display: grid; gap: 6px; }
+.wf-txt i:nth-child(2) { width: 80%; } .wf-txt i:nth-child(3) { width: 60%; }
+.wf-after { background: var(--fg); }
+.wf-after i { background: var(--night-pale); }
+.wf-after .wf-hero { background: var(--page); height: 52px; }
+.wf-after .wf-row { grid-template-columns: repeat(2, 1fr); }
+.wf-after .wf-row i:first-child { background: var(--blue); }
+.pair { grid-template-columns: 1fr 1fr; }
+.thumb { position: relative; display: grid; gap: 8px; }
+.scan { position: absolute; left: 0; right: 0; top: 40%; height: 2px; background: var(--accent); opacity: .9; }
+.mock-foot { padding: 0 24px 24px; }
+.chain { gap: 0; }
+.gnode { display: flex; width: 100%; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; background: var(--s2); box-shadow: 0 0 0 1px var(--border); font-size: 15px; font-weight: 500; color: var(--fg); white-space: nowrap; }
+.gnode-ico { display: grid; place-items: center; width: 28px; height: 28px; background: var(--s1); color: var(--muted); }
+.gnode-ok { margin-left: auto; color: var(--accent); display: grid; }
+.gnode-ok .ico { width: 12px; height: 12px; }
+.glink.v { display: block; width: 0; height: 18px; border-left: 1px solid var(--dim); margin-left: 22px; }
+.sheet .meter { height: 6px; background: var(--s2); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); }
+.sheet .tr { grid-template-columns: 20px 1fr auto; }
+.td.idx { width: 8px; height: 8px; background: var(--border); }
+.td.path { color: var(--fg); font-family: var(--mono); font-size: 13px; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.status::before { content: ""; width: 8px; height: 8px; background: var(--dim); }
+.status.ok::before { background: var(--accent); }
+.status.run::before { background: var(--blue); }
+.mock-foot-line { font-size: 12px; color: var(--muted); }
+
+/* the hero demo: a stardust run in a browser */
+.demo { position: relative; }
+.browser-bar { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-bottom: 1px solid var(--border); background: var(--page); }
+.browser-nav { display: inline-flex; gap: 4px; color: var(--dim); }
+.addr { flex: 1; max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; background: var(--s2); box-shadow: inset 0 0 0 1px var(--border); font-size: 13px; color: var(--fg); white-space: nowrap; overflow: hidden; }
+.addr .mark { width: 12px; height: 12px; color: var(--accent); }
+.addr-t { overflow: hidden; text-overflow: ellipsis; font-family: var(--mono); }
+.caret { width: 2px; height: 15px; background: var(--fg); flex: none; }
+.browser-body { display: grid; grid-template-columns: 312px minmax(0, 1fr); min-height: 480px; }
+.dnav-list { display: flex; flex-direction: column; gap: 4px; padding: 18px 14px; margin: 0; border-right: 1px solid var(--border); background: var(--page); }
+.dnav-grp { display: flex; align-items: center; gap: 8px; padding: 12px 10px 4px; font-size: 12px; color: var(--dim); }
+.dnav-grp::before { content: ""; width: 8px; height: 8px; background: var(--field-teal); }
+.dnav-grp ~ .dnav-grp::before { background: var(--field-violet); }
+.dnav-grp:first-child { padding-top: 0; }
+.dnav { position: relative; display: grid; grid-template-columns: 1fr; width: 100%; padding: 9px 10px 11px; border: 0; border-radius: 0; background: transparent; color: var(--muted); font: inherit; text-align: left; cursor: pointer; overflow: hidden; transition: color .2s ease; }
+.dnav:hover, .dnav.on { color: var(--fg); }
+.dnav-t { font-size: 14px; line-height: 20px; font-weight: 500; }
+.dnav-s { font-size: 12px; line-height: 16px; color: var(--dim); }
+.dnav.on .dnav-s { color: var(--muted); }
+.dnav-bar { position: absolute; left: 10px; right: 10px; bottom: 4px; height: 2px; background: transparent; transform-origin: left; transform: scaleX(0); }
+.dnav.on .dnav-bar { background: var(--accent); transform: scaleX(1); }
+.dstages { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; align-items: center; padding: 32px 40px; }
+.dstage { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .18s ease, transform .3s ease, visibility 0s linear .18s; }
+.dstage.on { opacity: 1; visibility: visible; transform: none; transition: opacity .4s ease .22s, transform .6s var(--ease) .22s, visibility 0s linear .22s; }
+.dstage .mock { max-width: 640px; margin: 0 auto; background: none; overflow: visible; }
+.dstage .mock .win-bar { padding: 0 0 12px; height: auto; }
+.dstage .mock .mock-body { padding: 18px 0 0; }
+.dstage .mock .mock-foot { padding: 16px 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .demo.auto .dnav.on .dnav-bar { animation: fill var(--dur, 4200ms) linear both; }
+  .dstage.play .mock { --e: cubic-bezier(.2, .7, .2, 1); }
+  .dstage.play .swatches i { animation: pop .45s var(--e) calc(.35s + var(--i, 0) * .09s) both; }
+  .dstage.play .typecard { animation: rise .5s var(--e) .9s both; }
+  .dstage.play .chips .chip { animation: rise .4s var(--e) calc(1.2s + var(--i, 0) * .08s) both; }
+  .dstage.play .hashes span { animation: pop .4s var(--e) calc(.3s + var(--i, 0) * .1s) both; }
+  .dstage.play .seed .eq { animation: rise .4s var(--e) 1.2s both; }
+  .dstage.play .seed .tr { animation: rise .4s var(--e) calc(1.4s + var(--i, 0) * .14s) both; }
+  .dstage.play .wf-before { animation: rise .45s var(--e) .3s both; }
+  .dstage.play .wf-after { animation: wipe .9s var(--e) 1s both; }
+  .dstage.play .ba > .ico { animation: rise .4s var(--e) .8s both; }
+  .dstage.play .seg b { transition: box-shadow .3s ease, color .3s ease; }
+  .dstage.play .thumb { animation: rise .45s var(--e) calc(.3s + var(--i, 0) * .15s) both; }
+  .dstage.play .scan { animation: scan 1.6s ease-in-out .7s both; }
+  .dstage.play .chip.ok { animation: pop .4s var(--e) calc(2.1s + var(--i, 0) * .18s) both; }
+  .dstage.play .win-end.ok { animation: rise .4s var(--e) 2.7s both; }
+  .dstage.play .chain .gnode { animation: rise .4s var(--e) calc(.3s + var(--i, 0) * .32s) both; }
+  .dstage.play .chain .glink { animation: grow-y .3s var(--e) calc(.55s + var(--i, 0) * .32s) both; }
+  .dstage.play .chain .gnode-ok { animation: pop .35s var(--e) calc(.6s + var(--i, 0) * .32s) both; }
+  .dstage.play .meter i { animation: grow 2.4s cubic-bezier(.3, .6, .2, 1) .3s both; transform-origin: left; }
+  .dstage.play .sheet .tr { animation: rise .35s var(--e) calc(.4s + var(--i, 0) * .26s) both; }
+  .dstage.play .sheet .status { animation: pop .3s var(--e) calc(.6s + var(--i, 0) * .26s) both; }
+  .dstage.play .mock-foot-line { animation: rise .4s var(--e) 2.4s both; }
+}
+@keyframes pop { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes scan { 0% { top: 4%; opacity: 0; } 15% { opacity: .9; } 85% { opacity: .9; } 100% { top: 92%; opacity: 0; } }
+@keyframes grow-y { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* the terminal session */
+.chat-body { display: grid; gap: 10px; padding: 20px; font-size: 14px; line-height: 20px; }
+.msg-ctx { font-family: var(--mono); font-size: 12px; color: var(--dim); padding-top: 6px; }
+.msg-user { display: flex; justify-content: flex-end; }
+.msg-user code { max-width: 88%; padding: 10px 14px; background: var(--s2); color: var(--fg); font-size: 13px; overflow-wrap: anywhere; }
+.msg-agent { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); }
+.msg-ico { display: grid; place-items: center; flex: none; width: 20px; height: 20px; background: var(--s2); color: var(--accent); }
+.msg-ico .mark { width: 12px; height: 12px; }
+
+/* ---------- rails: the two routes, one line each, from the fork to the end of the route ---------- */
+.rail { position: absolute; top: 0; bottom: 0; width: var(--rail-w); pointer-events: none; }
+.rail-l { left: var(--rail-x); background: var(--field-teal); }
+.rail-r { right: var(--rail-x); background: var(--field-violet); }
+.node { position: absolute; top: calc(var(--node) / -2); width: var(--node); height: var(--node); background: var(--ink); pointer-events: none; }
+.node::after { content: ""; position: absolute; inset: 33.34%; background: var(--field-teal); }
+.on-l > .node, .node.on-l { left: calc(var(--rail-w) / 2 - var(--node) / 2 - var(--reach)); }
+.on-r > .node, .node.on-r { right: calc(var(--rail-w) / 2 - var(--node) / 2 - var(--reach)); }
+.on-r > .node::after, .node.on-r::after { background: var(--field-violet); }
+/* a ruled head: an ink hairline that reaches its rail, with a square node on the rail */
+.ruled { position: relative; border-top: 1px solid var(--ink); }
+.ruled::before { content: ""; position: absolute; top: -1px; width: var(--reach); border-top: 1px solid var(--ink); }
+.ruled.on-l::before { right: 100%; }
+.ruled.on-r::before { left: 100%; }
+
+/* section heads */
+.h2 { font-size: clamp(38px, 5.6vw, 80px); line-height: .96; font-weight: 700; letter-spacing: -0.04em; text-wrap: balance; }
+.lede { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; letter-spacing: -0.012em; color: var(--ink-soft); max-width: 30em; }
+
+/* two ways in: one old page, two lines out */
+.ways .wrap { padding-top: calc(var(--m) * 5); }
+.ways-head { display: grid; grid-template-columns: minmax(0, 25fr) minmax(0, 25fr); column-gap: calc(var(--m) * 2); align-items: end; }
+.fork-zone { position: relative; margin-inline: calc(-1 * var(--gut)); padding: calc(var(--m) * 3) var(--gut) calc(var(--m) * 5); }
+.fork-fig { position: relative; display: block; width: 264px; height: 168px; margin-bottom: calc(var(--m) * 2); }
+.fork-fig svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+.fork-fig .port { position: absolute; top: 72px; width: var(--m); height: var(--m); background: var(--ink); }
+.fork-fig .port::after { content: ""; position: absolute; inset: 8px; }
+.fork-fig .port-l { left: -12px; } .fork-fig .port-l::after { background: var(--field-teal); }
+.fork-fig .port-r { right: -12px; } .fork-fig .port-r::after { background: var(--field-violet); }
+.arm { position: absolute; pointer-events: none; }
+/* 156px = the zone's top padding (72) + the port's centre line (84) − half a rail */
+.arm-l-h { top: calc(var(--m) * 3 + 84px - var(--rail-w) / 2); left: var(--rail-x); width: var(--reach); height: var(--rail-w); background: var(--field-teal); }
+.arm-l-v { top: calc(var(--m) * 3 + 84px - var(--rail-w) / 2); bottom: 0; left: var(--rail-x); width: var(--rail-w); background: var(--field-teal); }
+.arm-r-h { top: calc(var(--m) * 3 + 84px - var(--rail-w) / 2); left: calc(var(--gut) + 264px); right: var(--rail-x); height: var(--rail-w); background: var(--field-violet); }
+.arm-r-v { top: calc(var(--m) * 3 + 84px - var(--rail-w) / 2); bottom: 0; right: var(--rail-x); width: var(--rail-w); background: var(--field-violet); }
+.routes { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--m) * 2); }
+.route { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; row-gap: 28px; padding: 40px; color: var(--ink); }
+.route .ab { order: -1; }
+.route-redesign { background: var(--field-teal); margin-left: calc(-1 * var(--reach)); padding-left: max(32px, var(--reach)); --sub: var(--ink-on-teal); }
+.route-migrate { background: var(--field-violet); margin-right: calc(-1 * var(--reach)); padding-right: max(32px, var(--reach)); --sub: var(--ink-on-violet); }
+.route-body { display: grid; gap: 10px; align-content: start; }
+.plan-name { font-size: clamp(36px, 3.6vw, 52px); line-height: 1; font-weight: 700; letter-spacing: -0.035em; }
+.plan-sub { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.015em; }
+.plan-flow code { font-size: 14px; line-height: 22px; color: var(--sub); }
+.plan-extra { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; row-gap: 2px; padding-top: 18px; border-top: 1px solid var(--ink); align-items: baseline; }
+.plan-extra .label { grid-row: span 2; font-size: 14px; line-height: 24px; font-weight: 600; }
+.plan-extra .cmd code { font-size: 15px; line-height: 24px; font-weight: 500; color: var(--ink); }
+.plan-extra .note { font-size: 15px; line-height: 22px; color: var(--sub); }
+.plan-action { grid-column: 1 / -1; align-self: end; }
+.btn-like { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 0 20px; background: var(--ink); color: var(--light-on-ink); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; transition: background-color .18s ease; }
+.btn-like .ico { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+.route:hover .btn-like { background: var(--ink-hover); }
+.route:hover .btn-like .ico { transform: translateY(4px); }
+.route:focus-visible { outline-offset: 4px; }
+
+/* A → B drawings: the old page from the night, and where each route brings it */
+.ab { display: flex; align-items: flex-start; gap: 10px; color: var(--ink); }
+.ab > .ico { margin-top: 30px; }
+.ab-col { display: grid; gap: 6px; }
+.ab-pg { position: relative; display: grid; align-content: start; gap: 5px; width: 112px; height: 76px; padding: 8px; }
+.ab-pg i { display: block; }
+.ab-pg b { position: absolute; left: 8px; bottom: 5px; font-size: 11px; line-height: 14px; font-weight: 600; }
+.pg-old { background: var(--night-umbra); }
+.pg-old b { color: var(--night-dust); }
+.pg-old .o-nav { height: 5px; background: var(--night-steel); }
+.pg-old .o-body { display: grid; grid-template-columns: 30% 1fr; gap: 5px; }
+.pg-old .o-side { height: 32px; background: var(--night-steel); }
+.pg-old .o-txt { display: grid; gap: 4px; align-content: start; }
+.pg-old .o-txt i { height: 3px; background: var(--night-ash); }
+.pg-old .o-txt i:nth-child(2) { width: 80%; } .pg-old .o-txt i:nth-child(4) { width: 60%; }
+.pg-new { background: var(--ground-raised); }
+.pg-new b { color: var(--ink); }
+.pg-new .n-title { height: 11px; width: 78%; background: var(--ink); }
+.pg-new .n-sub { height: 4px; width: 52%; background: var(--ink-quiet); }
+.pg-new .n-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 2px; }
+.pg-new .n-cards i { height: 18px; background: var(--ground-shade); }
+.pg-new .n-cards i:first-child { background: var(--field-gold); }
+.base { display: flex; width: 112px; }
+.base-old { flex-direction: column; gap: 2px; }
+.base-old i { height: 5px; background: var(--night-steel); }
+.base-edge { position: relative; justify-content: space-between; align-items: center; height: 16px; }
+.base-edge::before { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; margin-top: -1px; border-top: 2px solid var(--field-gold); }
+.base-edge i { position: relative; width: 10px; height: 10px; background: var(--field-gold); }
+
+/* chapters */
+.chapter-open { color: var(--ink); padding-block: 56px 56px; }
+.chapter-redesign .chapter-open { background: var(--field-teal); margin-left: calc(-1 * var(--reach)); margin-right: calc(var(--m) * 4); padding-left: var(--reach); padding-right: 48px; --sub: var(--ink-on-teal); }
+.chapter-migrate .chapter-open { background: var(--field-violet); margin-right: calc(-1 * var(--reach)); margin-left: calc(var(--m) * 4); padding-right: var(--reach); padding-left: 48px; --sub: var(--ink-on-violet); }
+.chapter-name { font-size: clamp(44px, 9vw, 128px); line-height: .9; font-weight: 700; letter-spacing: -0.04em; margin-left: -0.04em; }
+.chapter-say { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); column-gap: 48px; align-items: start; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--ink); }
+.chapter-h { font-size: clamp(27px, 2.9vw, 40px); line-height: 1.08; font-weight: 650; letter-spacing: -0.03em; }
+.chapter-say .lede { color: var(--sub); font-size: 18px; line-height: 28px; }
+
+.flow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: calc(var(--m) * 3); margin-right: calc(var(--m) * 0); border-top: 1px solid var(--ink); }
+.flow li { position: relative; display: grid; align-content: start; gap: 2px; padding: 26px 32px 0 0; }
+.flow li::before { content: ""; position: absolute; left: 0; top: -6px; width: 12px; height: 12px; background: var(--ink); }
+.flow strong { font-size: 19px; line-height: 26px; font-weight: 650; letter-spacing: -0.015em; }
+.flow span { font-size: 15px; line-height: 22px; color: var(--ink-soft); }
+.flow-arrow { position: absolute; right: 32px; top: 30px; color: var(--ink); }
+
+.step { display: grid; grid-template-columns: minmax(0, 20fr) minmax(0, 30fr); column-gap: calc(var(--m) * 2); row-gap: 36px; margin-top: calc(var(--m) * 5); align-items: start; }
+.chapter-migrate .step { grid-template-columns: minmax(0, 30fr) minmax(0, 20fr); }
+.step-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-top: 22px; }
+.step-name { font-size: clamp(40px, 4.6vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -0.04em; margin-left: -0.03em; }
+.step-head .cmd code { font-size: 15px; line-height: 24px; font-weight: 500; color: var(--ink); }
+.chapter-migrate .step-head { display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 20fr); column-gap: calc(var(--m) * 2); }
+.chapter-migrate .step-head .step-name { order: 2; }
+.step-copy { display: grid; gap: 18px; align-content: start; }
+.chapter-migrate .step-copy { order: 2; }
+.step-title { font-size: clamp(23px, 2vw, 28px); line-height: 1.16; font-weight: 650; letter-spacing: -0.025em; text-wrap: balance; }
+.step-copy > p.step-text { color: var(--ink-soft); max-width: 36em; }
+.facts { margin-top: 6px; border-top: 1px solid var(--rule-soft); }
+.facts li { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--rule-soft); font-size: 16px; line-height: 24px; color: var(--ink); }
+.facts li::before { content: ""; width: 8px; height: 8px; background: var(--route, var(--ink)); transform: translateY(-1px); }
+.chapter-redesign { --route: var(--field-teal); }
+.chapter-migrate { --route: var(--field-violet); }
+.step-cta { margin-top: 6px; }
+.plate { padding: calc(var(--m) * 2); background: var(--route); }
+.plate-gold { background: var(--field-gold); }
+
+/* testimony */
+.quote { display: grid; grid-template-columns: calc(var(--m) * 3) minmax(0, 1fr); column-gap: var(--m); padding: 48px 56px 44px 48px; background: var(--field-ember); color: var(--ink); }
+.chapter .quote { margin-top: calc(var(--m) * 5); }
+.chapter-redesign .quote { margin-left: calc(var(--m) * 8); }
+.chapter-migrate .quote { margin-right: calc(var(--m) * 8); }
+.quote-glyph { width: 56px; height: 40px; fill: var(--ink); shape-rendering: crispEdges; margin-top: 10px; }
+.quote blockquote { font-family: var(--hand); font-size: clamp(34px, 3.9vw, 56px); line-height: 1.06; font-weight: 600; text-wrap: pretty; }
+.quote figcaption { grid-column: 2; display: flex; align-items: baseline; gap: 12px; margin-top: 22px; font-size: 15px; line-height: 22px; color: var(--ink-on-ember); }
+.quote figcaption .sq { transform: translateY(-1px); }
+.quote.compact { grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; padding: 28px 32px 28px 28px; }
+.quote.compact .quote-glyph { width: 40px; height: 28px; margin-top: 8px; }
+.quote.compact blockquote { font-size: clamp(30px, 2.6vw, 38px); }
+.quote.compact figcaption { margin-top: 14px; }
+
+/* the end of a route */
+.chapter .wrap { padding-bottom: calc(var(--m) * 5); }
+.node.at-r { right: calc(var(--rail-x) + var(--rail-w) / 2 - var(--node) / 2); z-index: 1; }
+.node.at-r::after { background: var(--field-violet); }
+
+/* showcase: where the redesign route arrives */
+.showcase .wrap { padding-top: var(--m); padding-bottom: calc(var(--m) * 5); }
+.showcase .rail-l { bottom: auto; height: calc(var(--m) * 1); }
+.show-head { display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 20fr); column-gap: calc(var(--m) * 2); align-items: end; padding-top: 28px; }
+.show-side { display: grid; gap: 20px; justify-items: start; padding-bottom: 6px; }
+.media-grid { display: grid; grid-template-columns: minmax(0, 20fr) minmax(0, 30fr); column-gap: calc(var(--m) * 2); align-items: end; margin-top: calc(var(--m) * 3); }
+.media-card { display: grid; gap: 14px; }
+.media-label { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.media-card img { width: 100%; aspect-ratio: 1600 / 940; object-fit: cover; object-position: top; background: var(--ground-shade); }
+.media-card.before img { outline: 1px solid var(--ink); outline-offset: -1px; }
+.media-card.after .frame { padding: var(--m); background: var(--field-teal); }
+
+/* install: gold again, the terminal on it */
+.install { position: relative; border-top: 1px solid var(--ink); }
+.install-grid { display: grid; grid-template-columns: minmax(0, 24fr) minmax(0, 28fr); }
+.install-copy { display: grid; gap: 24px; align-content: start; padding: calc(var(--m) * 4) calc(var(--m) * 2) calc(var(--m) * 4) 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.install-copy .quote { margin-top: 28px; }
+.install-term { margin-right: calc(-1 * var(--gut)); padding: calc(var(--m) * 4) var(--gut) calc(var(--m) * 4) calc(var(--m) * 2); background: var(--field-gold); display: grid; align-content: center; }
+
+/* footer */
+.foot { border-top: 1px solid var(--ink); padding: calc(var(--m) * 3) 0 0; overflow: clip; }
+.foot-top { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) minmax(0, 2fr); gap: 32px 48px; }
+.foot-col { display: grid; gap: 8px; align-content: start; font-size: 15px; line-height: 24px; color: var(--ink-soft); }
+.foot-col .brand { margin: 0 0 8px; color: var(--ink); }
+.foot-h { font-weight: 650; color: var(--ink); margin-bottom: 4px; }
+.foot-col a { justify-self: start; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-soft); text-decoration-thickness: 2px; text-underline-offset: 5px; transition: text-decoration-color .18s ease; }
+.foot-col a.brand { text-decoration: none; }
+.foot-col a:hover { text-decoration-color: var(--ink); }
+.foot-line { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.seedline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-family: var(--mono); font-size: 13px; line-height: 20px; color: var(--ink-quiet); font-variant-numeric: tabular-nums; }
+.foot-big { margin-top: calc(var(--m) * 3); font-size: calc(min(1248px, 100vw - 2 * var(--gut)) / 3.6); line-height: .8; font-weight: 700; letter-spacing: -0.04em; margin-left: -0.05em; padding-bottom: .1em; color: var(--ink); user-select: none; white-space: nowrap; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .browser-body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .dnav-list { flex-direction: row; overflow-x: auto; gap: 6px; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+  .dnav-grp { display: none; }
+  .dnav { width: auto; white-space: nowrap; padding: 6px 10px 8px; }
+  .dnav-s { display: none; }
+  .dstages { padding: 24px 24px 28px; min-height: 380px; align-items: start; }
+  .browser-nav { display: none; }
+  .step, .chapter-migrate .step { grid-template-columns: minmax(0, 1fr); }
+  .chapter-migrate .step-head { display: flex; }
+  .chapter-migrate .step-head .step-name { order: 0; }
+  .chapter-migrate .step-copy { order: 0; }
+  .plate { max-width: 760px; }
+  .install-grid { grid-template-columns: minmax(0, 1fr); }
+  .install-copy { padding-right: 0; padding-bottom: calc(var(--m) * 3); }
+  .install-term { margin-inline: calc(-1 * var(--gut)); padding: calc(var(--m) * 2) var(--gut); }
+  .chapter-redesign .quote { margin-left: 0; }
+  .chapter-migrate .quote { margin-right: 0; }
+  .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hero-top { grid-template-columns: minmax(0, 1fr); }
+  .display { padding: 40px 0 32px; }
+  .hero-say { margin-inline: calc(-1 * var(--gut)); padding: 28px var(--gut) 8px; flex-direction: column; justify-content: flex-start; }
+  .hero-star { display: none; }
+  .ways-head, .show-head, .chapter-say { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .routes { grid-template-columns: minmax(0, 1fr); gap: var(--m); }
+  .route-redesign { padding-left: max(24px, var(--reach)); }
+  .route-migrate { padding-right: max(24px, var(--reach)); }
+  .chapter-redesign .chapter-open { margin-right: 0; }
+  .chapter-migrate .chapter-open { margin-left: 0; }
+  .chapter-h .line, .step-title .line { display: inline; }
+  .flow { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 1px solid var(--ink); margin-left: 6px; row-gap: 22px; }
+  .flow li { padding: 0 0 0 24px; }
+  .flow li::before { left: -6px; top: 7px; }
+  .flow-arrow { display: none; }
+  .media-grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--m); }
+}
+@media (max-width: 760px) {
+  :root { --nav-h: 56px; --gut: 20px; --rail-w: 4px; --rail-x: 8px; --node: 12px; }
+  body { font-size: 16px; line-height: 26px; }
+  .nav-links { display: none; }
+  .nav-inner { gap: 4px; }
+  .brand { margin-right: auto; font-size: 18px; gap: 10px; }
+  .brand-sq { width: 28px; height: 28px; }
+  .brand-sq .mark { width: 20px; height: 20px; }
+  .nav-gh span { display: none; }
+  .nav-gh { padding: 0 10px; margin-right: 2px; }
+  .nav .btn { min-height: 40px; padding: 0 12px; font-size: 14px; }
+  .hero-cover { padding-bottom: calc(var(--m) * 2); }
+  .hero-seed { font-size: 13px; }
+  .dstages { padding: 20px 16px 24px; min-height: 0; }
+  .hashes { grid-template-columns: 1fr 1fr; }
+  .pair, .ba { grid-template-columns: minmax(0, 1fr); }
+  .ba .ico { transform: rotate(90deg); justify-self: center; }
+  .tr { grid-template-columns: 80px 1fr auto; }
+  .ways .wrap { padding-top: calc(var(--m) * 3); }
+  .fork-zone { padding-top: calc(var(--m) * 2); padding-bottom: calc(var(--m) * 3); }
+  .fork-fig { width: 220px; height: 140px; margin-bottom: calc(var(--m) * 2); }
+  .fork-fig .port { top: 64px; width: 12px; height: 12px; }
+  .fork-fig .port::after { inset: 4px; }
+  .fork-fig .port-l { left: -6px; } .fork-fig .port-r { right: -6px; }
+  .arm-l-h, .arm-l-v, .arm-r-h, .arm-r-v { top: calc(var(--m) * 2 + 70px - var(--rail-w) / 2); }
+  .arm-r-h { left: calc(var(--gut) + 220px); }
+  .route { grid-template-columns: minmax(0, 1fr); padding-block: 28px; row-gap: 22px; }
+  .route-redesign { padding-right: 20px; padding-left: var(--reach); }
+  .route-migrate { padding-left: 20px; padding-right: var(--reach); }
+  .plan-extra { grid-template-columns: minmax(0, 1fr); }
+  .plan-extra .label { grid-row: auto; }
+  .chapter-open { padding-block: 36px; }
+  .chapter-redesign .chapter-open { padding-right: 20px; }
+  .chapter-migrate .chapter-open { padding-left: 20px; }
+  .chapter-say { margin-top: 28px; padding-top: 18px; }
+  .step { margin-top: calc(var(--m) * 3); row-gap: 24px; }
+  .step-head { padding-top: 16px; }
+  .plate { padding: 12px; }
+  .mock-body { padding: 18px 16px; }
+  .mock-foot { padding: 0 16px 18px; }
+  .win-bar { padding: 10px 16px; height: auto; min-height: 48px; flex-wrap: wrap; gap: 2px 12px; }
+  .win-url { white-space: normal; overflow-wrap: anywhere; flex: 1 1 auto; }
+  .dstage .mock .win-bar { min-height: 0; }
+  .chapter .quote { margin-top: calc(var(--m) * 3); }
+  .quote, .quote.compact { grid-template-columns: minmax(0, 1fr); padding: 24px 22px 24px; row-gap: 10px; }
+  .quote figcaption { grid-column: 1; margin-top: 8px; }
+  .quote-glyph, .quote.compact .quote-glyph { width: 40px; height: 28px; margin-top: 0; }
+  .chapter .wrap { padding-bottom: calc(var(--m) * 3); }
+  .showcase .wrap { padding-bottom: calc(var(--m) * 3); }
+  .show-head { padding-top: 20px; }
+  .media-grid { margin-top: calc(var(--m) * 2); }
+  .media-card.after .frame { padding: 12px; }
+  .install-copy { padding-top: calc(var(--m) * 3); padding-bottom: calc(var(--m) * 2); }
+  .install-term { padding: 20px var(--gut); }
+  .chat-body { padding: 16px; }
+  .foot { padding-top: calc(var(--m) * 2); }
+  .foot-top { gap: 28px 20px; }
+  .foot-col:first-child, .foot-col:last-child { grid-column: 1 / -1; }
+  .foot-big { margin-top: calc(var(--m) * 2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+}
+  </style>
+</head>
+<body>
+
+<header class="nav" data-section="header" data-intent="navigate and install" data-layout="full-bleed">
+  <div class="wrap nav-inner">
+    <a class="brand" href="https://stardust.style/"><span class="brand-sq"><svg class="mark mark-color" viewBox="0 0 32 32" aria-hidden="true"><g class="rays"><rect x="14" y="2" width="4" height="4"/><rect x="14" y="26" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="26" y="14" width="4" height="4"/><rect x="14" y="8" width="4" height="4" opacity=".7"/><rect x="14" y="20" width="4" height="4" opacity=".7"/><rect x="8" y="14" width="4" height="4" opacity=".7"/><rect x="20" y="14" width="4" height="4" opacity=".7"/></g><rect class="core" x="13" y="13" width="6" height="6"/></svg></span><span>stardust</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#redesign"><i class="sq sq-teal" aria-hidden="true"></i>Redesign</a>
+      <a href="#migrate"><i class="sq sq-violet" aria-hidden="true"></i>Migrate</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/adobe/skills/tree/main/plugins/stardust" aria-label="GitHub"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg><span>GitHub</span></a>
+    <a class="btn btn-sm" href="#install">Install Stardust</a>
+  </div>
+</header>
+
+<main data-template="landing">
+
+<section class="hero" data-section="hero" data-intent="show the product working" data-layout="notched-split" data-media="animation" data-interactive="tabs" aria-labelledby="h-hero">
+  <div class="wrap hero-top">
+    <h1 id="h-hero" class="display"><span class="line">Redesign</span> <span class="line">the Web.</span></h1>
+    <div class="hero-say">
+      <svg class="hero-star" viewBox="0 0 32 32" aria-hidden="true"><rect x="14" y="2" width="4" height="4"/><rect x="14" y="26" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="26" y="14" width="4" height="4"/><rect x="14" y="8" width="4" height="4"/><rect x="14" y="20" width="4" height="4"/><rect x="8" y="14" width="4" height="4"/><rect x="20" y="14" width="4" height="4"/><rect x="13" y="13" width="6" height="6"/></svg>
+      <p class="hero-lede">Takes a website &amp; brings it back,<br><strong>redesigned, fixed, migrated</strong>. <em>Or all three.</em></p>
+    </div>
+  </div>
+  <div class="hero-cover">
+    <div class="wrap">
+      <p class="hero-seed"><i class="sq" aria-hidden="true"></i><strong>seed</strong> <span class="hash" data-seed="brand"></span> <span>yours alone, today only</span></p>
+  <div class="demo window night" role="region" aria-label="Demo: a stardust run, step by step">
+    <div class="browser-bar">
+      
+      <span class="browser-nav" aria-hidden="true"><svg viewBox="0 0 16 16" class="ico"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" class="ico"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="addr" aria-hidden="true"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g><rect x="14" y="2" width="4" height="4"/><rect x="14" y="26" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="26" y="14" width="4" height="4"/><rect x="14" y="8" width="4" height="4" opacity=".7"/><rect x="14" y="20" width="4" height="4" opacity=".7"/><rect x="8" y="14" width="4" height="4" opacity=".7"/><rect x="20" y="14" width="4" height="4" opacity=".7"/></g><rect x="13" y="13" width="6" height="6"/></svg><span class="addr-t">/stardust:extract &lt;url&gt;</span><i class="caret"></i></div>
+      
+    </div>
+    <div class="browser-body">
+      <ol class="dnav-list"><li class="dnav-grp">Redesign</li><li><button type="button" class="dnav on" data-go="0" aria-pressed="true"><span class="dnav-t">Extract</span><span class="dnav-s">Read the site you already have.</span><i class="dnav-bar" aria-hidden="true"></i></button></li><li><button type="button" class="dnav" data-go="1" aria-pressed="false"><span class="dnav-t">Direct</span><span class="dnav-s">One sentence in. A direction out.</span><i class="dnav-bar" aria-hidden="true"></i></button></li><li><button type="button" class="dnav" data-go="2" aria-pressed="false"><span class="dnav-t">Prototype</span><span class="dnav-s">One page, redesigned and checked.</span><i class="dnav-bar" aria-hidden="true"></i></button></li><li class="dnav-grp">Migrate as is</li><li><button type="button" class="dnav" data-go="3" aria-pressed="false"><span class="dnav-t">Replica</span><span class="dnav-s">The site you have, rebuilt clean.</span><i class="dnav-bar" aria-hidden="true"></i></button></li><li><button type="button" class="dnav" data-go="4" aria-pressed="false"><span class="dnav-t">Deploy</span><span class="dnav-s">One page into blocks.</span><i class="dnav-bar" aria-hidden="true"></i></button></li><li><button type="button" class="dnav" data-go="5" aria-pressed="false"><span class="dnav-t">Rollout</span><span class="dnav-s">The whole site, then the check.</span><i class="dnav-bar" aria-hidden="true"></i></button></li></ol>
+      <div class="dstages" aria-hidden="true"><div class="dstage dstage-extract on" data-cmd="/stardust:extract &lt;url&gt;"><div class="window mock night">
+      <div class="win-bar"><span class="win-url">https://www.example.com/</span><span class="win-end">5 pages</span></div>
+      <div class="mock-body capture">
+        <p class="mock-label">Brand surface</p>
+        <div class="swatches" aria-hidden="true"><i style="background:rgb(75, 141, 248)"></i><i style="background:rgb(247, 202, 110)"></i><i style="background:rgb(224, 30, 90)"></i><i style="background:rgb(187, 62, 255)"></i><i style="background:rgb(255, 35, 35)"></i><i class="sw-cream"></i></div>
+        <div class="typecard"><span class="aa">Aa</span><span class="rows" aria-hidden="true"><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i><i style="width:45%"></i></span></div>
+        <div class="chips"><span class="chip on">serif display</span> <span class="chip">1.25 scale</span> <span class="chip">radius 12px</span> <span class="chip">voice: assured</span> <span class="chip">5 pages</span> <span class="chip">gradient blob hero</span></div>
+      </div>
+    </div></div><div class="dstage dstage-direct" data-cmd="/stardust:direct"><div class="window mock night">
+      <div class="win-bar"><span class="win-url">/stardust:direct</span><span class="win-end">seed · <span data-today>2026-10-12</span></span></div>
+      <div class="mock-body seed">
+        <p class="mock-label">md5(&quot;Example&quot; · today)</p>
+        <div class="hashes"><span>a4fccd2e</span> <span>8b1d488a</span> <span>0c5ef691</span> <span>3427bbd1</span></div>
+        <p class="eq">→ resolves to</p>
+        <div class="table"><div class="tr"><span class="td k">decade</span> <span class="td v">1970s</span> <span class="td p"><span class="pill">a4</span></span></div><div class="tr"><span class="td k">craft</span> <span class="td v">letterpress</span> <span class="td p"><span class="pill">fc</span></span></div><div class="tr"><span class="td k">register</span> <span class="td v">memoir</span> <span class="td p"><span class="pill">cd</span></span></div><div class="tr"><span class="td k">ground</span> <span class="td v">inherited</span> <span class="td p"><span class="pill">—</span></span></div></div>
+      </div>
+    </div></div><div class="dstage dstage-prototype" data-cmd="/stardust:prototype"><div class="window mock night">
+      <div class="win-bar"><span class="seg"><b class="on">Current</b> <b class="">Proposed</b></span><span class="win-end">6 viewports</span></div>
+      <div class="mock-body ba"><div class="wf wf-before" aria-hidden="true"><i class="wf-nav"></i><i class="wf-hero"></i><span class="wf-row"><i></i><i></i><i></i></span><span class="wf-txt"><i></i><i></i><i></i></span></div><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wf wf-after" aria-hidden="true"><i class="wf-nav"></i><i class="wf-hero"></i><span class="wf-row"><i></i><i></i><i></i></span><span class="wf-txt"><i></i><i></i><i></i></span></div></div>
+    </div></div><div class="dstage dstage-replica" data-cmd="/stardust:replica &lt;url&gt;"><div class="window mock night">
+      <div class="win-bar"><span class="win-url">gate · 2 breakpoints</span><span class="win-end ok">pixel diff ≤ 10% ✓</span></div>
+      <div class="mock-body pair">
+        <div class="thumb"><p class="mock-label">live</p><div class="wf" aria-hidden="true"><i class="wf-nav"></i><i class="wf-hero"></i><span class="wf-row"><i></i><i></i><i></i></span><span class="wf-txt"><i></i><i></i></span></div></div><div class="thumb"><p class="mock-label">replica</p><div class="wf" aria-hidden="true"><i class="wf-nav"></i><i class="wf-hero"></i><span class="wf-row"><i></i><i></i><i></i></span><span class="wf-txt"><i></i><i></i></span></div><i class="scan" aria-hidden="true"></i></div>
+      </div>
+      <div class="mock-foot chips"><span class="chip ok"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>structure ✓</span></span> <span class="chip ok"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>visuals ✓</span></span> <span class="chip ok"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>pixel diff ✓</span></span></div>
+    </div></div><div class="dstage dstage-deploy" data-cmd="/stardust:deploy"><div class="window mock night">
+      <div class="win-bar"><span class="win-url">index.html → blocks</span><span class="win-end">preview · publish · check</span></div>
+      <div class="mock-body chain"><div class="gnode wide"><span class="gnode-ico"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="0" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="gnode-t">hero</span><span class="gnode-ok" aria-hidden="true"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><i class="glink v" aria-hidden="true"></i><div class="gnode wide"><span class="gnode-ico"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="0" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="gnode-t">cards</span><span class="gnode-ok" aria-hidden="true"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><i class="glink v" aria-hidden="true"></i><div class="gnode wide"><span class="gnode-ico"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="0" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="gnode-t">text</span><span class="gnode-ok" aria-hidden="true"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><i class="glink v" aria-hidden="true"></i><div class="gnode wide"><span class="gnode-ico"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="0" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="gnode-t">quote</span><span class="gnode-ok" aria-hidden="true"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+    </div></div><div class="dstage dstage-rollout" data-cmd="/stardust:rollout"><div class="window mock night">
+      <div class="win-bar"><span class="win-url">stardust/rollout/coverage/pages.json</span><span class="win-end">delivered 112 / 134</span></div>
+      <div class="mock-body sheet">
+        <div class="meter" aria-hidden="true"><i style="width:83.6%"></i></div>
+        <div class="table"><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/</span> <span class="td"><span class="status ok">delivered</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/about</span> <span class="td"><span class="status ok">delivered</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/products</span> <span class="td"><span class="status ok">delivered</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/products/beans</span> <span class="td"><span class="status ok">delivered</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/news/2026</span> <span class="td"><span class="status run">deploying</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/contact</span> <span class="td"><span class="status wait">pending</span></span></div></div>
+        <p class="mock-foot-line">shared blocks ✓ · sitemap ✓ · redirects ✓ · links ✓</p>
+      </div>
+    </div></div></div>
+    </div>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section class="ways" id="ways" data-section="two-ways-in" data-intent="route the visitor" data-layout="fork" data-items="2" aria-labelledby="h-ways">
+  <div class="wrap">
+    <div class="ways-head"><h2 id="h-ways" class="h2">Two ways in.</h2><p class="lede">Say what you want in a sentence and the master skill picks the route.</p></div>
+    <div class="fork-zone">
+      <i class="arm arm-l-h" aria-hidden="true"></i><i class="arm arm-l-v" aria-hidden="true"></i><i class="arm arm-r-h" aria-hidden="true"></i><i class="arm arm-r-v" aria-hidden="true"></i>
+      <span class="fork-fig" aria-hidden="true"><svg viewBox="0 0 264 168" aria-hidden="true"><rect width="264" height="168" fill="#0b0a10"/><rect x="2" y="2" width="20" height="20" fill="#b9ad9d"/><rect x="146" y="2" width="20" height="20" fill="#36313f"/><rect x="194" y="2" width="20" height="20" fill="#36313f"/><rect x="242" y="2" width="20" height="20" fill="#36313f"/><rect x="2" y="50" width="20" height="20" fill="#91877a"/><rect x="26" y="50" width="20" height="20" fill="#91877a"/><rect x="50" y="50" width="20" height="20" fill="#91877a"/><rect x="74" y="50" width="20" height="20" fill="#91877a"/><rect x="98" y="50" width="20" height="20" fill="#91877a"/><rect x="122" y="50" width="20" height="20" fill="#91877a"/><rect x="170" y="50" width="20" height="20" fill="#36313f"/><rect x="194" y="50" width="20" height="20" fill="#36313f"/><rect x="218" y="50" width="20" height="20" fill="#36313f"/><rect x="242" y="50" width="20" height="20" fill="#36313f"/><rect x="2" y="74" width="20" height="20" fill="#91877a"/><rect x="26" y="74" width="20" height="20" fill="#91877a"/><rect x="50" y="74" width="20" height="20" fill="#91877a"/><rect x="74" y="74" width="20" height="20" fill="#91877a"/><rect x="170" y="74" width="20" height="20" fill="#36313f"/><rect x="194" y="74" width="20" height="20" fill="#36313f"/><rect x="218" y="74" width="20" height="20" fill="#36313f"/><rect x="242" y="74" width="20" height="20" fill="#36313f"/><rect x="2" y="98" width="20" height="20" fill="#36313f"/><rect x="26" y="98" width="20" height="20" fill="#36313f"/><rect x="170" y="98" width="20" height="20" fill="#36313f"/><rect x="194" y="98" width="20" height="20" fill="#36313f"/><rect x="218" y="98" width="20" height="20" fill="#36313f"/><rect x="242" y="98" width="20" height="20" fill="#36313f"/><rect x="2" y="146" width="20" height="20" fill="#36313f"/><rect x="26" y="146" width="20" height="20" fill="#36313f"/><rect x="50" y="146" width="20" height="20" fill="#36313f"/><rect x="98" y="146" width="20" height="20" fill="#36313f"/><rect x="122" y="146" width="20" height="20" fill="#36313f"/><rect x="146" y="146" width="20" height="20" fill="#36313f"/><rect x="194" y="146" width="20" height="20" fill="#36313f"/><rect x="218" y="146" width="20" height="20" fill="#36313f"/><rect x="242" y="146" width="20" height="20" fill="#36313f"/></svg><i class="port port-l"></i><i class="port port-r"></i></span>
+      <div class="routes">
+        <a class="route route-redesign" href="#redesign">
+          <div class="route-body">
+            <h3 class="plan-name">Redesign</h3>
+            <p class="plan-sub">New design on the site you have.</p>
+            <p class="plan-flow"><code>extract → direct → prototype → migrate</code></p>
+          </div>
+          <div class="ab" aria-hidden="true"><span class="ab-col"><span class="ab-pg pg-old"><i class="o-nav"></i><span class="o-body"><i class="o-side"></i><span class="o-txt"><i></i><i></i><i></i><i></i></span></span><b>A</b></span><span class="base base-old"><i></i><i></i><i></i></span></span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="ab-col"><span class="ab-pg pg-new"><i class="n-title"></i><i class="n-sub"></i><span class="n-cards"><i></i><i></i></span><b>B</b></span><span class="base base-old"><i></i><i></i><i></i></span></span></div>
+          <div class="plan-extra"><p class="label">Shortcut</p><p class="cmd"><code>/stardust:uplift &lt;url&gt;</code></p><p class="note">one URL, three pitch variants, one cinematic</p></div>
+          <p class="plan-action"><span class="btn-like"><span>Follow the redesign</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9M4.5 8.5 8 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></p>
+        </a>
+        <a class="route route-migrate" href="#migrate">
+          <div class="route-body">
+            <h3 class="plan-name">Migrate as is</h3>
+            <p class="plan-sub">Same design, new platform.</p>
+            <p class="plan-flow"><code>replica → migrate → deploy → rollout</code></p>
+          </div>
+          <div class="ab" aria-hidden="true"><span class="ab-col"><span class="ab-pg pg-old"><i class="o-nav"></i><span class="o-body"><i class="o-side"></i><span class="o-txt"><i></i><i></i><i></i><i></i></span></span><b>A</b></span><span class="base base-old"><i></i><i></i><i></i></span></span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="ab-col"><span class="ab-pg pg-old"><i class="o-nav"></i><span class="o-body"><i class="o-side"></i><span class="o-txt"><i></i><i></i><i></i><i></i></span></span><b>B</b></span><span class="base base-edge"><i></i><i></i><i></i><i></i></span></span></div>
+          <div class="plan-extra"><p class="label">Shortcut</p><p class="cmd"><code>/stardust:replica &lt;url&gt;</code></p></div>
+          <p class="plan-action"><span class="btn-like"><span>Follow the migration</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9M4.5 8.5 8 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></p>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter chapter-redesign" id="redesign" data-section="redesign-chapter" data-intent="explain mechanic" data-layout="rail-left" data-items="3" aria-labelledby="h-redesign">
+  <div class="wrap">
+    <i class="rail rail-l" aria-hidden="true"></i><i class="rail rail-r" aria-hidden="true"></i>
+    <div class="chapter-open">
+      <p class="chapter-name">Redesign</p>
+      <div class="chapter-say">
+        <h2 id="h-redesign" class="chapter-h"><span class="line">Take a live site.</span> <span class="line">Bring it back redesigned.</span></h2>
+        <p class="lede">Three skills set the design. A fourth, migrate, carries it to every page. Each writes its files and the next one reads them. Or say what you want in a sentence and the master skill picks the route.</p>
+      </div>
+    </div>
+
+    <article class="step" aria-labelledby="h-extract">
+      <div class="step-head ruled on-l"><i class="node" aria-hidden="true"></i><h3 id="h-extract" class="step-name">Extract</h3><p class="cmd"><code>/stardust:extract &lt;url&gt;</code></p></div>
+      <div class="step-copy">
+        <h4 class="step-title"><span class="line">Read the site</span> <span class="line">you already have.</span></h4>
+        <p class="step-text">Point it at a URL. Stardust renders each page in a real browser and writes down the palette, the type scale, the motifs, the voice and every block of copy. Five pages by default, the whole site on request. It invents nothing at this stage. The capture lands in stardust/current/ and is the evidence the next steps argue from.</p>
+        <ul class="facts"><li>Real browser render, not view-source</li><li>Palette, type scale, motifs, voice</li><li>Every line of copy, counted</li><li>PRODUCT.md, DESIGN.md and tokens as output</li></ul>
+        <p class="step-cta"><a class="btn btn-line btn-sm" href="https://github.com/adobe/skills/tree/main/plugins/stardust/skills/extract"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg><span>Read extract on GitHub</span></a></p>
+      </div>
+      <div class="plate">    <div class="window mock night">
+      <div class="win-bar"><span class="win-url">https://www.example.com/</span><span class="win-end">5 pages</span></div>
+      <div class="mock-body capture">
+        <p class="mock-label">Brand surface</p>
+        <div class="swatches" aria-hidden="true"><i style="background:rgb(75, 141, 248)"></i><i style="background:rgb(247, 202, 110)"></i><i style="background:rgb(224, 30, 90)"></i><i style="background:rgb(187, 62, 255)"></i><i style="background:rgb(255, 35, 35)"></i><i class="sw-cream"></i></div>
+        <div class="typecard"><span class="aa">Aa</span><span class="rows" aria-hidden="true"><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i><i style="width:45%"></i></span></div>
+        <div class="chips"><span class="chip on">serif display</span> <span class="chip">1.25 scale</span> <span class="chip">radius 12px</span> <span class="chip">voice: assured</span> <span class="chip">5 pages</span> <span class="chip">gradient blob hero</span></div>
+      </div>
+    </div></div>
+    </article>
+    <article class="step" aria-labelledby="h-direct">
+      <div class="step-head ruled on-l"><i class="node" aria-hidden="true"></i><h3 id="h-direct" class="step-name">Direct</h3><p class="cmd"><code>/stardust:direct</code></p></div>
+      <div class="step-copy">
+        <h4 class="step-title"><span class="line">One sentence in.</span> <span class="line">A direction out.</span></h4>
+        <p class="step-text">Tell it what you want in plain words: warmer, more editorial, keep our type. Direct reads the capture, keeps your palette and fonts unless you ask for a rebrand, researches references when it can, and rolls the seed for whatever is still open. It writes the target spec to design/ and its reasoning to stardust/direction.md, so you can argue with it.</p>
+        <ul class="facts"><li>Brand-faithful by default, rebrand on request</li><li>References first, seed for the rest</li><li>Decade, craft, register from the roll</li><li>Spec in design/, reasoning in direction.md</li></ul>
+        <p class="step-cta"><a class="btn btn-line btn-sm" href="https://github.com/adobe/skills/tree/main/plugins/stardust/skills/direct"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg><span>Read direct on GitHub</span></a></p>
+      </div>
+      <div class="plate">    <div class="window mock night">
+      <div class="win-bar"><span class="win-url">/stardust:direct</span><span class="win-end">seed · <span data-today>2026-10-12</span></span></div>
+      <div class="mock-body seed">
+        <p class="mock-label">md5(&quot;Example&quot; · today)</p>
+        <div class="hashes"><span>a4fccd2e</span> <span>8b1d488a</span> <span>0c5ef691</span> <span>3427bbd1</span></div>
+        <p class="eq">→ resolves to</p>
+        <div class="table"><div class="tr"><span class="td k">decade</span> <span class="td v">1970s</span> <span class="td p"><span class="pill">a4</span></span></div><div class="tr"><span class="td k">craft</span> <span class="td v">letterpress</span> <span class="td p"><span class="pill">fc</span></span></div><div class="tr"><span class="td k">register</span> <span class="td v">memoir</span> <span class="td p"><span class="pill">cd</span></span></div><div class="tr"><span class="td k">ground</span> <span class="td v">inherited</span> <span class="td p"><span class="pill">—</span></span></div></div>
+      </div>
+    </div></div>
+    </article>
+    <article class="step" aria-labelledby="h-prototype">
+      <div class="step-head ruled on-l"><i class="node" aria-hidden="true"></i><h3 id="h-prototype" class="step-name">Prototype</h3><p class="cmd"><code>/stardust:prototype</code></p></div>
+      <div class="step-copy">
+        <h4 class="step-title"><span class="line">One page,</span> <span class="line">redesigned and checked.</span></h4>
+        <p class="step-text">Prototype renders one page of the redesign as a single HTML file you open beside the live page. Then it runs a craft loop: critique, audit, adapt to six viewports, check the motion. It rejects template-looking output. You ask for changes in plain words and it runs again. Approve it, and migrate carries the design to every page as static HTML. Deploy and rollout take it to Edge Delivery from there.</p>
+        <ul class="facts"><li>Critique, audit, adapt, motion</li><li>Checked at six viewports</li><li>Optional cinematic motion register</li><li>Approve, then migrate to every page</li></ul>
+        <p class="step-cta"><a class="btn btn-line btn-sm" href="https://github.com/adobe/skills/tree/main/plugins/stardust/skills/prototype"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg><span>Read prototype on GitHub</span></a></p>
+      </div>
+      <div class="plate">    <div class="window mock night">
+      <div class="win-bar"><span class="seg"><b class="on">Current</b> <b class="">Proposed</b></span><span class="win-end">6 viewports</span></div>
+      <div class="mock-body ba"><div class="wf wf-before" aria-hidden="true"><i class="wf-nav"></i><i class="wf-hero"></i><span class="wf-row"><i></i><i></i><i></i></span><span class="wf-txt"><i></i><i></i><i></i></span></div><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="wf wf-after" aria-hidden="true"><i class="wf-nav"></i><i class="wf-hero"></i><span class="wf-row"><i></i><i></i><i></i></span><span class="wf-txt"><i></i><i></i><i></i></span></div></div>
+    </div></div>
+    </article>
+    <figure class="quote"><svg class="quote-glyph" viewBox="0 0 14 10" aria-hidden="true"><rect x="0" y="4" width="6" height="6"/><rect x="0" y="0" width="3" height="4"/><rect x="8" y="4" width="6" height="6"/><rect x="8" y="0" width="3" height="4"/></svg><blockquote><p><span class="vh">“</span>You can go from global brand to regionalized site in Edge Delivery Services in under a day.<span class="vh">”</span></p></blockquote><figcaption><i class="sq" aria-hidden="true"></i><span>A guest on Thursday Frequency · aem-live live session, 18 June 2026</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="showcase" data-section="showcase" data-intent="build trust" data-layout="split-media" data-items="2" data-media="image" aria-labelledby="h-show">
+  <div class="wrap">
+    <i class="rail rail-l" aria-hidden="true"></i><i class="rail rail-r" aria-hidden="true"></i>
+    <div class="show-head ruled on-l">
+      <i class="node" aria-hidden="true"></i>
+      <h2 id="h-show" class="h2"><span class="line">Frescopa,</span> <span class="line">before and after.</span></h2>
+      <div class="show-side"><p class="lede">White-label demo site. Redesigned with extract, direct, prototype.</p><p><a class="btn btn-line" href="https://github.com/adobe/skills/tree/main/plugins/stardust#readme">How it was made</a></p></div>
+    </div>
+    <div class="media-grid">
+      <figure class="media-card before"><p class="media-label"><i class="sq" aria-hidden="true"></i>Frescopa · before</p><img src="https://stardust.style/media_16ccf19c185d79d70624ec42645560623fe262946.jpg?width=2000&amp;format=webply&amp;optimize=medium" alt="Frescopa home page before the redesign" width="1600" height="941" loading="lazy"></figure>
+      <figure class="media-card after"><p class="media-label"><i class="sq sq-teal" aria-hidden="true"></i>Frescopa · after</p><div class="frame"><img src="https://stardust.style/media_1add1b189f47ce94e4c4ded5443b65869d52c149d.jpg?width=2000&amp;format=webply&amp;optimize=medium" alt="Frescopa home page after the redesign" width="1600" height="939" loading="lazy"></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chapter chapter-migrate" id="migrate" data-section="migrate-chapter" data-intent="explain mechanic" data-layout="rail-right" data-items="3" aria-labelledby="h-migrate">
+  <div class="wrap">
+    <i class="rail rail-r" aria-hidden="true"></i>
+    <div class="chapter-open">
+      <p class="chapter-name">Migrate as is</p>
+      <div class="chapter-say">
+        <h2 id="h-migrate" class="chapter-h"><span class="line">Keep the design.</span> <span class="line">Change the platform.</span></h2>
+        <p class="lede">Same site, new origin. Replica rebuilds it as clean HTML and proves the match. Deploy and rollout carry it to AEM Edge Delivery, one page first, then the whole site. When one site becomes many markets, with in-place authoring, drafts, translations and scheduled releases, this is the route to production.</p>
+      </div>
+    </div>
+    <ol class="flow"><li><strong>Static HTML</strong> <span>every page, tokens, provenance · any host</span><i class="flow-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i></li><li><strong>stardust:deploy</strong> <span>one page → EDS blocks + authorable content</span><i class="flow-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i></li><li><strong>AEM Edge Delivery</strong> <span>rollout the site · qa the live pages</span></li></ol>
+
+    <article class="step" aria-labelledby="h-replica">
+      <div class="step-head ruled on-r"><i class="node" aria-hidden="true"></i><h3 id="h-replica" class="step-name">Replica</h3><p class="cmd"><code>/stardust:replica &lt;url&gt;</code></p></div>
+      <div class="step-copy">
+        <h4 class="step-title"><span class="line">The site you have,</span> <span class="line">rebuilt clean.</span></h4>
+        <p class="step-text">Replica reads the live site and recreates one page per template as clean HTML and CSS, never a DOM copy. It gates each one against the original at two breakpoints: structure, visuals, a stitched pixel diff. The only design changes allowed are the ones you list. Then migrate clones the rest of the pages.</p>
+        <ul class="facts"><li>One archetype per page type</li><li>Clean HTML and CSS, no DOM copy</li><li>Pixel diff gate at two breakpoints</li><li>migrate clones the sibling pages</li></ul>
+        <p class="step-cta"><a class="btn btn-line btn-sm" href="https://github.com/adobe/skills/tree/main/plugins/stardust/skills/replica"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg><span>Read replica on GitHub</span></a></p>
+      </div>
+      <div class="plate">    <div class="window mock night">
+      <div class="win-bar"><span class="win-url">gate · 2 breakpoints</span><span class="win-end ok">pixel diff ≤ 10% ✓</span></div>
+      <div class="mock-body pair">
+        <div class="thumb"><p class="mock-label">live</p><div class="wf" aria-hidden="true"><i class="wf-nav"></i><i class="wf-hero"></i><span class="wf-row"><i></i><i></i><i></i></span><span class="wf-txt"><i></i><i></i></span></div></div><div class="thumb"><p class="mock-label">replica</p><div class="wf" aria-hidden="true"><i class="wf-nav"></i><i class="wf-hero"></i><span class="wf-row"><i></i><i></i><i></i></span><span class="wf-txt"><i></i><i></i></span></div><i class="scan" aria-hidden="true"></i></div>
+      </div>
+      <div class="mock-foot chips"><span class="chip ok"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>structure ✓</span></span> <span class="chip ok"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>visuals ✓</span></span> <span class="chip ok"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>pixel diff ✓</span></span></div>
+    </div></div>
+    </article>
+    <article class="step" aria-labelledby="h-deploy">
+      <div class="step-head ruled on-r"><i class="node" aria-hidden="true"></i><h3 id="h-deploy" class="step-name">Deploy</h3><p class="cmd"><code>/stardust:deploy</code></p></div>
+      <div class="step-copy">
+        <h4 class="step-title"><span class="line">One page</span> <span class="line">into blocks.</span></h4>
+        <p class="step-text">Deploy takes one page of static HTML and turns each distinct pattern into an Edge Delivery block with its own CSS, leaves plain prose as default content, and keeps the copy authorable. It pushes the code with git, writes the content through the Document Authoring API, previews, publishes, then reads the live page back and checks it. A page counts as deployed only when that check passes.</p>
+        <ul class="facts"><li>One block per distinct pattern</li><li>Copy stays editable in Document Authoring</li><li>Internal links rewritten to the new origin</li><li>Live page checked before it counts</li></ul>
+        <p class="step-cta"><a class="btn btn-line btn-sm" href="https://github.com/adobe/skills/tree/main/plugins/stardust/skills/deploy"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg><span>Read deploy on GitHub</span></a></p>
+      </div>
+      <div class="plate">    <div class="window mock night">
+      <div class="win-bar"><span class="win-url">index.html → blocks</span><span class="win-end">preview · publish · check</span></div>
+      <div class="mock-body chain"><div class="gnode wide"><span class="gnode-ico"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="0" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="gnode-t">hero</span><span class="gnode-ok" aria-hidden="true"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><i class="glink v" aria-hidden="true"></i><div class="gnode wide"><span class="gnode-ico"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="0" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="gnode-t">cards</span><span class="gnode-ok" aria-hidden="true"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><i class="glink v" aria-hidden="true"></i><div class="gnode wide"><span class="gnode-ico"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="0" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="gnode-t">text</span><span class="gnode-ok" aria-hidden="true"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><i class="glink v" aria-hidden="true"></i><div class="gnode wide"><span class="gnode-ico"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="0" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="gnode-t">quote</span><span class="gnode-ok" aria-hidden="true"><svg class="ico check" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="currentColor"/><path d="m5 8.2 2 2 4-4.4" fill="none" stroke="var(--page)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+    </div></div>
+    </article>
+    <article class="step" aria-labelledby="h-rollout">
+      <div class="step-head ruled on-r"><i class="node" aria-hidden="true"></i><h3 id="h-rollout" class="step-name">Rollout</h3><p class="cmd"><code>/stardust:rollout</code></p></div>
+      <div class="step-copy">
+        <h4 class="step-title"><span class="line">The whole site,</span> <span class="line">then the check.</span></h4>
+        <p class="step-text">Rollout runs deploy across the migrated tree. It keeps a ledger of what shipped and what is left, shares blocks across pages instead of forking them, adds the sitemap and redirects, verifies every page and audits every link. When it is done, qa sweeps the live site and reports what it finds. It never edits.</p>
+        <ul class="facts"><li>A ledger of shipped and pending pages</li><li>Blocks shared, not forked per page</li><li>Sitemap, redirects, link audit</li><li>qa reports on the live site</li></ul>
+        <p class="step-cta"><a class="btn btn-line btn-sm" href="https://github.com/adobe/skills/tree/main/plugins/stardust/skills/rollout"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg><span>Read rollout on GitHub</span></a></p>
+      </div>
+      <div class="plate">    <div class="window mock night">
+      <div class="win-bar"><span class="win-url">stardust/rollout/coverage/pages.json</span><span class="win-end">delivered 112 / 134</span></div>
+      <div class="mock-body sheet">
+        <div class="meter" aria-hidden="true"><i style="width:83.6%"></i></div>
+        <div class="table"><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/</span> <span class="td"><span class="status ok">delivered</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/about</span> <span class="td"><span class="status ok">delivered</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/products</span> <span class="td"><span class="status ok">delivered</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/products/beans</span> <span class="td"><span class="status ok">delivered</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/news/2026</span> <span class="td"><span class="status run">deploying</span></span></div><div class="tr"><span class="td idx" aria-hidden="true"></span><span class="td path">/contact</span> <span class="td"><span class="status wait">pending</span></span></div></div>
+        <p class="mock-foot-line">shared blocks ✓ · sitemap ✓ · redirects ✓ · links ✓</p>
+      </div>
+    </div></div>
+    </article>
+    <figure class="quote"><svg class="quote-glyph" viewBox="0 0 14 10" aria-hidden="true"><rect x="0" y="4" width="6" height="6"/><rect x="0" y="0" width="3" height="4"/><rect x="8" y="4" width="6" height="6"/><rect x="8" y="0" width="3" height="4"/></svg><blockquote><p><span class="vh">“</span>The ROI on being able to do that... it's undeniable.<span class="vh">”</span></p></blockquote><figcaption><i class="sq" aria-hidden="true"></i><span>Thursday Frequency, aem-live</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="install" id="install" data-section="install" data-intent="drive action" data-layout="split-media" aria-labelledby="h-install">
+  <i class="node at-r" aria-hidden="true"></i>
+  <div class="wrap install-grid">
+    <div class="install-copy">
+      <h2 id="h-install" class="h2"><span class="line">Install it.</span> <span class="line">Docs included.</span></h2>
+      <p class="lede">Stardust is a set of AI skills for Claude Code and GitHub Copilot. It needs Node 22 and Playwright. Install it, then say what you want in your own words.</p>
+      <div class="actions"><a data-copy="[&quot;/plugin marketplace add adobe/skills&quot;,&quot;/plugin install stardust@adobe-skills&quot;]" role="button" class="btn" href="#install"><span class="txt">Copy install</span></a><a class="btn btn-line" href="https://github.com/adobe/skills/tree/main/plugins/stardust#readme"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg><span>README on GitHub</span></a></div>
+      <figure class="quote compact"><svg class="quote-glyph" viewBox="0 0 14 10" aria-hidden="true"><rect x="0" y="4" width="6" height="6"/><rect x="0" y="0" width="3" height="4"/><rect x="8" y="4" width="6" height="6"/><rect x="8" y="0" width="3" height="4"/></svg><blockquote><p><span class="vh">“</span>One of the most incredible open source skills I've ever seen.<span class="vh">”</span></p></blockquote><figcaption><i class="sq" aria-hidden="true"></i><span>Thursday Frequency, aem-live</span></figcaption></figure>
+    </div>
+    <div class="install-term">
+      <div class="window chat night">
+        <div class="win-bar"><span class="win-url">~/project</span></div>
+        <div class="chat-body"><p class="msg-ctx">~/project ›</p><p class="msg-user"><code>/plugin marketplace add adobe/skills</code></p><p class="msg-user"><code>/plugin install stardust@adobe-skills</code></p><p class="msg-agent"><span class="msg-ico" aria-hidden="true"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g class="rays"><rect x="14" y="2" width="4" height="4"/><rect x="14" y="26" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="26" y="14" width="4" height="4"/><rect x="14" y="8" width="4" height="4" opacity=".7"/><rect x="14" y="20" width="4" height="4" opacity=".7"/><rect x="8" y="14" width="4" height="4" opacity=".7"/><rect x="20" y="14" width="4" height="4" opacity=".7"/></g><rect class="core" x="13" y="13" width="6" height="6"/></svg></span><span>installed stardust</span></p><p class="msg-ctx">~/project ›</p><p class="msg-user"><code>/stardust:stardust make example.com feel like a magazine, keep our type</code></p><p class="msg-agent"><span class="msg-ico" aria-hidden="true"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g class="rays"><rect x="14" y="2" width="4" height="4"/><rect x="14" y="26" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="26" y="14" width="4" height="4"/><rect x="14" y="8" width="4" height="4" opacity=".7"/><rect x="14" y="20" width="4" height="4" opacity=".7"/><rect x="8" y="14" width="4" height="4" opacity=".7"/><rect x="20" y="14" width="4" height="4" opacity=".7"/></g><rect class="core" x="13" y="13" width="6" height="6"/></svg></span><span>plan: extract, direct, prototype · reply go to run</span></p><p class="msg-agent"><span class="msg-ico" aria-hidden="true"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g class="rays"><rect x="14" y="2" width="4" height="4"/><rect x="14" y="26" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="26" y="14" width="4" height="4"/><rect x="14" y="8" width="4" height="4" opacity=".7"/><rect x="14" y="20" width="4" height="4" opacity=".7"/><rect x="8" y="14" width="4" height="4" opacity=".7"/><rect x="20" y="14" width="4" height="4" opacity=".7"/></g><rect class="core" x="13" y="13" width="6" height="6"/></svg></span><span>reading example.com · 5 pages</span></p><p class="msg-agent"><span class="msg-ico" aria-hidden="true"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g class="rays"><rect x="14" y="2" width="4" height="4"/><rect x="14" y="26" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="26" y="14" width="4" height="4"/><rect x="14" y="8" width="4" height="4" opacity=".7"/><rect x="14" y="20" width="4" height="4" opacity=".7"/><rect x="8" y="14" width="4" height="4" opacity=".7"/><rect x="20" y="14" width="4" height="4" opacity=".7"/></g><rect class="core" x="13" y="13" width="6" height="6"/></svg></span><span>brand-faithful mode · palette and type pinned</span></p><p class="msg-agent"><span class="msg-ico" aria-hidden="true"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g class="rays"><rect x="14" y="2" width="4" height="4"/><rect x="14" y="26" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="26" y="14" width="4" height="4"/><rect x="14" y="8" width="4" height="4" opacity=".7"/><rect x="14" y="20" width="4" height="4" opacity=".7"/><rect x="8" y="14" width="4" height="4" opacity=".7"/><rect x="20" y="14" width="4" height="4" opacity=".7"/></g><rect class="core" x="13" y="13" width="6" height="6"/></svg></span><span>seed rolled → 1970s, letterpress · trace in stardust/direction.md</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" data-section="footer" data-intent="navigate" data-layout="columns-wordmark">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-col"><a class="brand" href="https://stardust.style/"><span class="brand-sq"><svg class="mark mark-color" viewBox="0 0 32 32" aria-hidden="true"><g class="rays"><rect x="14" y="2" width="4" height="4"/><rect x="14" y="26" width="4" height="4"/><rect x="2" y="14" width="4" height="4"/><rect x="26" y="14" width="4" height="4"/><rect x="14" y="8" width="4" height="4" opacity=".7"/><rect x="14" y="20" width="4" height="4" opacity=".7"/><rect x="8" y="14" width="4" height="4" opacity=".7"/><rect x="20" y="14" width="4" height="4" opacity=".7"/></g><rect class="core" x="13" y="13" width="6" height="6"/></svg></span><span>stardust</span></a><p class="foot-line"><i class="sq sq-gold" aria-hidden="true"></i>Open Source · Apache 2.0</p><p class="foot-line"><i class="sq sq-gold" aria-hidden="true"></i>AI skills from Adobe</p></div>
+      <div class="foot-col"><p class="foot-h">Stardust</p><a href="#redesign">Redesign</a><a href="#migrate">Migrate</a></div>
+      <div class="foot-col"><p class="foot-h">Source</p><a href="https://github.com/adobe/skills/tree/main/plugins/stardust">GitHub</a><a href="#install">Install</a></div>
+      <div class="foot-col"><p class="foot-h">brief + seed = star</p><p class="seedline" data-seed="stardust"></p></div>
+    </div>
+    <p class="foot-big">stardust</p>
+  </div>
+</footer>
+
+<script type="module">
+// Daily seed (ported from stardust.style scripts/seed.js: md5 of "<name> · <YYYY-MM-DD>", local date)
+const K=Array.from({length:64},(_, i)=>Math.floor(Math.abs(Math.sin(i+1))*2**32));const S=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];
+const rot=(x,n)=>(x<<n)|(x>>>(32-n));const hx=(n)=>Array.from({length:4},(_, k)=>((n>>>(k*8))&255).toString(16).padStart(2,'0')).join('');
+function md5(str){const b=new TextEncoder().encode(str);const w=[];for(let i=0;i<b.length;i+=1)w[i>>2]|=b[i]<<((i%4)*8);w[b.length>>2]|=0x80<<((b.length%4)*8);w[(((b.length+8)>>6)<<4)+14]=b.length*8;let a=0x67452301,bb=0xefcdab89,c=0x98badcfe,d=0x10325476;for(let i=0;i<w.length;i+=16){let A=a,B=bb,C=c,D=d;for(let j=0;j<64;j+=1){let f,g;if(j<16){f=(B&C)|(~B&D);g=j;}else if(j<32){f=(D&B)|(~D&C);g=(5*j+1)%16;}else if(j<48){f=B^C^D;g=(3*j+5)%16;}else{f=C^(B|~D);g=(7*j)%16;}const t=D;D=C;C=B;B=(B+rot((A+f+K[j]+(w[i+g]|0))|0,S[(j>>4)*4+(j%4)]))|0;A=t;}a=(a+A)|0;bb=(bb+B)|0;c=(c+C)|0;d=(d+D)|0;}return [a,bb,c,d].map(hx).join('');}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const seedHash=(n)=>md5(n+' · '+today()).slice(0,8);
+function paintSeeds(){
+  document.querySelectorAll('[data-seed]').forEach((el)=>{const n=el.dataset.seed;el.textContent='md5("'+n+'" · '+today()+') → ';const b=document.createElement('b');b.className='hashchip';b.textContent=seedHash(n);el.append(b);});
+  document.querySelectorAll('[data-today]').forEach((el)=>{el.textContent=today();});
+}
+paintSeeds();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)paintSeeds();});
+
+// Hero demo: play the chapter mocks as one stardust run (rev 4). Reduced motion: no autoplay, steps stay clickable.
+(() => {
+  const demo = document.querySelector('.demo'); if (!demo) return;
+  const stages = [...demo.querySelectorAll('.dstage')]; const btns = [...demo.querySelectorAll('.dnav')]; const addr = demo.querySelector('.addr-t');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = 4600; let cur = 0; let timer = 0; let visible = false; let started = false; const live = [];
+  const STAGGER = ['.swatches i', '.chips .chip', '.hashes span', '.seed .tr', '.thumb', '.chip.ok', '.chain .gnode', '.chain .glink', '.chain .gnode-ok', '.sheet .tr', '.sheet .status'];
+  stages.forEach((st) => {
+    STAGGER.forEach((sel) => st.querySelectorAll(sel).forEach((el, i) => el.style.setProperty('--i', i)));
+    st.querySelectorAll('.hashes span').forEach((h) => { h.dataset.final = h.textContent; });
+  });
+  demo.style.setProperty('--dur', DUR + 'ms');
+  const clearLive = () => { live.splice(0).forEach((id) => { clearInterval(id); clearTimeout(id); }); };
+  const type = (text) => {
+    addr.textContent = '';
+    let i = 0;
+    const iv = setInterval(() => { i += 1; addr.textContent = text.slice(0, i); if (i >= text.length) clearInterval(iv); }, 26);
+    live.push(iv);
+  };
+  const effects = (st) => {
+    st.querySelectorAll('.hashes span').forEach((h, i) => {
+      const f = h.dataset.final; let t = 0;
+      const iv = setInterval(() => {
+        t += 60;
+        if (t > 700 + i * 140) { clearInterval(iv); h.textContent = f; return; }
+        h.textContent = [...f].map(() => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('');
+      }, 60);
+      live.push(iv);
+    });
+    const seg = [...st.querySelectorAll('.seg b')];
+    if (seg.length === 2) {
+      seg[0].classList.add('on'); seg[1].classList.remove('on');
+      live.push(setTimeout(() => { seg[0].classList.remove('on'); seg[1].classList.add('on'); }, 1300));
+    }
+  };
+  const go = (n) => {
+    cur = n; clearTimeout(timer); clearLive();
+    stages.forEach((st, k) => { st.classList.toggle('on', k === n); st.classList.remove('play'); });
+    btns.forEach((b, k) => { b.classList.remove('on'); b.classList.toggle('past', k < n); b.setAttribute('aria-pressed', String(k === n)); });
+    void demo.offsetWidth;
+    btns[n].classList.add('on');
+    const list = btns[n].closest('.dnav-list');
+    if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: btns[n].parentElement.offsetLeft - 12, behavior: reduced ? 'auto' : 'smooth' });
+    const st = stages[n];
+    demo.classList.toggle('done', false);
+    if (reduced) { addr.textContent = st.dataset.cmd; return; }
+    st.classList.add('play');
+    type(st.dataset.cmd);
+    effects(st);
+    timer = setTimeout(() => {
+      if (n === stages.length - 1) { demo.classList.add('done'); timer = setTimeout(() => visible && go(0), 1600); return; }
+      if (visible) go(n + 1);
+    }, DUR);
+  };
+  btns.forEach((b, k) => b.addEventListener('click', () => go(k)));
+  // variant C: while the hero story plays, the demo rests on its first chapter; it starts running when the story lands.
+  let held = document.documentElement.classList.contains('story-on');
+  const rest = () => {
+    clearTimeout(timer); clearLive(); cur = 0;
+    stages.forEach((st, k) => { st.classList.toggle('on', k === 0); st.classList.remove('play'); });
+    btns.forEach((b, k) => { b.classList.toggle('on', k === 0); b.classList.remove('past'); b.setAttribute('aria-pressed', String(k === 0)); });
+    demo.classList.remove('auto', 'done'); addr.textContent = stages[0].dataset.cmd;
+  };
+  demo.addEventListener('story:land', () => {
+    held = false; if (reduced) return;
+    started = true; void demo.offsetWidth; demo.classList.add('auto');
+    clearTimeout(timer); timer = setTimeout(() => visible && go(1), DUR);
+  });
+  demo.addEventListener('story:lift', () => { held = true; rest(); });
+  demo.addEventListener('story:off', () => { if (!held) return; held = false; if (!reduced) { demo.classList.add('auto'); if (visible) { started = true; go(0); } } });
+  if (!reduced && !held) demo.classList.add('auto');
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    if (reduced || held) return;
+    if (visible && !started) { started = true; go(0); } else if (visible) go(cur); else { clearTimeout(timer); clearLive(); }
+  }, { threshold: 0.25 }).observe(demo);
+})();
+
+// Copy install: copies the two /plugin lines of the terminal session
+document.querySelectorAll('[data-copy]').forEach((btn)=>{btn.addEventListener('click',async(e)=>{e.preventDefault();const t=btn.querySelector('.txt');if(t&&t.textContent!=='Copied'){const old=t.textContent;t.textContent='Copied';setTimeout(()=>{t.textContent=old;},1400);}try{await navigator.clipboard.writeText(JSON.parse(btn.dataset.copy).join('\n'));}catch(err){/* clipboard unavailable: the lines stay readable in the terminal beside the button */}});});
+</script>
+</body>
+</html>

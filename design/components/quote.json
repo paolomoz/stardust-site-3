@@ -1,17 +1,22 @@
 {
   "$schema": "https://stardust/schema/component/1",
   "name": "quote",
-  "title": "Quote — notebook-page pull quote",
+  "title": "Quote — a pull quote on a dark card",
   "anatomy": [
     {
+      "part": "card",
+      "selector": "figure.card-directory-sp--wide",
+      "description": "The dark card; 96px after what it follows inside a chapter."
+    },
+    {
       "part": "quote",
-      "selector": "figure.quote blockquote",
-      "description": "Handwritten (Caveat) on ruled lines."
+      "selector": ".card-directory-sp__title",
+      "description": "The quote, in the headline type."
     },
     {
       "part": "attribution",
-      "selector": "figure.quote figcaption",
-      "description": "With the stardust mark."
+      "selector": ".card-directory-sp__footer",
+      "description": "Right-aligned under the quote."
     }
   ],
   "properties": [

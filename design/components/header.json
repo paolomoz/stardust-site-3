@@ -1,26 +1,41 @@
 {
   "$schema": "https://stardust/schema/component/1",
   "name": "header",
-  "title": "Header — site navigation",
+  "title": "Header — the sticky bar",
   "anatomy": [
     {
+      "part": "bar",
+      "selector": ".header-main__container",
+      "description": "The pale bar in the container, sticky under an 8px gap (flush under 768px)."
+    },
+    {
       "part": "brand",
-      "selector": ".nav .brand",
-      "description": "Brand link with the colour mark."
+      "selector": ".header-main__logo",
+      "description": "The mark on a void chip, and the name."
     },
     {
       "part": "links",
-      "selector": ".nav-links",
-      "description": "In-page section links."
+      "selector": ".nav-header-main__list",
+      "description": "In-page links (the authored list)."
     },
     {
       "part": "github",
-      "selector": ".nav-gh"
+      "selector": ".header-main__link"
     },
     {
       "part": "install",
-      "selector": ".nav-btn",
-      "description": "Primary install CTA."
+      "selector": ".header-main__bts .button",
+      "description": "The one filled button."
+    },
+    {
+      "part": "menu",
+      "selector": ".header-main__hamburger",
+      "description": "Menu button, under 768px only; toggles the panel (aria-expanded, Escape closes)."
+    },
+    {
+      "part": "panel",
+      "selector": ".nav-panel",
+      "description": "Full-screen panel under the bar with copies of the four links; closes after a tap."
     }
   ],
   "properties": [

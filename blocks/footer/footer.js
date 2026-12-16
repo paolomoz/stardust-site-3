@@ -1,53 +1,35 @@
 /**
- * footer — site footer and hover-lit wordmark from the authored /footer document.
+ * footer — site footer from the authored /footer document: mark, two link columns, a dotted rule
+ * and the closing lines.
  * Contract: design/components/footer.json (rules and authoring rows: footer.md).
- * @ew-exempt <p> footer wordmark — split into per-letter hover targets (chrome)
+ * @ew-exempt <p> the wordmark row (the document's fifth section) — not displayed in this design
  */
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
-import {
-  ICONS, el, html, seedHash, todayISO,
-} from '../../scripts/stardust.js';
+import { ICONS, el, html } from '../../scripts/stardust.js';
 
 export default async function decorate(block) {
   const footerMeta = getMetadata('footer');
   const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : '/footer';
   const fragment = await loadFragment(footerPath);
   const secs = fragment ? [...fragment.querySelectorAll(':scope > .section')] : [];
-  const [s1, s2, s3, s4, s5] = secs.map((s) => s.querySelector('.default-content-wrapper') || s);
+  const [s1, s2, s3, s4] = secs.map((s) => s.querySelector('.default-content-wrapper') || s);
 
-  const col = (sec, extraCls) => {
+  const [brandP, ...lines] = s1 ? [...s1.children] : [];
+  const a = brandP?.querySelector('a');
+  if (a) a.replaceChildren(html(ICONS.markColor), el('span', null, ...a.childNodes));
+
+  const menu = (sec) => {
     if (!sec) return null;
-    const [h, ...rest] = [...sec.children];
-    const c = el('div', `foot-col${extraCls ? ` ${extraCls}` : ''}`, el('div', 'foot-h', h));
-    rest.forEach((n) => c.append(n));
-    return c;
+    const [head, ...rest] = [...sec.children];
+    return el('div', 'footer__menu', el('div', 'footer__menu-head', head), rest);
   };
+  const nav = (nodes) => el('div', 'footer__nav', nodes);
 
-  const brandCol = el('div', 'foot-col foot-brand');
-  if (s1) {
-    const [bp, ...lines] = [...s1.children];
-    const a = bp?.querySelector('a');
-    if (a) {
-      a.className = 'brand';
-      const label = el('span', null, ...a.childNodes);
-      a.replaceChildren(html(ICONS.markColor), label);
-      brandCol.append(el('div', 'foot-brand-link', bp));
-    }
-    lines.forEach((p) => brandCol.append(el('span', 'foot-gold', p)));
-  }
-  const seedCol = col(s4);
-  if (seedCol) seedCol.append(el('span', 'seedline', `md5("stardust" · ${todayISO()}) → ${seedHash('stardust')}`));
-
-  const word = s5?.querySelector('p');
-  const big = el('div', 'foot-big');
-  big.setAttribute('aria-label', 'stardust');
-  if (word) [...word.textContent.trim()].forEach((ch) => big.append(el('span', null, ch)));
-
-  block.replaceChildren(el('div', 'foot', el(
+  block.replaceChildren(el(
     'div',
-    'container',
-    el('div', 'foot-top', brandCol, col(s2), col(s3), seedCol),
-    big,
-  )));
+    'inner',
+    el('div', 'footer__top', brandP ? el('div', 'footer__logo', brandP) : null, el('div', 'footer__grid', menu(s2), menu(s3))),
+    el('div', 'footer__bottom', nav(lines), nav(s4 ? [...s4.children] : [])),
+  ));
 }

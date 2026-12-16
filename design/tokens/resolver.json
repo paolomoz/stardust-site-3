@@ -13,13 +13,40 @@
     "media": {
       "contexts": {
         "base": [],
-        "max-width-760px": [
+        "max-width-768px": [
           {
-            "section": {
-              "padding": {
+            "spacing": {
+              "gutter": {
                 "$type": "dimension",
                 "$value": {
-                  "value": 64,
+                  "value": 16,
+                  "unit": "px"
+                }
+              }
+            },
+            "section": {
+              "gap": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 78,
+                  "unit": "px"
+                }
+              }
+            },
+            "nav": {
+              "gap": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 0,
+                  "unit": "px"
+                }
+              }
+            },
+            "anchor": {
+              "offset": {
+                "$type": "dimension",
+                "$value": {
+                  "value": 24,
                   "unit": "px"
                 }
               }
@@ -31,7 +58,7 @@
       "$extensions": {
         "com.stardust": {
           "conditions": {
-            "max-width-760px": "@media (max-width: 760px)"
+            "max-width-768px": "@media (max-width: 768px)"
           }
         }
       }

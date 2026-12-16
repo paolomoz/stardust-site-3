@@ -9,3 +9,29 @@
 <link rel="stylesheet" href="/styles/tokens.css"/>
 <link rel="stylesheet" href="/styles/styles.css"/>
 <link rel="icon" href="/favicon.svg"/>
+<script nonce="aem">
+/* The hero story opens dark (blocks/stage). Decide before first paint whether it will play, so the page neither
+   flashes light before the dark opening nor dark where there is none: html.story-on = a page with a stage block,
+   motion allowed, at least 760 x 660; html.story-wait = it will not open at the top (an anchor, or a reload
+   further down), so the dark layer waits for the story to read the scroll position. */
+(function () {
+  var d = document, r = d.documentElement, m = window.matchMedia;
+  if (!m) return;
+  function decide() {
+    if (d.readyState === 'loading') return;
+    d.removeEventListener('readystatechange', decide);
+    if (!d.querySelector('main .stage') || m('(prefers-reduced-motion: reduce)').matches || innerWidth < 760 || innerHeight < 660) return;
+    var n = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0], y = 0;
+    try { y = +sessionStorage.getItem('story-y:' + location.pathname) || 0; } catch (e) { /* no storage */ }
+    r.classList.add('story-on');
+    if (location.hash.length > 1 || (n && n.type !== 'navigate' && y >= 1.5 * innerHeight)) r.classList.add('story-wait');
+    /* a script error before the dark opening is up: the light page, as is */
+    addEventListener('error', function off() {
+      removeEventListener('error', off);
+      if (!r.classList.contains('story-live')) { window.storyOff = 1; r.classList.remove('story-on', 'story-wait'); }
+    });
+  }
+  d.addEventListener('readystatechange', decide);
+  decide();
+})();
+</script>

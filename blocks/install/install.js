@@ -1,66 +1,83 @@
 /**
- * install — "Install it. Docs included.": CTAs, compact quote and a terminal session.
+ * install — "Install it. Docs included.": a dark card with the copy-install action, a dark card
+ * with a terminal session, and a quote.
  * Contract: design/components/install.json (rules and authoring rows: install.md).
  */
-import { ICONS, el, html } from '../../scripts/stardust.js';
+import { el, slot, softBreaks } from '../../scripts/stardust.js';
+import { quoteCard } from '../quote/quote.js';
 
 export default async function decorate(block) {
   const section = block.closest('.section');
   if (section) {
-    section.classList.add('sec', 'final');
+    section.classList.add('anchor-section', 'install-sec');
     section.id = 'install';
   }
   const rows = [...block.children].map((r) => r.firstElementChild);
-  const h2 = block.querySelector('h2');
+  const h2 = softBreaks(block.querySelector('h2'));
   const lede = rows[1]?.querySelector('p');
-  const ctas = [...(rows[2]?.querySelectorAll(':scope > p') || [])];
+  const [cta, readme] = [...(rows[2]?.querySelectorAll(':scope > p') || [])];
   const quote = rows[3]?.querySelector('p');
   const who = rows[4]?.querySelector('p');
   const title = rows[5]?.querySelector('p');
   const lines = [...(rows[6]?.querySelectorAll(':scope > p') || [])];
 
-  const chat = el('div', 'chat-body');
+  // the session: a prompt line shares its row with the command that follows it
+  const session = el('ul', 't-lines');
+  let row = null;
   lines.forEach((p) => {
-    if (p.querySelector('code')) chat.append(el('div', 'msg-user', el('span', null, p)));
-    else if (/›\s*$/.test(p.textContent)) chat.append(el('div', 'msg-ctx', p));
-    else chat.append(el('div', 'msg-agent', html(`<span class="msg-ico" aria-hidden="true">${ICONS.mark}</span>`), el('span', null, p)));
+    const isCmd = !!p.querySelector('code');
+    const isPrompt = !isCmd && /›\s*$/.test(p.textContent);
+    let cls = 't-out';
+    if (isCmd) cls = 't-cmd';
+    else if (isPrompt) cls = 't-prompt';
+    const cell = el('span', cls, p);
+    if (isCmd && row) {
+      row.append(' ', cell);
+      row = null;
+      return;
+    }
+    const li = el('li', null, cell);
+    session.append(li);
+    row = isPrompt ? li : null;
   });
+
   const commands = lines.map((p) => p.textContent.trim()).filter((t) => t.startsWith('/plugin'));
-  const copy = ctas[0]?.querySelector('a');
+  const copy = cta?.querySelector('a');
   if (copy) {
     copy.setAttribute('role', 'button');
-    const txt = el('span', 'txt', ...copy.childNodes);
+    const txt = el('span', null, ...copy.childNodes);
     copy.append(txt);
     copy.addEventListener('click', async (e) => {
       e.preventDefault();
       if (txt.textContent !== 'Copied') {
         const old = [...txt.childNodes];
         txt.replaceChildren('Copied');
-        setTimeout(() => txt.replaceChildren(...old), 1400);
+        setTimeout(() => txt.replaceChildren(...old), 1600);
       }
       try { await navigator.clipboard.writeText(commands.join('\n')); } catch { /* ignore */ }
     });
   }
 
-  const head = el(
+  const card = (cls, ...parts) => el('li', null, el('div', `card-recommendation${cls}`, ...parts));
+  block.replaceChildren(el('div', 'blk', el(
     'div',
-    'final-head',
-    h2 ? el('div', 'h2', h2) : null,
-    lede ? el('div', 'lede', lede) : null,
-    el('div', 'actions', ctas),
-  );
-  const figure = el(
-    'figure',
-    'quote compact',
-    el('blockquote', null, quote),
-    el('figcaption', null, html(`<span class="quote-mark" aria-hidden="true">${ICONS.mark}</span>`), who),
-  );
-  const win = el(
-    'div',
-    'window chat',
-    el('div', 'win-bar', el('span', 'win-url', title), html(`<span class="win-end" aria-hidden="true">${ICONS.chev}</span>`)),
-    chat,
-    html(`<div class="composer" aria-hidden="true"><span class="composer-in"></span><span class="composer-send">${ICONS.arrow}</span></div>`),
-  );
-  block.replaceChildren(el('div', 'container', head, el('div', 'final-grid', figure, win)));
+    'inner',
+    el(
+      'ul',
+      'list-recommendation',
+      card(
+        '',
+        el(
+          'div',
+          'card-recommendation__content',
+          slot(h2, 'heading-5 card-recommendation__title'),
+          slot(lede, 'card-recommendation__text'),
+          slot(cta, 'card-recommendation__cta'),
+        ),
+        slot(readme, 'card-recommendation__footer'),
+      ),
+      card(' card-recommendation--session', el('div', 'card-recommendation__content', slot(title, 'card-recommendation__eyebrow'), session)),
+    ),
+    quote ? quoteCard(quote, who) : null,
+  )));
 }

@@ -10,16 +10,21 @@ lifecycle: interim
 
 ## 2. Rules and reasons
 
-one chapter step (v3 prototype `article.step.step-v2`): the step name + command are the
-heading, then the tagline, the body, a product-UI mock and a plain list, then the GitHub link.
-Decode tier: template-slotted; every authored element is MOVED into the prototype DOM (EW1).
+One step of a chapter (light design): the block is a two-column grid, copy 500px and mock 620px
+with a 60px gutter; in the Migrate chapter (`.chapter--b`) the columns are mirrored so the copy
+sits by its line on the right. A rule runs from the chapter's route line across the copy column,
+with a 9px square where it leaves the line. Under 960px the order is copy, mock, facts.
+The mock is live HTML (scripts/stardust.js MOCKS, keyed by the step name: extract, direct,
+prototype, replica, deploy, rollout); its lines are the authored paragraphs, moved into the
+template's slots. Motion: where motion is allowed, the mock is held back and assembles once from
+a field of squares (about 1.1 s, one canvas, removed after) when 30% of it is in view; without
+motion, IntersectionObserver or on any error it is simply there.
+Decode tier: template-slotted. The chapter-intro block places the step blocks of its section in
+the chapter's `.steps` grid.
 
-Authoring rows (one cell each):
-  1. <h3> step name (Extract, Direct, …) — also keys the mock template
-  2. <p><code>command</code></p>
-  3. <h4> tagline
-  4. <p> body
-  5. mock lines — one <p> per line, in the chapter's mock order (scripts/stardust.js MOCKS)
-  6. <ul> what this step does
-  7. <p><em><a>Read … on GitHub</a></em></p> — secondary button
-Generated text (runtime, allowlisted): the Direct mock's date (today).
+Authoring rows:
+  1. <h3> name   2. <p><code>command</code></p>   3. <h4> title   4. <p> body
+  5. the mock's lines, one <p> each, in the order its template reads them
+  6. <ul> facts   7. <p><em><a>GitHub link</a></em></p>
+
+Generated text (runtime value, allowlisted): the Direct mock's date.
