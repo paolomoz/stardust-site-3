@@ -191,7 +191,7 @@ async def rest(x):
         x.ok(f'direction {i}: the old page on the left', off(b[1], looks[i - 1][1][1]), lambda v: v < 3)
     await p.click('.compare .seg button >> nth=1')
     await w(900)
-    x.ok('one line', await p.evaluate("[...document.querySelectorAll('.compare-lines > *')].filter(e=>e.offsetHeight).length"), 1)
+    x.ok('one line', await p.evaluate("[...document.querySelectorAll('.compare-lines > *')].filter(e=>getComputedStyle(e).visibility==='visible').length"), 1)
     await x.snap('compare')
     await x.show('.steps')
     widths = "[...document.querySelectorAll('.steps .skill')].map(e=>Math.round(e.getBoundingClientRect()[innerWidth>640?'width':'height']))"

@@ -44,10 +44,21 @@ main > .section > .compare-wrapper {
   color: var(--color-white);
 }
 
+/* the lines share one place, so that the picture stays where it is from one to the next */
 .compare .compare-lines {
+  display: grid;
   color: var(--color-slate);
   font-size: 17px;
   line-height: 1.4;
+}
+
+.compare .compare-lines > * {
+  grid-area: 1 / 1;
+}
+
+.compare .compare-lines > [hidden] {
+  display: block;
+  visibility: hidden;
 }
 
 .compare .compare-lines a {
