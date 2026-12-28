@@ -77,6 +77,7 @@ main > .section > .compare-wrapper {
 }
 
 .compare .cut .after {
+  display: block; /* a <picture> has no box of its own here, and the cut needs one */
   position: absolute;
   inset: 0;
   clip-path: inset(0 0 0 var(--cut));

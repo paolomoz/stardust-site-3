@@ -1,9 +1,11 @@
 """act.py <url> [width...]: act out the EDS page and assert what changed: hero, overlay, board, cards, dialogs, seeds,
 compare, steps, install, menu, anchors. Each part runs in its own page, a few at a time."""
 import asyncio
+import io
 import sys
 from pathlib import Path
 
+from PIL import Image, ImageChops, ImageStat
 from playwright.async_api import async_playwright
 
 URL = sys.argv[1]
@@ -163,6 +165,32 @@ async def rest(x):
     await p.click('.compare .seg button >> nth=1')
     await w(900)
     x.ok('direction', await p.evaluate("document.querySelectorAll('.compare .after')[1].classList.contains('on')"), True)
+    # what is on screen, not only what is switched on: the old page left of the cut, the open direction right of it
+    async def seen(at):
+        box = await p.locator('.compare .cut').bounding_box()
+        spot = (box['x'] + box['width'] * at, box['y'] + min(box['height'], 500) / 2)
+        if x.w > 700:
+            await p.mouse.move(box['x'] + box['width'] * 0.3, spot[1])
+            await p.mouse.down()
+            await p.mouse.move(*spot, steps=6)
+            await p.mouse.up()
+        else:
+            await p.touchscreen.tap(*spot)
+        await w(700)
+        im = Image.open(io.BytesIO(await p.locator('.compare .cut').screenshot())).convert('RGB')
+        return [im.crop((int(im.width * a), 0, int(im.width * b), im.height)).resize((24, 24), Image.BOX) for a, b in ((0, 0.18), (0.24, 0.76), (0.82, 1))]
+    off = lambda a, b: sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3
+    looks = []
+    for i in range(3):
+        await p.click(f'.compare .seg button >> nth={i}')
+        await w(900)
+        looks.append((await seen(0.2), await seen(0.8)))
+    for i, (a, b) in enumerate(looks):
+        x.ok(f'direction {i}: the slide changes the middle', off(a[1], b[1]), lambda v: v > 8)
+        x.ok(f'direction {i}: another one looks different', off(a[1], looks[i - 1][0][1]), lambda v: v > 8)
+        x.ok(f'direction {i}: the old page on the left', off(b[1], looks[i - 1][1][1]), lambda v: v < 3)
+    await p.click('.compare .seg button >> nth=1')
+    await w(900)
     x.ok('one line', await p.evaluate("[...document.querySelectorAll('.compare-lines > *')].filter(e=>e.offsetHeight).length"), 1)
     await x.snap('compare')
     await x.show('.steps')

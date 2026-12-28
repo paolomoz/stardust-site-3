@@ -28,6 +28,7 @@ Section heads are default content. The section styles are `night`, `dawn`, `chap
 4. **Style loaders share one promise.** `loadCSS` resolves at once when the link exists, even while it loads; without the promise, the overlay drew unstyled on slow lines (CLS 0.68, now 0.001).
 5. **Fonts:** Stardust Sans and Stardust Mono, renamed subsets as the OFL asks (`fonts/LICENSES.txt`), with Arial fallbacks matched at four weights.
 6. **The way in is the Chrome extension.** Its store page does not exist yet, so "Add to Chrome" is authored to `#soon` (hero and `install`): the button looks final and goes nowhere. Running your own server is a link to the README.
+7. **`<picture>` has no box** (`display: contents`, `styles.css`). A block that clips, fades or places a `<picture>` gives it one first, as `compare` does; without it all four pictures showed and the last one won. `tools/act.py` compares what is on screen there.
 
 ## Checks, on the preview
 
