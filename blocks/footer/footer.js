@@ -16,7 +16,7 @@ export default async function decorate(block) {
   const path = meta ? new URL(meta, window.location).pathname : '/footer';
   const fragment = await loadFragment(path);
   if (!fragment) return;
-  const parts = $$(':scope > .section', fragment);
+  const parts = $$(':scope > .section', fragment).filter((s) => s.children.length);
   const columns = parts.map((s) => $('.default-content-wrapper', s) || s);
   columns.forEach((c) => { c.className = 'column'; });
   const brand = columns[0] && $('a', columns[0]);

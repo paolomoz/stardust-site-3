@@ -16,7 +16,7 @@ export default async function decorate(block) {
   const meta = getMetadata('nav');
   const fragment = await loadFragment(meta ? new URL(meta, window.location).pathname : '/nav');
   if (!fragment) return;
-  const parts = $$(':scope > .section', fragment);
+  const parts = $$(':scope > .section', fragment).filter((s) => s.children.length);
   const [brand, links, tools] = parts.map((s) => $('.default-content-wrapper', s) || s);
   brand.className = 'brand';
   $('a', brand)?.prepend(html(MARK));

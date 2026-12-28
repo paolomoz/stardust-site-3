@@ -220,6 +220,11 @@ main > .section {
   padding-block: var(--spacing-section);
 }
 
+/* what is left of a section that only held metadata */
+main > .section:not(:has(*)) {
+  display: none;
+}
+
 main > .section > div {
   width: min(100% - 32px, var(--max-width));
   margin-inline: auto;

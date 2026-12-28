@@ -4,5 +4,5 @@ stardust-sans.woff2, stardust-mono.woff2   subsets of Mona Sans and Mona Sans Mo
 newsreader.woff2                           Newsreader, (c) Production Type
 /frescopa/fonts/baskervville.woff2         Baskervville, (c) The Baskervville Project Authors (ANRT)
 /frescopa/fonts/bricolage.woff2            Bricolage Grotesque, (c) The Bricolage Grotesque Project Authors
-/frescopa/fonts/caslon.woff2               Libre Caslon, (c) The Libre Caslon Project Authors (Impallari Type)
-/frescopa/fonts/instrument.woff2           Instrument Serif / Sans, (c) The Instrument Project Authors
+/frescopa/fonts/caslon.woff2               Libre Caslon Condensed, (c) The Libre Caslon Condensed Project Authors
+/frescopa/fonts/instrument.woff2           Instrument Sans, (c) The Instrument Sans Project Authors
