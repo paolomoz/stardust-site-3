@@ -81,6 +81,13 @@ function decorateButtons(main) {
     if (p.textContent.trim() !== a.textContent.trim() || a.querySelector('code, picture')) return;
     a.classList.add('button', mark.tagName === 'STRONG' ? 'primary' : 'secondary');
     p.classList.add('button-wrapper');
+    // a place that is not there yet is authored as #soon: the button looks final and goes nowhere
+    if (a.getAttribute('href') === '#soon') {
+      a.removeAttribute('href');
+      a.setAttribute('role', 'link');
+      a.setAttribute('aria-disabled', 'true');
+      a.title = 'Coming soon';
+    }
   });
 }
 

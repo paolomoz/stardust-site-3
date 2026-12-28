@@ -69,13 +69,11 @@ async def hero(x):
     await w(800)
     x.ok('put back', await x.css('h1 em', 'color'), 'rgb(245, 245, 245)')
     x.ok('panel gone', await x.css('.float', 'visibility'), 'hidden')
-    await p.context.grant_permissions(['clipboard-read', 'clipboard-write'])
-    before = await x.txt('.hero .button.primary')
-    await p.click('.hero .button.primary')
+    was = p.url
+    await p.click('.hero .button.primary', force=True)
     await w(200)
-    x.ok('copied label', await x.txt('.hero .button.primary'), lambda v: v != before)
-    x.ok('clipboard', await p.evaluate('navigator.clipboard.readText()'), 'git clone https://github.com/adobe/stardust\ncd stardust && npm install')
-    x.ok('stays on page', await p.evaluate('scrollY'), lambda v: v < 50)
+    x.ok('store button goes nowhere', (p.url, await p.evaluate('scrollY') < 50), (was, True))
+    x.ok('store button says so', await p.evaluate("[...document.querySelectorAll('.button[aria-disabled=true]')].map((a) => [a.textContent, a.title, a.hasAttribute('href')].join())"), ['Add to Chrome,Coming soon,false'] * 2)
 
 
 async def overlay(x):
@@ -182,6 +180,13 @@ async def rest(x):
     await w(500)
     x.ok('terminal 2', await x.css('.term:nth-child(2)', 'visibility'), 'visible')
     x.ok('terminal 1', await x.css('.term:nth-child(1)', 'visibility'), 'hidden')
+    await p.context.grant_permissions(['clipboard-read', 'clipboard-write'])
+    copy = '.install-buttons .actions:nth-child(2) .button.primary'
+    before = await x.txt(copy)
+    await p.click(copy)
+    await w(200)
+    x.ok('copied label', await x.txt(copy), lambda v: v != before)
+    x.ok('clipboard', await p.evaluate('navigator.clipboard.readText()'), '/plugin marketplace add adobe/skills\n/plugin install stardust@adobe-skills')
     await x.snap('install')
     if x.w < 861:
         await p.evaluate("scrollTo({top:0,behavior:'instant'})")

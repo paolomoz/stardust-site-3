@@ -2,8 +2,8 @@
  * install — one tab for each way to install: its buttons under the heading, its terminal beside it.
  *
  * Authoring rows, one for each tab: name | buttons, one <p> each | terminal lines, one <p> each.
- *   Terminal lines: <code> a command, plain text what comes back, <strong> a good result, <em> a
- *   line to notice,
+ *   Terminal lines: <ol> steps to take, <code> a command, plain text what comes back,
+ *   <strong> a good result, <em> a line to notice,
  *   <strong><code> what you say to it. The first line is what "Copy install" copies; commands on
  *   one line are split by <br>.
  * The heading above the block is default content of the same section.

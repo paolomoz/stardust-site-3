@@ -27,12 +27,13 @@ Section heads are default content. The section styles are `night`, `dawn`, `chap
 3. **Sections that only hold settings are hidden**, in the page, the header and the footer. Otherwise they leave an empty band.
 4. **Style loaders share one promise.** `loadCSS` resolves at once when the link exists, even while it loads; without the promise, the overlay drew unstyled on slow lines (CLS 0.68, now 0.001).
 5. **Fonts:** Stardust Sans and Stardust Mono, renamed subsets as the OFL asks (`fonts/LICENSES.txt`), with Arial fallbacks matched at four weights.
+6. **The way in is the Chrome extension.** Its store page does not exist yet, so "Add to Chrome" is authored to `#soon` (hero and `install`): the button looks final and goes nowhere. Running your own server is a link to the README.
 
 ## Checks, on the preview
 
 | Check | Result |
 |---|---|
-| Position and size of 42 parts vs the prototype, 1440 and 390 | Within 1px, except the install terminal, which is taller since its text says more |
+| Position and size of 42 parts vs the prototype, 1440 and 390 | Within 1px, except the install section, whose text changed after the prototype |
 | Interactions (`tools/act.py`), 1440 and 390 | All pass |
 | Console errors, overflow, blocks not loaded | None |
 | CLS | 0.0009 at 1440, 0.0012 at 390 |
@@ -49,6 +50,7 @@ Section heads are default content. The section styles are `night`, `dawn`, `chap
 
 Merging changes the code of the live home page, whose content still uses the old blocks. Merge and publish together:
 
+0. Replace the two `#soon` links with the address in the Chrome Web Store.
 1. Put the content of `content/next/` in `/index`, `/nav` and `/footer`. Remove `robots: noindex` and the `nav` and `footer` paths from the metadata; point the canonical at `/`.
 2. Merge, then preview and publish the three documents right after.
 3. Clear the cache in front of stardust.style; it keeps pages for 4 hours.

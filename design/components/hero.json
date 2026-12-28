@@ -41,7 +41,7 @@
       "name": "install",
       "type": "link",
       "part": "actions",
-      "description": "<strong><a> to /#install: copies the first commands of the install block."
+      "description": "<strong><a>. To /#install it copies the first commands of the install block; to #soon it looks final and goes nowhere."
     },
     {
       "name": "source",

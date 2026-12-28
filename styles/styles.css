@@ -406,6 +406,11 @@ main > .section.dusk > .sky {
   border-color: var(--color-white);
 }
 
+/* its link is not there yet (authored as #soon): it looks as it will, and does nothing */
+.button[aria-disabled="true"] {
+  cursor: default;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

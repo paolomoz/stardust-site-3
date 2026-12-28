@@ -89,6 +89,18 @@ main > .section.install-container > .default-content-wrapper {
   font: inherit;
 }
 
+.install .term ol {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0 0 0 28px;
+  color: var(--color-white);
+}
+
+.install .term li::marker {
+  color: var(--color-gold);
+}
+
 .install .term strong {
   color: #a5bda4;
   font-weight: 400;
