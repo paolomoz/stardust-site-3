@@ -32,7 +32,7 @@ Section heads are default content. The section styles are `night`, `dawn`, `chap
 
 | Check | Result |
 |---|---|
-| Position and size of 42 parts vs the prototype, 1440 and 390 | Within 1px, except the terminal (7px shorter) and, on 390, the footer (14px higher) |
+| Position and size of 42 parts vs the prototype, 1440 and 390 | Within 1px, except the install terminal, which is taller since its text says more |
 | Interactions (`tools/act.py`), 1440 and 390 | All pass |
 | Console errors, overflow, blocks not loaded | None |
 | CLS | 0.0009 at 1440, 0.0012 at 390 |
