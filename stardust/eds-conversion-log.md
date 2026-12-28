@@ -1,3 +1,66 @@
+# Night and day (December 2026)
+
+**Branch:** `night-and-day` · **Preview:** https://night-and-day--stardust-site-3--paolomoz.aem.page/next/
+**Documents:** `/next/index`, `/next/nav`, `/next/footer` in DA, copies in `content/next/`. `/`, `/nav` and `/footer` are untouched.
+**Visual spec:** the approved prototype page "The mix", kept on Paolo's machine and not in this repository.
+
+## Block inventory
+
+| Block | What it is |
+|---|---|
+| `hero` | The title with the Live edit frame on it, a request field that edits the title, install and GitHub |
+| `routes` | Three tabs: an interactive mock of the Live overlay, and the diagram for Redesign and for Migrate |
+| `bento` | Six cards with a small Live scene each; a card opens as a dialog that fits one screen |
+| `statement` | The two sentences: one drawn in outline, one live |
+| `skills` | Expandable cards: a row under Redesign, full-height `steps` under Migrate |
+| `seeds` | The squeeze carousel of seeds |
+| `compare` | Frescopa before and after, three directions, with a slider |
+| `quote`, `install`, `header`, `footer` | As named; `header` has a menu on phones |
+
+Section heads are default content. The section styles are `night`, `dawn`, `chapter`, `tinted`, `split` and `dusk`; `scripts.js` paints the sky where night meets day.
+`scripts/signature.js` is the shader, `live.js` the overlay, `shop.js` the demo shop, `dialog.js` the dialogs, `ask.js` the reader of requests.
+
+## Decisions
+
+1. **The request fields have no model behind them.** `ask.js` understands plain requests (size, weight, colour, spacing, alignment, words in quotes) and says so for the rest.
+2. **The interface of the Live mocks is drawn by code, not authored.** It is an illustration. Titles, texts, pictures and commands are authored.
+3. **Sections that only hold settings are hidden**, in the page, the header and the footer. Otherwise they leave an empty band.
+4. **Style loaders share one promise.** `loadCSS` resolves at once when the link exists, even while it loads; without the promise, the overlay drew unstyled on slow lines (CLS 0.68, now 0.001).
+5. **Fonts:** Stardust Sans and Stardust Mono, renamed subsets as the OFL asks (`fonts/LICENSES.txt`), with Arial fallbacks matched at four weights.
+
+## Checks, on the preview
+
+| Check | Result |
+|---|---|
+| Position and size of 42 parts vs the prototype, 1440 and 390 | Within 1px, except the terminal (7px shorter) and, on 390, the footer (14px higher) |
+| Interactions (`tools/act.py`), 1440 and 390 | All pass |
+| Console errors, overflow, blocks not loaded | None |
+| CLS | 0.0009 at 1440, 0.0012 at 390 |
+| Lint | 0 errors, 15 design-token warnings |
+| Editable texts in Experience Workspace | 121 of 134; the other 13 are declared `@ew-exempt` |
+| Content model lint | 1 red, 4 yellow, explained below |
+| AI readability | **92 %, under the gate of 98** (`--exclude-blocks routes`), explained below |
+
+**AI readability.** 159 of the 292 missing words are sample text inside the `bento` scenes, 107 the overlay in the excluded `routes`. 24 come from `statement`, where the animation splits the sentence into letters; the sentence itself is in the served HTML.
+**Content model.** The red one is `<url>` inside a command, which is how the command is written. The yellow ones are the single-column `hero`, `statement` and `quote`, and the `ANTHROPIC_API_KEY` line.
+**Not tested:** Safari, Firefox, real phones.
+
+## Going live
+
+Merging changes the code of the live home page, whose content still uses the old blocks. Merge and publish together:
+
+1. Put the content of `content/next/` in `/index`, `/nav` and `/footer`. Remove `robots: noindex` and the `nav` and `footer` paths from the metadata; point the canonical at `/`.
+2. Merge, then preview and publish the three documents right after.
+3. Clear the cache in front of stardust.style; it keeps pages for 4 hours.
+
+To go back: revert the merge and publish the previous version of the three documents.
+
+## How to check again
+
+`python3 tools/act.py <url> 1440 390`
+
+---
+
 # EDS conversion log — stardust.style × Profound reskin (v3)
 
 **Source prototype:** `stardust/reskin/pages/index-v3.html` (approved 2026-10-12).
