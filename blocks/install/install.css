@@ -81,6 +81,7 @@ main > .section.install-container > .default-content-wrapper {
   gap: 7px;
   padding: 20px 22px;
   overflow-wrap: anywhere;
+  font-variant-ligatures: none; /* the font draws "--" as one dash */
 }
 
 .install .term code {
