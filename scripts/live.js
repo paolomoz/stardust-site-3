@@ -1,0 +1,471 @@
+/* Stardust Live, acted out: select a part, ask, tune by hand, undo. No model behind it: an answer
+   comes from the
+   part's own list (cfg.parts) or from the plain requests that ask.js can read, and anything else
+   says so. */
+/* eslint-disable no-use-before-define -- the parts of one session call each other */
+import {
+  $, $$, esc, still, ICONS,
+} from './dom.js';
+import { loadCSS } from './aem.js';
+import { closest, hued, read } from './ask.js';
+
+export const NOTE = 'There is no model behind this page. It understands size, weight, colour, spacing and exact words. In Stardust you can ask for anything.';
+const fmt = (v, u) => `${Math.round(v * 1000) / 1000}${u || ''}`;
+let uid = 0;
+
+/* one promise for every caller: loadCSS answers at once when the link is there, loaded or not */
+let styles;
+export const loadLiveStyles = () => {
+  styles = styles || loadCSS(`${window.hlx.codeBasePath}/styles/live.css`);
+  return styles;
+};
+
+/* one line to ask in; the label is for screen readers */
+export const prompt = (placeholder, label = 'What should change') => {
+  uid += 1;
+  return `<form class="lv-ask"><label class="vh" for="lv-${uid}">${label}</label><input id="lv-${uid}" autocomplete="off" placeholder="${esc(placeholder)}"><button class="lv-send" aria-label="Send">${ICONS.send}</button></form>`;
+};
+
+/* the list of changes */
+export const panelHtml = (title, empty, more = '') => `<header><b>${title}</b><span class="lv-n"></span><button type="button" class="lv-close" aria-label="Close">${ICONS.close}</button></header><div class="lv-list"></div><p class="lv-empty">${empty}</p>${more}`;
+
+export default function live(root, cfg) {
+  const parts = {};
+  const { panel } = cfg;
+  const list = $('.lv-list', panel);
+  const layer = document.createElement('div');
+  layer.className = 'lv-layer';
+  root.append(layer);
+  layer.innerHTML = '<div class="lv-hov" hidden><span class="lv-pill"></span></div><div class="lv-sel" hidden><span class="lv-pill"></span><div class="lv-under"></div></div>';
+  const hov = $('.lv-hov', layer);
+  const sel = $('.lv-sel', layer);
+  const under = $('.lv-under', layer);
+  const mine = (el) => (el && (el.closest('[data-live]') || document.body) === root ? el : null);
+  const nested = root.hasAttribute('data-live') || root === document.body;
+  const find = (t) => {
+    const el = t.closest && t.closest('[data-lp]');
+    return el && nested ? mine(el) : el;
+  };
+  let cur = null;
+  let n = 0;
+  let editing = null;
+  let chase = 0;
+  /* what each part's changes have set, so that one part can be taken back alone */
+  const marks = new WeakMap();
+  /* the parts of the page: every [data-lp] the list knows. Sections that load later are adopted
+     later */
+  const adopt = (scope = root) => {
+    [...(scope.matches?.('[data-lp]') ? [scope] : []), ...$$('[data-lp]', scope)]
+      .filter((el) => !nested || mine(el))
+      .forEach((el) => {
+        const k = el.dataset.lp;
+        if (!cfg.parts[k] || parts[k]?.els.includes(el)) return;
+        if (!parts[k]) {
+          parts[k] = {
+            k, els: [], steps: [], ...cfg.parts[k],
+          };
+        }
+        parts[k].els.push(el);
+        el.classList.add('lv-part');
+      });
+  };
+  adopt();
+  const place = (box, el, tab) => {
+    const r = el.getBoundingClientRect();
+    const o = root.getBoundingClientRect();
+    const x = r.left - o.left + root.scrollLeft;
+    const y = r.top - o.top + root.scrollTop;
+    box.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    box.style.width = `${r.width.toFixed(1)}px`;
+    box.style.height = `${r.height.toFixed(1)}px`;
+    box.classList.toggle('below', y < 30);
+    box.classList.toggle('flush', x < 10);
+    if (tab) {
+      const w = Math.min(380, o.width - 16);
+      under.style.width = `${w}px`;
+      const cx = cfg.center ? (r.width - w) / 2 : 0;
+      under.style.left = `${Math.max(8 - x, Math.min(cx, o.width - 8 - x - w))}px`;
+      const free = o.height - (y + r.height);
+      const h = under.offsetHeight;
+      under.classList.toggle('up', !cfg.tall && free < h + 14 && y > h + 40);
+      under.classList.toggle('in', !cfg.tall && free < h + 14 && y <= h + 40);
+    }
+  };
+  const pill = (p, num) => `${num ? `<i>${num}</i>` : ''}${p.path ? `<span class="lv-path">${esc(p.path)} ›</span>` : ''}${ICONS[p.icon || 'text']}<b>${esc(p.name)}</b>`;
+  const follow = () => {
+    chase = performance.now() + 900;
+    const f = () => {
+      if (cur) place(sel, cur.el, true);
+      if (performance.now() < chase) requestAnimationFrame(f);
+    };
+    f();
+  };
+  const targets = (p, s) => (s && s.on ? p.els.flatMap((e) => $$(s.on, e)) : p.els);
+  const show = (p, hide) => {
+    p.els.forEach((e) => {
+      [e, ...$$('*', e)].forEach((x) => {
+        const m = marks.get(x);
+        if (!m || !m[p.k]) return;
+        m[p.k].forEach((k) => x.style.removeProperty(k));
+        m[p.k] = null;
+      });
+    });
+    if (!hide) {
+      p.steps.forEach((s) => {
+        const set = (t, k, v) => {
+          t.style.setProperty(k, v);
+          const m = marks.get(t) || {};
+          m[p.k] = [...(m[p.k] || []), k];
+          marks.set(t, m);
+        };
+        targets(p, s).forEach((t) => {
+          Object.entries(s.css || {}).forEach(([k, v]) => set(t, k, v));
+          (s.tune || []).forEach((u) => set(t, u.prop, fmt(u.val, u.unit)));
+        });
+      });
+    }
+    follow();
+    if (cfg.onchange) cfg.onchange(count());
+  };
+  const count = () => Object.values(parts).reduce((a, p) => a + p.steps.length, 0);
+  const card = (p) => {
+    if (!p.steps.length) {
+      if (p.card) p.card.remove();
+      p.card = null;
+      p.num = 0;
+      empty();
+      return;
+    }
+    if (!p.card) {
+      n += 1;
+      p.num = n;
+      p.card = document.createElement('article');
+      p.card.className = 'lv-card';
+      list.prepend(p.card);
+      p.card.addEventListener('click', (e) => {
+        if (!e.target.closest('button,input')) select(p.els[0], true);
+      });
+    }
+    p.card.innerHTML = `<div class="lv-top"><span class="lv-pill">${pill({ ...p, path: '' }, p.num)}</span><button type="button" data-a="cmp" aria-pressed="false">Compare</button><button type="button" data-a="undo">Undo</button></div>${p.steps.map((s) => `<p class="lv-say">${esc(s.said || s.say)}</p>${s.wait ? `<p class="lv-work">${ICONS.spin} Working…</p>` : `<p class="lv-did"><b>${esc(s.did)}</b>${s.note ? ` ${esc(s.note)}` : ''}</p>${(s.lines || []).map(([a, b, c]) => `<p class="lv-line">${esc(a)} <span>${esc(b)}</span> → <b>${esc(c)}</b></p>`).join('')}`}`).join('')}${(() => {
+      const s = p.steps[p.steps.length - 1];
+      return !s.wait && s.tune
+        ? s.tune
+          .map(
+            (u, i) => `<label class="lv-tune"><span>${esc(u.label)}</span><input type="range" data-i="${i}" min="${u.min}" max="${u.max}" step="${u.step}" value="${u.val}" style="--p:${((u.val - u.min) / (u.max - u.min)) * 100}%"><output>${fmt(u.val, u.unit)}</output></label>`,
+          )
+          .join('')
+        : '';
+    })()}`;
+    $$('input', p.card).forEach((r) => r.addEventListener('input', () => {
+      const u = p.steps[p.steps.length - 1].tune[+r.dataset.i];
+      u.val = +r.value;
+      r.style.setProperty('--p', `${((u.val - u.min) / (u.max - u.min)) * 100}%`);
+      r.nextElementSibling.textContent = fmt(u.val, u.unit);
+      root.classList.add('lv-hand');
+      show(p);
+    }));
+    $$('input', p.card).forEach((r) => r.addEventListener('change', () => root.classList.remove('lv-hand')));
+    $('[data-a=undo]', p.card).onclick = () => {
+      const s = p.steps.pop();
+      if (s && s.back) s.back();
+      show(p);
+      const had = p.card;
+      card(p);
+      if (cur && cur.p === p) pillNow();
+      if (!p.card && had) sel.focus?.();
+    };
+    $('[data-a=cmp]', p.card).onclick = (e) => {
+      const b = e.currentTarget;
+      const v = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', v);
+      b.textContent = v ? 'Show the change' : 'Compare';
+      show(p, v);
+    };
+    p.card.classList.toggle('open', !!cur && cur.p === p);
+    empty();
+    list.scrollTop = 0;
+  };
+  const empty = () => {
+    if (!count()) n = 0;
+    panel.classList.toggle('has', count() > 0);
+    const c = $('.lv-n', panel);
+    if (c) c.textContent = count() || '';
+  };
+  const pillNow = () => {
+    if (cur) $('.lv-pill', sel).innerHTML = pill(cur.p, cur.p.num);
+  };
+  const run = (p, i, said) => {
+    const a = typeof i === 'object' ? i : p.asks[i];
+    const s = {
+      ...a, said, css: null, tune: null, wait: true,
+    };
+    p.steps = p.steps.filter((x) => x.say !== a.say);
+    p.steps.push(s);
+    card(p);
+    pillNow();
+    panel.classList.add('open');
+    setTimeout(
+      () => {
+        if (!p.steps.includes(s)) return;
+        s.wait = false;
+        s.css = a.css;
+        s.tune = a.tune && a.tune.map((u) => ({ ...u }));
+        if (a.do) {
+          s.redo = () => a.do(p.els[0]);
+          s.back = s.redo();
+        }
+        show(p);
+        card(p);
+        if (cfg.onrun) cfg.onrun(p, a);
+      },
+      still ? 0 : 850,
+    );
+  };
+  const refuse = (box, text) => {
+    let t = $('.lv-no', box);
+    if (!t) {
+      t = document.createElement('p');
+      t.className = 'lv-no';
+      t.setAttribute('role', 'status');
+      box.append(t);
+    }
+    t.innerHTML = `${esc(text)}${$('#install') && /model/.test(text) ? ' <a href="#install">Get Stardust</a>' : ''}`;
+  };
+  /* a text answers plain requests first (smaller, thinner, red…); a block goes to its own
+     suggestions */
+  const typed = (p, el, v) => {
+    const near = closest(v, p.asks);
+    const exact = near >= 0 && p.asks[near].say.toLowerCase() === v.toLowerCase();
+    const text = (p.icon || 'text') === 'text';
+    if (exact || (!text && near >= 0)) return near;
+    const a = text || p.kind === 'button' ? read(v, el, p) : null;
+    const hue = near >= 0
+      && a
+      && a.css
+      && Object.keys(a.css).join() === 'color'
+      && p.asks[near].css
+      && p.asks[near].css.color
+      && hued(v)
+        === hued(`${p.asks[near].say} ${p.asks[near].also || ''}`.replace(/\blight\b/g, ''))
+      && !/\b(whole|entire|all)\b/i.test(v);
+    if (hue) return near;
+    if (a && !a.no) return a;
+    return near >= 0 ? near : a || { no: NOTE };
+  };
+  const select = (el, quiet) => {
+    const p = parts[el.dataset.lp];
+    if (editing) keep(true);
+    cur = { el, p };
+    sel.hidden = false;
+    hov.hidden = true;
+    pillNow();
+    if (p.steps.length) panel.classList.add('open');
+    Object.values(parts).forEach((q) => q.card && q.card.classList.toggle('open', q === p));
+    under.innerHTML = `${prompt(`Ask for a change to this ${p.kind || 'part'}`)}<div class="lv-sug">${p.asks.map((a, i) => `<button type="button" data-i="${i}">${esc(a.say)}</button>`).join('')}</div>`;
+    $$('.lv-sug button', under).forEach((b) => {
+      b.onclick = () => run(p, +b.dataset.i);
+    });
+    const f = $('form', under);
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      const v = $('input', f).value.trim();
+      if (!v) return;
+      const a = typed(p, el, v);
+      if (a.no) refuse(under, a.no);
+      else {
+        const no = $('.lv-no', under);
+        if (no) no.remove();
+        $('input', f).value = '';
+        run(p, a, v);
+      }
+    };
+    place(sel, el, true);
+    if (cfg.onselect) cfg.onselect(p);
+    follow();
+    if (!quiet) $('input', f).focus({ preventScroll: true });
+  };
+  const drop = () => {
+    cur = null;
+    if (cfg.onselect) cfg.onselect(null);
+    sel.hidden = true;
+    Object.values(parts).forEach((q) => q.card && q.card.classList.remove('open'));
+  };
+  const keep = (yes) => {
+    const { el, was, p } = editing;
+    editing = null;
+    el.removeAttribute('contenteditable');
+    const now = el.textContent.trim();
+    if (!yes || !now) {
+      el.innerHTML = was;
+      return;
+    }
+    if (el.innerHTML === was) return;
+    const text = new DOMParser().parseFromString(was, 'text/html').body.textContent;
+    p.steps.push({
+      say: 'You changed the words',
+      said: 'You changed the words',
+      did: 'On the page, in its own font.',
+      tag: 'new words',
+      lines: [['Words', text.slice(0, 26), now.slice(0, 40)]],
+      redo: () => {
+        const w = el.innerHTML;
+        el.textContent = now;
+        return () => {
+          el.innerHTML = w;
+        };
+      },
+      back: () => {
+        el.innerHTML = was;
+      },
+    });
+    card(p);
+    pillNow();
+    show(p);
+  };
+  root.addEventListener('dblclick', (e) => {
+    const el = find(e.target);
+    if (!el || !parts[el.dataset.lp] || !parts[el.dataset.lp].edit) return;
+    e.preventDefault();
+    select(el, true);
+    editing = { el, was: el.innerHTML, p: parts[el.dataset.lp] };
+    el.contentEditable = 'plaintext-only';
+    if (el.contentEditable !== 'plaintext-only') el.contentEditable = 'true';
+    el.focus();
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    const g = getSelection();
+    g.removeAllRanges();
+    g.addRange(r);
+    follow();
+  });
+  root.addEventListener('keydown', (e) => {
+    if (editing) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        keep(true);
+      }
+      if (e.key === 'Escape') {
+        keep(false);
+      }
+      follow();
+      e.stopPropagation();
+    } else if (e.key === 'Escape' && cur) {
+      const b = cur.el;
+      drop();
+      if (b.tabIndex >= 0) b.focus();
+    } else if (
+      (e.key === 'Enter' || e.key === ' ')
+      && e.target.matches('[data-lp]')
+      && find(e.target)
+    ) {
+      e.preventDefault();
+      select(e.target);
+    }
+  });
+  root.addEventListener('focusout', (e) => {
+    if (editing && e.target === editing.el) keep(true);
+  });
+  root.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch') return;
+    const el = find(e.target);
+    if (!el || e.target.closest('.lv-layer') || (cur && cur.el === el) || editing) {
+      hov.hidden = true;
+      return;
+    }
+    const p = parts[el.dataset.lp];
+    if (!p) return;
+    hov.hidden = false;
+    $('.lv-pill', hov).innerHTML = pill(p, p.num);
+    place(hov, el);
+  });
+  root.addEventListener('pointerleave', () => {
+    hov.hidden = true;
+  });
+  root.addEventListener('click', (e) => {
+    if (e.target.closest('.lv-layer') || editing) return;
+    const el = find(e.target);
+    if (!el) {
+      if (cur && !e.target.closest('a,button,input,label,.lv-panel')) drop();
+      return;
+    }
+    if (
+      e.target.closest('a,button,input')
+      && !el.matches('a,button')
+      && !el.contains(e.target.closest('.shop'))
+    ) return;
+    e.preventDefault();
+    if (cur && cur.el === el && e.detail > 1) return;
+    select(el, e.pointerType === 'touch');
+  });
+  new ResizeObserver(() => {
+    if (cur) place(sel, cur.el, true);
+  }).observe(root);
+  if (document.fonts) document.fonts.ready.then(() => cur && place(sel, cur.el, true));
+  const cross = $('.lv-close', panel);
+  if (cross) cross.onclick = () => panel.classList.remove('open');
+  empty();
+  /* a change that is already there when the page opens: no waiting */
+  const start = (k, i) => {
+    const p = parts[k];
+    const a = p.asks[i];
+    const s = { ...a, tune: a.tune && a.tune.map((u) => ({ ...u })) };
+    if (a.do) {
+      s.redo = () => a.do(p.els[0]);
+      s.back = s.redo();
+    }
+    p.steps.push(s);
+    show(p);
+    card(p);
+  };
+  const api = {
+    start,
+    apply: (k, i) => run(parts[k], i),
+    has: (k, i) => parts[k].steps.some((s) => s.say === parts[k].asks[i].say),
+    select: (k, q) => select(parts[k].els[0], q),
+    adopt,
+    follow,
+    count,
+    reset: () => {
+      Object.values(parts).forEach((p) => {
+        while (p.steps.length) {
+          const s = p.steps.pop();
+          if (s.back) s.back();
+        }
+        show(p);
+        card(p);
+      });
+      pillNow();
+    },
+    /* a version: which changes are on, with where their sliders stood; named from what they did */
+    take: () => {
+      const t = [];
+      const s = {};
+      Object.values(parts).forEach((p) => {
+        s[p.k] = p.steps
+          .filter((x) => !x.wait)
+          .map((x) => ({ ...x, tune: x.tune && x.tune.map((u) => ({ ...u })) }));
+        s[p.k].forEach((x) => x.tag && t.push(x.tag));
+      });
+      const w = [...new Set(t)].slice(0, 2).join(', ');
+      return { name: w ? w[0].toUpperCase() + w.slice(1) : 'Original', n: t.length, s };
+    },
+    put: (v) => {
+      api.reset();
+      Object.values(parts).forEach((p) => {
+        p.steps = ((v && v.s[p.k]) || []).map((x) => ({
+          ...x,
+          tune: x.tune && x.tune.map((u) => ({ ...u })),
+        }));
+        p.steps.forEach((x) => {
+          if (x.redo) x.back = x.redo();
+        });
+        if (p.steps.length) {
+          show(p);
+          card(p);
+        }
+      });
+      pillNow();
+    },
+  };
+  return api;
+}

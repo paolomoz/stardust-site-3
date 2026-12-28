@@ -1,328 +1,219 @@
 ---
 name: "stardust.style"
-description: "The system of stardust.style: a light page (starlight ground, void ink, one star-gold accent, two route lines) that the hero story reveals from the dark opening of the previous design. Light design approved 2026-12-16; palette from the 1.0.0 nebula picture."
+description: "The system of stardust.style: night and day. Navy where Stardust Live works, white where the page explains, one gold light, one shader of splitting tiles. Approved 2026-12-28."
 colors:
-  void: "#0b0a10"
-  starlight: "#f6eedc"
-  gold: "#f4cb6f"
-  ion: "#58a6b2"
-  violet: "#9c86c8"
-  halo: "#f8e3ae"
-  ember: "#c98e5a"
-  dust: "#b9ad9d"
-  ash: "#91877a"
-  pale: "#dfd6c4"
-  umbra: "#14121a"
-  penumbra: "#1f1c27"
-  rule: "#2d2936"
-  steel: "#36313f"
-  starlight-bright: "#fffaf0"
-  primary: "#f4cb6f"
-  secondary: "#58a6b2"
-  bg: "#f6eedc"
-  band: "#dfd6c4"
-  fg: "#0b0a10"
-  accent: "#f4cb6f"
-  on-dark: "#f6eedc"
-  on-dark-muted: "#b9ad9d"
-  dots: "rgba(11, 10, 16, 0.35)"
-  window-bg: "#0b0a10"
-  window-fg: "#f6eedc"
-  window-muted: "#dfd6c4"
-  window-dim: "#b9ad9d"
-  window-surface: "#14121a"
-  window-raised: "#1f1c27"
-  window-border: "rgba(145, 135, 122, 0.5)"
-  night-bg: "#0b0a10"
-  night-fg: "#f6eedc"
-  night-muted: "#b9ad9d"
-  night-dim: "#91877a"
-  night-surface: "#14121a"
-  night-border: "#2d2936"
+  navy: "#121b2e"
+  gold: "#e7a52d"
+  electric: "#1e489d"
+  electric-hi: "#2a57b3"
+  morning: "#5a729a"
+  white: "#f5f5f5"
+  quiet: "#9cabbd"
+  beige: "#dbd5cc"
+  sage: "#7d9a7c"
+  sage-ink: "#4c6a4b"
+  brick: "#d07168"
+  box: "#222e46"
+  area: "#1d2a43"
+  board: "#e8ebf1"
+  dots: "#c3ccda"
+  slate: "#4a5a75"
+  line: "#dde2eb"
+  tint: "#edf1f9"
 typography:
   display:
-    fontFamily: "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
-    fontSize: "140px"
-    fontWeight: 600
-    lineHeight: "140px"
-    letterSpacing: "-5.6px"
-  headline:
-    fontFamily: "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
-    fontSize: "41.89px"
-    fontWeight: 600
-    lineHeight: "50.27px"
-    letterSpacing: "-0.84px"
-  title:
-    fontFamily: "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
-    fontSize: "24px"
-    fontWeight: 600
-    lineHeight: "28px"
-    letterSpacing: "-0.24px"
-  lede:
-    fontFamily: "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
-    fontSize: "20.65px"
-    fontWeight: 400
-    lineHeight: "28px"
-  body:
-    fontFamily: "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
-    fontSize: "14px"
+    fontFamily: "\"Stardust Sans\", \"Stardust Sans Fallback\", system-ui, sans-serif"
+    fontSize: "90px"
+    fontWeight: 250
+    lineHeight: "97px"
+    letterSpacing: "-1.8px"
+  chapter:
+    fontFamily: "\"Stardust Sans\", \"Stardust Sans Fallback\", system-ui, sans-serif"
+    fontSize: "132px"
+    fontWeight: 250
+    lineHeight: "129px"
+    letterSpacing: "-4.62px"
+  statement:
+    fontFamily: "\"Stardust Sans\", \"Stardust Sans Fallback\", system-ui, sans-serif"
+    fontSize: "88px"
     fontWeight: 300
-    lineHeight: "28px"
-  label:
-    fontFamily: "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
-    fontSize: "15px"
-    fontWeight: 600
-    lineHeight: "18px"
-  code:
-    fontFamily: "ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, Consolas, monospace"
-    fontSize: "13px"
-    fontWeight: 400
-    lineHeight: "18px"
-  night-display:
-    fontFamily: "interVariable, \"interVariable Display Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
-    fontSize: "72px"
-    fontWeight: 500
-    lineHeight: "76px"
-    letterSpacing: "-2.4px"
-  night-lede:
-    fontFamily: "interVariable, \"interVariable Fallback\", \"SF Pro Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
+    lineHeight: "95px"
+    letterSpacing: "-1.94px"
+  headline:
+    fontFamily: "\"Stardust Sans\", \"Stardust Sans Fallback\", system-ui, sans-serif"
+    fontSize: "34px"
+    fontWeight: 300
+    lineHeight: "38.8px"
+    letterSpacing: "-0.37px"
+  title:
+    fontFamily: "\"Stardust Sans\", \"Stardust Sans Fallback\", system-ui, sans-serif"
+    fontSize: "27px"
+    fontWeight: 300
+    lineHeight: "30.8px"
+    letterSpacing: "-0.27px"
+  lede:
+    fontFamily: "\"Stardust Sans\", \"Stardust Sans Fallback\", system-ui, sans-serif"
     fontSize: "22px"
     fontWeight: 400
-    lineHeight: "30px"
-    letterSpacing: "-0.2px"
+    lineHeight: "31px"
+  body:
+    fontFamily: "\"Stardust Sans\", \"Stardust Sans Fallback\", system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: "24px"
+  label:
+    fontFamily: "\"Stardust Sans\", \"Stardust Sans Fallback\", system-ui, sans-serif"
+    fontSize: "15.5px"
+    fontWeight: 500
+    lineHeight: "23px"
+  code:
+    fontFamily: "\"Stardust Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+    fontSize: "13.5px"
+    fontWeight: 400
+    lineHeight: "21.6px"
 rounded:
-  primary: "8px"
-  sm: "4px"
-  card: "14px"
-  window: "16px"
+  primary: "6px"
+  card: "7px"
+  panel: "14px"
 spacing:
-  xs: "4px"
   sm: "8px"
   md: "16px"
-  lg: "24px"
-  xl: "48px"
-  "2xl": "96px"
-  gutter: "52px"
+  lg: "32px"
+  xl: "64px"
+  "2xl": "112px"
+  gutter: "16px"
+  section: "112px"
 components:
   button-primary:
-    backgroundColor: "{colors.void}"
-    textColor: "{colors.starlight}"
+    backgroundColor: "{colors.electric}"
+    textColor: "{colors.white}"
     rounded: "{rounded.primary}"
     padding: "0 20px"
-    height: "42px"
-  button-outline:
-    backgroundColor: "{colors.starlight}"
-    textColor: "{colors.void}"
+    height: "46px"
+  button-hero:
+    backgroundColor: "{colors.gold}"
+    textColor: "{colors.navy}"
     rounded: "{rounded.primary}"
     padding: "0 20px"
-    height: "42px"
-  button-on-dark:
-    backgroundColor: "{colors.void}"
-    textColor: "{colors.starlight}"
-    rounded: "{rounded.primary}"
-    padding: "0 28.8px"
-    height: "72px"
+    height: "46px"
+  panel:
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.panel}"
 ---
 
 <!-- stardust:provenance
-  writtenBy: stardust:deploy (port of the approved prototype, 2026-12-16)
-  writtenAt: 2026-12-16T18:00:00Z
+  writtenBy: stardust:deploy (port of the approved prototype, 2026-12-28)
+  writtenAt: 2026-12-28T20:00:00Z
   readArtifacts:
-    - stardust/prototypes/index-next-proposed.html, stardust/prototypes/index-next-shape.md
-    - ../stardust-site-awwwards/x-structure-a/NOTES.md, ../stardust-site-awwwards/x-structure/NOTES.md
-    - design/DESIGN.md (variant C, the system this file replaces)
-    - styles/styles.css, blocks/ (the shipped code this file describes)
+    - the approved prototype ("The mix"), kept outside the repository
+    - styles/, blocks/, scripts/ (the shipped code this file describes)
   synthesizedInputs: []
-  stardustVersion: 0.55.0
 -->
 
 # Design System: stardust.style
 
 ## 1. Overview
 
-**Creative north star: old site, stardust, new site.** The page opens as the previous site did
-(dark header, headline, an old web page drawn as a mosaic of squares with the statement on it,
-dust), the old page falls into the star, and the star lights the whole page. When the story lands
-the visitor is at the top of a light design, and everything below is that design.
+**Creative north star: Stardust works on this page while you read it.** The page opens at night. Its headline is
+selected, as a designer would select it, and it can be changed. Then the night turns into a white day for the chapters,
+and goes back into the night for the install.
 
 Key characteristics:
-- The document is the light page. The dark opening is one fixed layer laid over the pinned hero
-  and cut away cell by cell as the light spreads; where the story does not play there is no dark
-  layer at all.
-- Light page: starlight ground, a pale band for the header and the hero, void ink. Dark surfaces
-  are objects on the page, not grounds: the route cards, the quotes, the install cards and the
-  product windows.
-- One light source (star gold): the highlight under the hero's close, success marks, the mark and
-  the star. Ion teal and nebula violet are data colours in diagrams and the colours of the dust.
-- The page has a spine. Two 1.5px ink lines run outside the container: the Redesign line on the
-  left, the Migrate line on the right. "Two ways in." is where they fork; each chapter's steps
-  hang on its line; a square marks every place content leaves a line (13px for a chapter start,
-  the fork and an end; 9px for a step).
-- One material: the square. The old page, the star, the light front, the window tiles of the
-  story and the assembly of each step mock are all squares on a module.
-- Product UI as illustration: each step sits beside its live mock, and the hero is the live demo.
-  No stock art, no glass.
-- Giant headings in sentence case ("Redesign the Web.", "Two ways in."), their lede offset to the
-  right column.
+- **Night and day.** Navy is where the tool works: the hero, the routes, the install, every panel of the Live interface.
+  White is where the page explains. The change between them is drawn, twice, by the signature.
+- **One signature.** A shader of square tiles that split into smaller ones where the light is (`scripts/signature.js`).
+  It draws the hero, the dawn, the dusk and, much quieter, the ground of the cards. There is no second effect.
+- **The product is the illustration.** Mocks are the real interface acting on a demo shop; they do what they show.
+- **Two voices.** A heading says what it is in ink and what it means in slate, in one sentence.
+- **Three named chapters**, Live, Redesign and Migrate, each opened by its name set very large.
+- **Honest demos.** What is written beforehand, sampled or made as a picture is said on the spot.
 
-**Motion.** Register: `collapse`, then a hand-over. One authored moment: the hero pins for
-`--story-length` viewport heights and scroll progress scrubs the story in both directions.
-Beats: rest (the dark first screen); the statement fades; the veil lifts; the whole old page holds;
-squares come loose from the edges; they collapse inward on a spiral, turning `--story-swirl`
-radians and warming from grey to gold; the star forms; the dark headline grows into the exact box
-of the light headline; the star ignites; a page-shaped front of light runs out from it in 28px
-cells (a gold square grows in each dark cell, the cell turns flat halo, flat bright, then it is
-the light page), taking the dark header last; small squares leave the star and land as tiles on
-the demo window while the star shrinks into the address bar's mark; the real demo takes over and
-starts running; rest. Scroll is the only clock (one rAF loop, two 2D canvases, one `clip-path` on
-the dark layer); the scroll is never slowed, snapped or taken over, and a jump (anchor, End, a
-dragged scrollbar, a reload further down) is taken at once. After the story the page has one
-quiet entrance, repeated: each step mock assembles once from squares streaming in from its route
-line. Fallbacks are the light page, static: under 760px wide, under 660px tall or a dark stage
-that does not fit, reduced motion, no JavaScript, a script error.
+**Motion.** Things move because someone acts or because the feature itself moves. The signature drifts slowly and answers
+the pointer. Cards act out their feature while they are on screen. A card opens into its dialog from where it stands. A
+wave of weight leaves the full stop of the statement every seven seconds. No entrances on scroll, no parallax, no
+counters. Everything stops under `prefers-reduced-motion`.
 
-Voice: unchanged. Plain, confident, second person, short declaratives ("Read the site you already
-have.", "Same site, new origin."). The old page of squares has no words of its own.
+Voice: plain, short, second person. Say what happens, name the file, say what is not done ("Nothing is saved until you
+say so.").
 
 ## 2. Colors
 
-All values come from the 1.0.0 release picture. The palette did not change with the light design;
-the roles did. Text pairs are checked for WCAG AA: void on starlight 17.1:1, void on pale 13.7:1,
-starlight on the void cards 17.1:1, dust on them 8.9:1; inside product windows every readable text
-is at 8.4:1 or more (x-structure-a/NOTES.md).
-
 ### Primary
-- **Star gold** (`gold`, alias `accent`/`primary`): the one light source. On the light page it is
-  the highlight under the hero's close and the mark on its void chip; in the windows it is success
-  and the active tab; in the story it is the star and the front of the light.
-
-### Secondary
-- **Ion teal** (`ion`, alias `secondary`): the "after" page in drawings, running statuses, dust.
-- **Nebula violet**, **ember** and **halo**: decorative. Violet and ember are dust; halo is the
-  mark's core and the first flat step of a cell the light reaches.
+- **Navy** (`navy`): the night, and the ink of the day. `area` and `box` are its raised steps, `morning` its hairline.
+- **Gold** (`gold`): the light. It marks one thing at a time: the selected part, the tab that is on, the full stop, the
+  cut between before and after, the button to press at night.
+- **Electric** (`electric`, `electric-hi` under the pointer): what can be pressed by day, links, focus, the "said" bubble.
 
 ### Neutral
-- Light page: **starlight** (`bg`) ground, **pale** (`band`) for the header bar and hero band,
-  **void** (`fg`) for text, route lines, squares and the dark cards. Dotted rules are void at 35%
-  (`dots`). On the dark cards text is starlight (`on-dark`) and dust (`on-dark-muted`).
-- Product windows (`window-*`): ground **umbra**, raised **penumbra**, deepest **void**; text
-  starlight, pale (secondary), dust (tertiary); hairlines, skeleton bars and rings are ash at 50%
-  (`window-border`).
-- The dark opening (`night-*`): the previous design's roles, kept for that layer only: void ground,
-  starlight text, dust and ash for secondary and tertiary text, umbra hover, rule hairlines.
-- **Rule**, **steel**, **starlight-bright**: tints of the square assemblies and the story.
+- By day: white ground, `line` hairlines, `tint` quiet fills, `slate` for the second voice, `board` and `dots` for the
+  board and the seeds section.
+- At night: `white` text, `quiet` for the second voice.
+
+### Shader and mocks only
+`beige`, `brick`, `sage` are the warm and cool ends of the light. `sage-ink` is a good result as text on white.
 
 ### Named Rules
-- **One light source.** Gold is the only colour that reads as light. Teal and violet never tint
-  text, borders of controls, or buttons.
-- **Dark is an object.** On the light page a dark surface is a card or a window with its own
-  edge; no section changes the ground to dark. The only dark ground is the opening.
-- **Roles, not values.** CSS uses the role names (`--color-fg`, `--color-window-muted`,
-  `--color-night-border`, ...); the palette names appear only where a canvas draws.
-- **Translucency is derived.** Dotted rules and window hairlines are fixed alphas of palette
-  colours, not new colours.
+- **One light at a time.** Two gold things in one view are the exception, and never both text.
+- **AA everywhere.** slate on white 7.0:1, quiet on navy 7.3:1, navy on gold 8.0:1, white on electric 7.8:1.
+- The demo shop has its own colours (`styles/shop.css`). They never leave it.
 
 ## 3. Typography
 
-One family, Inter (self-hosted `interVariable`, weights 300 to 600), for everything on the page.
-The system mono stack sets genuine code inside the product windows (commands, URLs, hashes).
-There is no handwritten face any more: Caveat left with the notebook quote.
+One family, **Stardust Sans**: Mona Sans (GitHub, SIL OFL 1.1), cut to this site's characters and renamed as its licence
+asks. **Stardust Mono** (Mona Sans Mono) sets commands, file names and terminals. Weights do the work: the larger the
+type, the lighter it is. The fallback is Arial, sized per weight from this page's own text.
 
-The fallback shown until Inter arrives is Arial, metric-matched from the rendered width of the
-page's own text: 106% for weights up to 500, Arial Bold at 95.5% from 600; the dark opening's 72px
-headline keeps its own display fallback (90.06%).
-
-### Hierarchy
-- **display**: `--heading-xxl`, clamp(44px, 10.2vw, 140px), 600, line-height 1, -0.04em. The hero
-  h1 and "Two ways in.". Sentence case.
-- **headline**: `--heading-xl`, clamp(26px, 20.1px + 1.513vw, 41.89px), 600, 1.2, -0.02em. Chapter,
-  showcase and install headings; route names and quotes on the dark cards (line-height 1.1).
-- **title**: `--heading-lg` 24/28, 600, -0.01em. Step titles.
-- **lede**: `--body-lg`, clamp(17px, 15.64px + 0.348vw, 20.65px) over 28px, 400. The line under a
-  giant heading; showcase captions at 600.
-- **body**: 14/28, 300 (`--body`). Chapter ledes are 16/28.
-- **label**: 15/18. Step name (600) and command (300), fact rows (300).
-- **code**: mono 13/18, no ligatures, in windows only.
-- **night-display** 72/76, 500, -2.4px and **night-lede** 22/30: the dark opening.
+- **display** (hero): 250, clamp(42px, 6.6vw, 90px), 1.08, -0.02em.
+- **chapter** (Live, Redesign, Migrate): 250, clamp(60px, 9.4vw, 132px), 0.98, -0.035em.
+- **statement**: 300, clamp(34px, 6vw, 88px), 1.08, -0.022em.
+- **headline**: 300, clamp(25px, 2.5vw, 34px), 1.14, -0.011em, at most 24em wide, in two voices.
+- **title** (cards): 300, clamp(22px, 2vw, 27px). **lede**: 400, clamp(18px, 1.6vw, 22px).
+- **body** 400 16/24, **label** 500 15.5, **code** mono 13.5.
+- The alternate g and l (`ss05`) are on in text and off in headings.
 
 ## 4. Layout
 
-- Container `--max-width` 1180px, centred; the page margin is `--spacing-gutter` (52px, 16px under
-  768px). The pale hero band is full-bleed; the demo overhangs the container by 42px a side.
-- The route lines run at `--rail`, half the gutter, outside the container (26px; 8px on phones).
-- A step is two adjacent columns: copy `--col-copy` 500px, a 60px gutter, mock `--col-mock`
-  620px. The Migrate chapter is mirrored (mock left, copy by its line on the right). The lede
-  under a giant heading and the chapter lede start at the mock column.
-- "Two ways in.": one column per route (a dark card, then a dotted row with shortcut and action);
-  they stack under 1000px.
-- Showcase: "before" 5/12, "after" 7/12, bottom-aligned; caption and link under "after".
-- Sections end with `--section-gap` (200px, 78px under 768px). The header is a sticky bar in the
-  container (`--nav-height` 54px, `--nav-gap` 8px above it); the hero band reaches up under it
-  (`--nav-underlap`); anchor sections clear it by `--anchor-offset`.
-- Breakpoints: 1100px (headings lose the right-column offset), 1000px (routes stack), 960px
-  (steps and the demo stack: copy, mock, facts), 768px (mobile: menu button, 16px gutter). The
-  story plays from 760px wide and 660px tall.
+- Container `--max-width` 1264px with 16px gutters. Sections have `--spacing-section` above and below: 112px, 72px on
+  phones.
+- Section styles, set in the section's metadata: `night` (navy ground), `dawn` (night turns to day, then a chapter head),
+  `chapter` (a chapter head), `split` (chapter head and quote left, steps right), `tinted` (the board), `dusk` (day turns
+  to night). A chapter head is an h2 with one word and a paragraph in two voices.
+- Bento: three columns; the first card takes two, the last the row. Two columns up to 1100px, one on phones.
+- Breakpoints: 640px, 860px (menu, stacked heads), 1100px (two-column cards, `split` stacks).
 
 ## 5. Elevation & Depth
 
-Flat. No drop shadows. A product window has a 1px ring (`--shadow-window`); depth inside it comes
-from the two surface steps. In the story, depth is order: the dark layer lies over the page, the
-canvas of the light front over both, and the light removes the dark layer instead of fading it.
+The page is flat: hairlines and grounds. Only the Live interface floats, with one shadow (`--shadow-panel`), because it
+lies over somebody's page. A dialog dims the page behind it.
 
 ## 6. Shapes
 
-Radius 8px (`--radius`) for buttons, the header bar and the route cards; 14px (`--radius-card`)
-for screenshots and install cards; 16px (`--radius-window`) for product windows; 4px
-(`--radius-sm`) for the seed tag and the mark's chip. Marks on the route lines, status marks and
-every particle are squares, as the mark is.
+6px on controls (`--radius`), 7 to 8px on cards and pictures, 14px on Live panels. The selection frame has one square
+corner, where its name tag sits. Tiles are always square.
 
 ## 7. Components
 
-Page-level patterns (block contracts in `design/components/`):
-- **header**: sticky pale bar with the mark on a void chip, in-page links, GitHub and one install
-  button; under 768px a menu button and a full-screen panel with the same four links.
-- **stage**: the hero. Seed tag, giant headline, lede in the right column, the live demo of the
-  six chapters. Where the story plays, the dark opening lies over it.
-- **doors**: "Two ways in." and the fork of the two route lines; a dark card and a dotted row per
-  route.
-- **chapter-intro**: label, heading on its route line, lede beside it; lays out its chapter.
-- **step**: name and command, title, body, beside the live mock; facts and a GitHub link under
-  the copy; the mock assembles from squares on entry.
-- **quote**: a pull quote on a dark card that closes a chapter.
-- **showcase**: two screenshots joined by the end of the Redesign line.
-- **flow**: three platform rows on the Migrate line, which ends at the last one.
-- **install**: two dark cards (copy-install action, terminal session) and a quote.
-- **footer**: mark, two link columns, a dotted rule, the closing lines.
+Block contracts are in `design/components/`. Shared pieces: `.button` (primary, secondary), `.seg` (a row of choices),
+`.square` (an icon button) in `styles/styles.css`; the Live interface in `styles/live.css`; the dialog in
+`styles/dialog.css`; the demo shop in `styles/shop.css`. The last three load only where they are used.
 
-Buttons: `button-primary` void on the light page (42px, the header's install link);
-`button-outline` a void hairline (the route actions); `button-on-dark` a starlight hairline, 72px
-(copy install). Exactly one filled button per screen.
+A paragraph with only a link in `<strong>` is a primary button, in `<em>` a secondary one. Primary is electric by day and
+in the header, gold at night.
 
 ## 8. Do's and Don'ts
 
 ### Do:
-- Change a value in `design/tokens/tokens.json`, then `npm run tokens`; never hand-edit
-  `styles/tokens.css` or the generated keys of the front matter above.
-- Use the role tokens in new CSS; add a token before adding a colour literal.
-- Hang new content on a route line: a rule from the line across the copy column and a square
-  where it leaves.
-- Keep a step as copy beside its live mock, in sequence; mirror it in the Migrate chapter.
-- Set giant headings in sentence case, as written, and let the lede start at the mock column.
-- Keep dark surfaces as cards and windows with their own edge.
-- Tie the story to scroll position, both directions, and end it on the working demo; take jumps
-  at once.
-- Keep the light page as the default state; the story is an enhancement switched on by script.
-- Build every particle and transition from squares on a module.
-- Write statuses as a square and a word.
+- Change a value in `design/tokens/tokens.json`, then `npm run tokens`.
+- Let a mock do what it says, and say when an answer is written beforehand.
+- Keep the field behind a card fainter than its content.
+- Make a dialog fit one screen.
+- Reserve the space of whatever arrives late.
 
 ### Don't:
-- Don't change the ground of a section to dark, and don't add a second accent colour.
-- Don't add glows, glass, gradients or drop shadows, on the page or in the story.
-- Don't fade the dark opening out: the light cuts it away in cells.
-- Don't show the dark layer where the story does not play, and don't flash it on a page that opens
-  further down.
-- Don't make a mock sticky or floating; it sits in the flow beside its copy.
-- Don't add entrances beyond the step assembly: no parallax, count-ups or marquees.
-- Don't set headings in capitals, and don't use a handwritten or serif face.
-- Don't draw the old page as a real brand or a screenshot, or give it words of its own.
-- Don't use round dots or pills for marks: squares.
+- Don't add a second background effect, or a gradient on type.
+- Don't let content float or drift inside a card.
+- Don't put a small label over a heading, or number the sections.
+- Don't show numbers that nobody measured. Samples say that they are samples.
+- Don't use the demo shop's serif anywhere else.
+- Don't follow the visitor with a bar.

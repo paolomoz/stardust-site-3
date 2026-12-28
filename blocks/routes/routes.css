@@ -1,0 +1,950 @@
+/* stylelint-disable no-descending-specificity -- rules are grouped by the part they draw, not by weight */
+
+/* The stage holds the overlay at work (ov-*, with its board bd-*, bf-* and the usage panel sg-*)
+   or the diagram (dg-*). */
+.routes .diagram svg {
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+  overflow: visible;
+}
+
+.routes .dg {
+  transition: opacity 0.5s;
+}
+
+.routes .dg.off {
+  opacity: 0.16;
+}
+
+.routes .dg-swap {
+  animation: swap 9s calc(var(--i) * 1.4s) infinite;
+}
+
+.routes .dg-page {
+  animation: page 9s calc(var(--i) * 0.24s) infinite both;
+}
+
+.routes .dg-bit {
+  animation: bit 2.4s calc(var(--i) * 0.16s) ease-in-out infinite;
+}
+
+.routes .dg.gone {
+  opacity: 0;
+}
+
+.routes .route-lines {
+  display: grid;
+  margin-top: 52px;
+}
+
+.routes .route-line {
+  grid-area: 1/1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.3s,
+    transform 0.6s var(--ease-out),
+    visibility 0s 0.3s;
+}
+
+.routes .route-lines .on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.45s 0.1s,
+    transform 0.6s 0.1s var(--ease-out);
+}
+
+.routes .bd-sug button {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--color-morning);
+  background: var(--color-navy);
+  color: var(--color-white);
+  font: 500 13px/18px var(--font-sans);
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.routes .bd-sug button:hover {
+  background: var(--color-electric);
+  border-color: var(--color-electric);
+}
+
+.routes .bd {
+  scroll-margin-top: -72px;
+  position: relative;
+  height: min(860px, 96svh);
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--color-board);
+}
+
+.routes .bd-view {
+  position: absolute;
+  inset: 0;
+  background: var(--color-board)
+    radial-gradient(var(--color-dots) 1.1px, transparent 1.4px) 0 0/18px 18px;
+  touch-action: pan-y;
+  cursor: grab;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.routes .bd.drag .bd-view {
+  cursor: grabbing;
+}
+
+.routes .bd-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  width: 1px;
+  height: 1px;
+}
+
+.routes .bd-lines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-morning);
+  stroke-width: calc(1.6px * var(--iz));
+}
+
+.routes .bd-lines .on {
+  stroke: var(--color-gold);
+  stroke-width: calc(2.4px * var(--iz));
+}
+
+.routes .bf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1100px;
+  height: 780px;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.routes .bf-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 calc(1px * var(--iz)) var(--color-dots);
+}
+
+.routes .bf::before {
+  content: "";
+  position: absolute;
+  inset: calc(-6px * var(--iz));
+  border: calc(1px * var(--iz)) solid transparent;
+  border-radius: 0 calc(12px * var(--iz)) calc(12px * var(--iz));
+}
+
+.routes .bf.kid::before {
+  border-color: var(--color-morning);
+}
+
+.routes .bf.on::before {
+  border: calc(2px * var(--iz)) solid var(--color-gold);
+}
+
+.routes .bf-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 100%;
+  transform: translate(calc(-6px * var(--iz)), calc(-100% - 6px * var(--iz)))
+    scale(var(--iz));
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px 0 4px;
+  color: var(--color-navy);
+  font: 400 13px/28px var(--font-sans);
+  white-space: nowrap;
+  border-radius: 12px 10px 0 0;
+}
+
+.routes .bf-pill b {
+  font-weight: 600;
+}
+
+.routes .bf-pill small {
+  font-size: 12px;
+}
+
+.routes .bf-pill svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+}
+
+.routes .bf-pill i {
+  width: 17px;
+  height: 17px;
+  border-radius: 9px;
+  margin-left: 3px;
+  background: var(--color-white);
+  color: var(--color-navy);
+  font: 600 11px/17px var(--font-sans);
+  text-align: center;
+}
+
+.routes .kid .bf-pill {
+  background: var(--color-morning);
+  color: #fff;
+}
+
+.routes .bf.on .bf-pill {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.routes .bf.on .bf-pill i {
+  background: var(--color-navy);
+  color: var(--color-gold);
+}
+
+.routes .bf-hit {
+  position: absolute;
+  inset: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.routes .bf-hit:focus-visible {
+  outline: calc(3px * var(--iz)) solid var(--color-navy);
+  outline-offset: calc(8px * var(--iz));
+}
+
+.routes .bf .shop {
+  height: 100%;
+  overflow: hidden;
+  transition:
+    opacity 0.8s,
+    filter 0.8s;
+}
+
+.routes .bf.wait .shop {
+  opacity: 0;
+}
+
+.routes .bf-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+  background:
+    linear-gradient(var(--color-board), var(--color-board)) 48px 40px/200px 26px
+      no-repeat,
+    linear-gradient(var(--color-board), var(--color-board)) 48px 150px/440px
+      60px no-repeat,
+    linear-gradient(var(--color-board), var(--color-board)) 48px 226px/340px
+      60px no-repeat,
+    linear-gradient(var(--color-board), var(--color-board)) 560px 90px/492px
+      360px no-repeat,
+    linear-gradient(var(--color-board), var(--color-board)) 48px 500px/320px
+      230px no-repeat,
+    linear-gradient(var(--color-board), var(--color-board)) 390px 500px/320px
+      230px no-repeat,
+    linear-gradient(var(--color-board), var(--color-board)) 732px 500px/320px
+      230px no-repeat #fff;
+}
+
+.routes .wait .bf-page::after {
+  opacity: 1;
+  animation: pulse 1.1s ease-in-out infinite alternate;
+}
+
+.routes .bd-head {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(100% - 32px, 1232px);
+  translate: -50% 0;
+  height: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px 0 18px;
+  background: var(--color-navy);
+  border: 1px solid var(--color-morning);
+  border-radius: 14px;
+  color: var(--color-quiet);
+  font: 14px/1 var(--font-sans);
+}
+
+.routes .bd-head b {
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.routes .bd-head div {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.routes .bd-head button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+.routes .bd-head button:hover {
+  background: var(--color-electric);
+}
+
+.routes .bd-z {
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.routes .bd-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  width: min(100% - 24px, 560px);
+  display: grid;
+  gap: 9px;
+  color: var(--color-navy);
+}
+
+.routes .bd-say {
+  justify-self: center;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgb(232 235 241 / 94%);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.routes .bd-sug {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.routes .bd-sug [hidden] {
+  display: none;
+}
+
+.routes .stage {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+}
+
+.routes .stage::before {
+  content: "";
+  position: absolute;
+  inset: -28px calc(50% - 50vw);
+  z-index: -1;
+  background: radial-gradient(#26375a 1px, transparent 1.2px) 0 0/16px 16px;
+  mask: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+
+.routes .stage-panel {
+  grid-area: 1/1;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.985);
+  transition:
+    opacity 0.3s,
+    transform 0.7s var(--ease-out),
+    visibility 0s 0.3s;
+}
+
+.routes .stage-panel.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.5s 0.1s,
+    transform 0.7s 0.1s var(--ease-out);
+}
+
+.routes .diagram {
+  background: none;
+  mask: none;
+  padding: 0;
+  width: 100%;
+}
+
+.routes .ov {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 332px;
+  gap: 16px;
+}
+
+.routes .ov-page {
+  min-width: 0;
+  transition:
+    opacity 0.4s,
+    transform 0.7s var(--ease-out);
+}
+
+.routes .ov-shop > .sh-top {
+  border-radius: 10px 10px 0 0;
+}
+
+.routes .narrow .ov-shop {
+  width: min(400px, 100%);
+}
+
+.routes .ov-list {
+  contain: size;
+  transition:
+    opacity 0.4s,
+    transform 0.7s var(--ease-out);
+}
+
+.routes .ov-list .lv-close {
+  display: none;
+}
+
+.routes .ov-board {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+  border-radius: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.06);
+  transition:
+    opacity 0.4s,
+    transform 0.7s var(--ease-out),
+    visibility 0s 0.4s;
+}
+
+.routes .ov-board .bd-head {
+  top: 12px;
+  width: calc(100% - 24px);
+}
+
+.routes .ov-board .bd-dock {
+  bottom: 74px;
+}
+
+.routes .ov[data-mode="board"] .ov-page,
+.routes .ov[data-mode="board"] .ov-list {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+.routes .ov[data-mode="board"] .ov-board {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s 0.12s,
+    transform 0.7s 0.06s var(--ease-out);
+}
+
+.routes .ov-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  translate: -50% 0;
+  z-index: 34;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 48px;
+  padding: 0 6px 0 8px;
+  border-radius: 15px;
+  background: var(--color-navy);
+  border: 1px solid var(--color-morning);
+  color: var(--color-white);
+  box-shadow: var(--shadow-panel);
+
+  --mk: transparent;
+
+  font: 500 14px/1 var(--font-sans);
+  white-space: nowrap;
+}
+
+.routes .ov-bar .mark {
+  margin-right: 4px;
+}
+
+.routes .ov-bar button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--color-quiet);
+  font: inherit;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+}
+
+.routes .ov-bar button:hover {
+  color: var(--color-white);
+}
+
+.routes .ov-bar button[aria-pressed="true"],
+.routes .ov-bar button[aria-expanded="true"] {
+  background: var(--color-electric);
+  color: var(--color-white);
+}
+
+.routes .ov-bar button:disabled {
+  opacity: 0.4;
+}
+
+.routes .ov-bar svg:not(.mark) {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.routes .ov-bar .dirty::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--color-gold);
+}
+
+.routes .ov-count {
+  padding: 0 10px 0 8px;
+  color: var(--color-quiet);
+  font-weight: 400;
+  font-size: 13px;
+  min-width: 8.6em;
+  text-align: center;
+}
+
+.routes .ov-vers {
+  position: absolute;
+  left: 50%;
+  bottom: 70px;
+  translate: -50% 0;
+  z-index: 35;
+  width: min(330px, 100% - 20px);
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--color-navy);
+  border: 1px solid var(--color-morning);
+  color: var(--color-white);
+  box-shadow: var(--shadow-panel);
+  font: 13.5px/1.4 var(--font-sans);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.2s,
+    transform 0.4s var(--ease-out),
+    visibility 0s 0.2s;
+}
+
+.routes .ov-vers.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.2s,
+    transform 0.4s var(--ease-out);
+}
+
+.routes .ov-vers p {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px 8px;
+}
+
+.routes .ov-vers p b {
+  font-weight: 600;
+}
+
+.routes .ov-vers p span {
+  color: var(--color-quiet);
+}
+
+.routes .ov-vers ul {
+  display: grid;
+  gap: 4px;
+  max-height: 210px;
+  overflow: auto;
+}
+
+.routes .ov-vers li button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  text-align: left;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--color-white);
+  font: inherit;
+}
+
+.routes .ov-vers li b {
+  font-weight: 500;
+}
+
+.routes .ov-vers li span {
+  color: var(--color-quiet);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.routes .ov-vers li button:hover {
+  background: var(--color-area);
+}
+
+.routes .ov-vers li [aria-pressed="true"] {
+  background: var(--color-box);
+  box-shadow: inset 0 0 0 1px var(--color-gold);
+}
+
+.routes .ov-save {
+  width: 100%;
+  margin-top: 10px;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-gold);
+  color: var(--color-navy);
+  font: 600 14px/1 var(--font-sans);
+}
+
+.routes .ov-save:disabled {
+  background: var(--color-box);
+  color: var(--color-quiet);
+}
+
+.routes .ov-list .lv-list {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.routes .ov-list .lv-list:has(.open) .lv-card:not(.open) .lv-tune,
+.routes .ov-list .lv-list:not(:has(.open)) .lv-card:not(:first-child) .lv-tune {
+  display: none;
+}
+
+.routes .ov-sig {
+  flex: none;
+  margin-top: auto;
+  padding: 14px 16px;
+  border-top: 1px solid var(--color-morning);
+  display: grid;
+  gap: 10px;
+  background: var(--color-area);
+}
+
+.routes .sg-h {
+  display: flex;
+  justify-content: space-between;
+}
+
+.routes .sg-h b {
+  font-weight: 600;
+}
+
+.routes .sg-h span {
+  color: var(--color-quiet);
+}
+
+.routes .sg-n {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.routes .sg-n b {
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.routes .sg-n p {
+  max-width: 13em;
+  line-height: 1.35;
+}
+
+.routes .sg-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-morning);
+}
+
+.routes .sg-bar i {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--color-gold);
+}
+
+.routes .ov-sig label {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  align-items: start;
+  cursor: pointer;
+  color: var(--color-quiet);
+}
+
+.routes .ov-sig label b {
+  display: block;
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.routes .ov-sig input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--color-gold);
+}
+
+.routes .ov-sig .done {
+  cursor: default;
+}
+
+.routes .ov-sig .done b {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-quiet);
+}
+
+.routes .sg-go {
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-electric);
+  color: var(--color-white);
+  font: 600 13.5px/1 var(--font-sans);
+  transition: background 0.2s;
+}
+
+.routes .sg-go:hover:not(:disabled) {
+  background: var(--color-electric-hi);
+}
+
+.routes .sg-go:disabled {
+  background: var(--color-box);
+  color: var(--color-quiet);
+}
+
+.routes .sg-d {
+  color: var(--color-quiet);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.routes .ov-shop {
+  border-radius: 10px;
+  padding-bottom: 70px;
+  margin-inline: auto;
+  width: 100%;
+  min-height: 100%;
+  transition: width 0.7s var(--ease-out);
+
+  --hp: 28px;
+}
+
+.routes .ov-shop .sh-p {
+  min-height: 2.8em;
+}
+
+.routes .ov-shop .sh-hero {
+  min-height: 0;
+}
+
+.routes .ov-shop .sh-b {
+  margin-top: 36px;
+}
+
+.routes .ov-shop .sh-c img {
+  aspect-ratio: 16/9;
+}
+
+@media (width <= 640px) {
+  .routes .bd {
+    height: 680px;
+  }
+
+  .routes .bd-sug button {
+    font-size: 12.5px;
+    padding: 0 9px;
+  }
+
+  .routes .bd-head p {
+    font-size: 13px;
+  }
+
+  .routes .bd-z,
+  .routes .ov-bar .mark {
+    display: none;
+  }
+
+  .routes .ov-bar {
+    padding: 0 6px;
+  }
+
+  .routes .ov-bar button {
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 13px;
+  }
+
+  .routes .stage::before {
+    inset-inline: -16px;
+  }
+}
+
+@media (width <= 1100px) {
+  .routes .ov-shop .sh-b {
+    margin-top: 48px;
+  }
+
+  .routes .ov {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+}
+
+@media (width <= 860px) {
+  .routes .ov {
+    grid-template-columns: 1fr;
+  }
+
+  .routes .ov-list {
+    contain: none;
+    margin-bottom: 66px;
+  }
+
+  .routes .ov-list .lv-list {
+    max-height: 250px;
+  }
+
+  .routes .ov-shop {
+    padding-bottom: 0;
+  }
+
+  .routes .ov-page {
+    min-height: 0;
+  }
+
+  .routes .ov-count,
+  .routes .ov [data-t="phone"] {
+    display: none;
+  }
+
+  .routes .stage-panel:not(.on) {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+}
+
+@media (width >= 861px) {
+  .routes .ov-bar,
+  .routes .ov-vers {
+    transition:
+      left 0.6s var(--ease-out),
+      opacity 0.2s,
+      transform 0.4s var(--ease-out);
+  }
+
+  .routes .ov[data-mode="page"] :is(.ov-bar, .ov-vers) {
+    left: calc((100% - 348px) / 2);
+  }
+}
+
+@media (width >= 861px) and (width <= 1100px) {
+  .routes .ov[data-mode="page"] :is(.ov-bar, .ov-vers) {
+    left: calc((100% - 286px) / 2);
+  }
+}
+
+@keyframes swap {
+  0%,
+  78%,
+  100% {
+    opacity: 1;
+  }
+
+  84%,
+  94% {
+    opacity: 0;
+  }
+}
+
+@keyframes page {
+  0% {
+    opacity: 0;
+  }
+
+  6%,
+  88% {
+    opacity: 1;
+  }
+
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bit {
+  50% {
+    fill-opacity: 0.35;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.6;
+  }
+}

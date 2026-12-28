@@ -1,0 +1,85 @@
+/* the first section is the hero alone: no section padding, full width */
+main > .section.hero-container {
+  padding: 0;
+}
+
+main > .section > .hero-wrapper {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+.hero {
+  position: relative;
+  min-height: 900px;
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-gold);
+}
+
+.hero .hero-in {
+  position: relative;
+  width: min(100% - 32px, var(--max-width));
+  margin-inline: auto;
+  padding: clamp(116px, 15svh, 170px) var(--spacing-gutter) 0;
+  text-align: center;
+}
+
+.hero h1 {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  font-size: calc(clamp(42px, 6.6vw, 90px) * var(--fs, 1));
+  font-weight: 250;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.hero h1 em {
+  font-style: normal;
+}
+
+.hero [data-lp="lede"] {
+  max-width: 33em;
+  margin: 26px auto 30px;
+  color: #d5dcea;
+  font-size: calc(clamp(18px, 1.6vw, 22px) * var(--fs, 1));
+  line-height: 1.42;
+  text-wrap: balance;
+  transition:
+    margin-top 0.6s var(--ease-out),
+    font-size 0.5s var(--ease-out),
+    max-width 0.5s;
+}
+
+/* room for the prompt under the selected headline (scripts/page-live.js) */
+.hero.asking [data-lp="lede"] {
+  margin-top: 190px;
+}
+
+.hero .actions {
+  justify-content: center;
+}
+
+.hero .button.secondary {
+  background: rgb(18 27 46 / 72%);
+}
+
+@media (width >= 641px) {
+  .hero {
+    min-height: max(820px, 100svh);
+  }
+}
+
+@media (width >= 761px) {
+  .hero.asking [data-lp="lede"] {
+    margin-top: 170px;
+  }
+}

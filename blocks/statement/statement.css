@@ -1,0 +1,54 @@
+main > .section.statement-container {
+  padding-block: clamp(110px, 15vw, 200px);
+}
+
+.statement .statement-words {
+  width: min(8.7em, 100%);
+  font-size: calc(clamp(34px, 6vw, 88px) * var(--fs, 1));
+  font-weight: 300;
+  font-feature-settings: "ss05" 0;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+}
+
+.statement p {
+  text-wrap: balance;
+}
+
+/* the drawn sentence: an outline, like a picture of a sentence. The heavy outline sits behind the fill */
+.statement .drawn {
+  color: #fff;
+  font-weight: 300;
+  -webkit-text-stroke: 1.5px var(--color-morning);
+  paint-order: stroke fill;
+}
+
+.statement .works {
+  margin-top: 0.34em;
+}
+
+.statement .works .w {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.statement .works .c {
+  display: inline-block;
+  text-align: center;
+}
+
+/* the full stop is the gold tile */
+.statement .works i {
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.07em;
+  background: var(--color-gold);
+  transform-origin: 50% 100%;
+}
+
+@media (width >= 641px) {
+  .statement .drawn {
+    -webkit-text-stroke-width: 2px;
+  }
+}

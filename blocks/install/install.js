@@ -1,83 +1,51 @@
 /**
- * install — "Install it. Docs included.": a dark card with the copy-install action, a dark card
- * with a terminal session, and a quote.
- * Contract: design/components/install.json (rules and authoring rows: install.md).
+ * install — one tab for each way to install: its buttons under the heading, its terminal beside it.
+ *
+ * Authoring rows, one for each tab: name | buttons, one <p> each | terminal lines, one <p> each.
+ *   Terminal lines: <code> a command, plain text what comes back, <strong> a good result, <em> a
+ *   line to notice,
+ *   <strong><code> what you say to it. The first line is what "Copy install" copies; commands on
+ *   one line are split by <br>.
+ * The heading above the block is default content of the same section.
+ * Contract: design/components/install.json
  */
-import { el, slot, softBreaks } from '../../scripts/stardust.js';
-import { quoteCard } from '../quote/quote.js';
+import {
+  $, el, tabs,
+} from '../../scripts/dom.js';
+import copyInstall from '../../scripts/copy-install.js';
 
-export default async function decorate(block) {
-  const section = block.closest('.section');
-  if (section) {
-    section.classList.add('anchor-section', 'install-sec');
-    section.id = 'install';
-  }
-  const rows = [...block.children].map((r) => r.firstElementChild);
-  const h2 = softBreaks(block.querySelector('h2'));
-  const lede = rows[1]?.querySelector('p');
-  const [cta, readme] = [...(rows[2]?.querySelectorAll(':scope > p') || [])];
-  const quote = rows[3]?.querySelector('p');
-  const who = rows[4]?.querySelector('p');
-  const title = rows[5]?.querySelector('p');
-  const lines = [...(rows[6]?.querySelectorAll(':scope > p') || [])];
-
-  // the session: a prompt line shares its row with the command that follows it
-  const session = el('ul', 't-lines');
-  let row = null;
-  lines.forEach((p) => {
-    const isCmd = !!p.querySelector('code');
-    const isPrompt = !isCmd && /›\s*$/.test(p.textContent);
-    let cls = 't-out';
-    if (isCmd) cls = 't-cmd';
-    else if (isPrompt) cls = 't-prompt';
-    const cell = el('span', cls, p);
-    if (isCmd && row) {
-      row.append(' ', cell);
-      row = null;
-      return;
-    }
-    const li = el('li', null, cell);
-    session.append(li);
-    row = isPrompt ? li : null;
+export default function decorate(block) {
+  const seg = el('div', 'seg');
+  seg.setAttribute('role', 'tablist');
+  seg.setAttribute('aria-label', 'What to install');
+  const buttons = el('div', 'install-buttons');
+  const terms = el('div', 'install-terms');
+  [...block.children].forEach((row, i) => {
+    const [name, links, lines] = row.children;
+    const label = name.textContent.trim();
+    const tab = el('button', '', label);
+    tab.type = 'button';
+    tab.id = `install-tab-${i}`;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', `install-panel-${i}`);
+    seg.append(tab);
+    name.className = 'term-name';
+    lines.className = 'term-lines';
+    const term = el('div', 'term', name, lines);
+    term.id = `install-panel-${i}`;
+    term.setAttribute('role', 'tabpanel');
+    term.setAttribute('aria-labelledby', tab.id);
+    term.tabIndex = 0;
+    terms.append(term);
+    links.className = 'actions';
+    buttons.append(links);
+    copyInstall(links, term);
   });
-
-  const commands = lines.map((p) => p.textContent.trim()).filter((t) => t.startsWith('/plugin'));
-  const copy = cta?.querySelector('a');
-  if (copy) {
-    copy.setAttribute('role', 'button');
-    const txt = el('span', null, ...copy.childNodes);
-    copy.append(txt);
-    copy.addEventListener('click', async (e) => {
-      e.preventDefault();
-      if (txt.textContent !== 'Copied') {
-        const old = [...txt.childNodes];
-        txt.replaceChildren('Copied');
-        setTimeout(() => txt.replaceChildren(...old), 1600);
-      }
-      try { await navigator.clipboard.writeText(commands.join('\n')); } catch { /* ignore */ }
-    });
-  }
-
-  const card = (cls, ...parts) => el('li', null, el('div', `card-recommendation${cls}`, ...parts));
-  block.replaceChildren(el('div', 'blk', el(
-    'div',
-    'inner',
-    el(
-      'ul',
-      'list-recommendation',
-      card(
-        '',
-        el(
-          'div',
-          'card-recommendation__content',
-          slot(h2, 'heading-5 card-recommendation__title'),
-          slot(lede, 'card-recommendation__text'),
-          slot(cta, 'card-recommendation__cta'),
-        ),
-        slot(readme, 'card-recommendation__footer'),
-      ),
-      card(' card-recommendation--session', el('div', 'card-recommendation__content', slot(title, 'card-recommendation__eyebrow'), session)),
-    ),
-    quote ? quoteCard(quote, who) : null,
-  )));
+  block.replaceChildren(el('div', 'install-ways', seg, buttons), terms);
+  const section = block.closest('.section');
+  if (section && !$('#install')) section.id = 'install';
+  tabs(seg, (at) => [buttons, terms].forEach((set) => [...set.children].forEach((n, i) => {
+    n.classList.toggle('on', i === at);
+    n.inert = i !== at;
+  })))(0);
 }

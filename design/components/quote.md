@@ -1,6 +1,6 @@
 ---
 id: quote
-version: 0.1.0
+version: 1.0.0
 lifecycle: interim
 ---
 
@@ -10,11 +10,6 @@ lifecycle: interim
 
 ## 2. Rules and reasons
 
-A pull quote on a void card (figure > blockquote + figcaption), set in the headline type with its
-attribution at the bottom right. Authored after the steps of a chapter, it closes the chapter.
-The install block builds the same card for its own quote (`quoteCard`, exported by quote.js).
-Decode tier: template-slotted. Block Collection name and shape.
+Block Collection name and shape. Only words that were said in public, with their source.
 
-Authoring rows:
-  1. <p> the quote, with its quotation marks
-  2. <p> attribution
+Authoring rows: the comment at the top of `blocks/quote/quote.js`.

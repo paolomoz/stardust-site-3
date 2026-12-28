@@ -1,0 +1,57 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "compare",
+  "title": "Compare — a page before, and where it could go",
+  "anatomy": [
+    {
+      "part": "directions",
+      "selector": ".seg",
+      "description": "One button for each direction."
+    },
+    {
+      "part": "line",
+      "selector": ".compare-lines",
+      "description": "What the direction does, and a link to the page."
+    },
+    {
+      "part": "cut",
+      "selector": ".cut",
+      "description": "Before and after under one line that follows the pointer; a range input underneath for keys and touch."
+    }
+  ],
+  "properties": [
+    {
+      "name": "before",
+      "type": "image",
+      "part": "cut",
+      "description": "First row, third cell.",
+      "required": true
+    },
+    {
+      "name": "directions",
+      "type": "list",
+      "part": "directions",
+      "description": "One row for each direction.",
+      "required": true,
+      "of": [
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "line",
+          "type": "richtext"
+        },
+        {
+          "name": "picture",
+          "type": "image"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

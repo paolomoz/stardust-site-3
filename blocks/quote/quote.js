@@ -1,20 +1,18 @@
 /**
- * quote — a pull quote on a dark card that closes its chapter.
- * Contract: design/components/quote.json (rules and authoring rows: quote.md).
+ * quote — a sentence somebody said, and who.
+ *
+ * Authoring rows: 1. <p> the quote, with its quotation marks · 2. <p> who said it, and where
+ * Contract: design/components/quote.json
  */
-import { el } from '../../scripts/stardust.js';
+import { el } from '../../scripts/dom.js';
 
-/** The dark quote card (also used by the install block). */
-export function quoteCard(quote, who) {
-  return el(
+export default function decorate(block) {
+  const [said, by] = [...block.children].map((row) => row.firstElementChild);
+  if (!said) return;
+  block.replaceChildren(el(
     'figure',
-    'card-directory-sp card-directory-sp--wide',
-    el('blockquote', 'card-directory-sp__content', el('div', 'card-directory-sp__title', quote)),
-    el('figcaption', 'card-directory-sp__footer', el('span'), el('span', null, who)),
-  );
-}
-
-export default async function decorate(block) {
-  const [quote, who] = [...block.querySelectorAll('p')];
-  block.replaceChildren(quoteCard(quote, who));
+    '',
+    el('blockquote', '', ...said.childNodes),
+    by && el('figcaption', '', ...by.childNodes),
+  ));
 }

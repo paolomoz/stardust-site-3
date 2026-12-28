@@ -1,0 +1,70 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "bento",
+  "title": "Bento — cards that act their feature out",
+  "anatomy": [
+    {
+      "part": "card",
+      "selector": ".bc",
+      "description": "A white card with a hairline. The first is two columns wide, the last takes the row.",
+      "repeats": true
+    },
+    {
+      "part": "field",
+      "selector": ".sig",
+      "description": "A quiet field of tiles in the colour of the card, behind everything, never over the mock."
+    },
+    {
+      "part": "mock",
+      "selector": ".bc-art",
+      "description": "The feature at work, gently, while the card is on screen (art.js, acts.js)."
+    },
+    {
+      "part": "open",
+      "selector": ".bc-x",
+      "description": "The corner sign that the card opens; the whole card is the button (.bc-hit)."
+    },
+    {
+      "part": "dialog",
+      "selector": ".dlg",
+      "description": "The whole story on one screen: title, text, points, link, the mock and a picture.",
+      "repeats": true
+    }
+  ],
+  "properties": [
+    {
+      "name": "cards",
+      "type": "list",
+      "part": "card",
+      "description": "One row for each card.",
+      "required": true,
+      "of": [
+        {
+          "name": "mock",
+          "type": "select",
+          "options": [
+            "ask",
+            "tune",
+            "board",
+            "infuse",
+            "figma",
+            "save"
+          ]
+        },
+        {
+          "name": "words",
+          "type": "richtext"
+        },
+        {
+          "name": "picture",
+          "type": "image"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

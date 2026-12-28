@@ -1,0 +1,58 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "hero",
+  "title": "Hero — the night the page opens on",
+  "anatomy": [
+    {
+      "part": "sky",
+      "selector": ".hero-sky",
+      "description": "The signature shader over the whole block (scripts/signature.js); closes with a gold hairline."
+    },
+    {
+      "part": "title",
+      "selector": "h1",
+      "description": "The headline. The first part Stardust Live has selected."
+    },
+    {
+      "part": "lede",
+      "selector": "[data-lp=\"lede\"]",
+      "description": "What Stardust Live does, in two or three sentences."
+    },
+    {
+      "part": "actions",
+      "selector": ".actions",
+      "description": "The gold button and the quiet one."
+    }
+  ],
+  "properties": [
+    {
+      "name": "title",
+      "type": "richtext",
+      "part": "title",
+      "description": "h1; the word in <em> is the one that can carry the light.",
+      "required": true
+    },
+    {
+      "name": "lede",
+      "type": "text",
+      "part": "lede"
+    },
+    {
+      "name": "install",
+      "type": "link",
+      "part": "actions",
+      "description": "<strong><a> to /#install: copies the first commands of the install block."
+    },
+    {
+      "name": "source",
+      "type": "link",
+      "part": "actions",
+      "description": "<em><a> to the repository."
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

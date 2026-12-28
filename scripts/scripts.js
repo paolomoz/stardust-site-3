@@ -9,7 +9,6 @@ import {
   loadSection,
   loadSections,
   loadCSS,
-  buildBlock,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -38,7 +37,7 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
 }
 
 // Same-page links are authored against the site root ("/#install"): where the target is on this
-// page they jump in place (also on a preview path), and the hero story takes the jump at once.
+// page they jump in place, also on a preview path.
 document.addEventListener('click', (ev) => {
   if (ev.defaultPrevented || ev.button) return;
   if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
@@ -51,10 +50,12 @@ document.addEventListener('click', (ev) => {
   if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`);
 });
 
-// where the visitor was, for the first paint of a reload (head.html reads it: a reload below the
-// hero story must not open dark)
+// where the visitor was: a reload or a step back returns there once the sections are in
+const PLACE = `place:${window.location.pathname}`;
 window.addEventListener('pagehide', () => {
-  try { sessionStorage.setItem(`story-y:${window.location.pathname}`, String(Math.round(window.scrollY))); } catch (e) { /* do nothing */ }
+  try {
+    sessionStorage.setItem(PLACE, String(Math.round(window.scrollY)));
+  } catch (e) { /* do nothing */ }
 });
 
 /**
@@ -70,26 +71,40 @@ async function loadFonts() {
 }
 
 /**
- * Turns `/widgets/...` links into widget blocks.
+ * A paragraph that holds only a link in <strong> or <em> is a button: primary or secondary.
  * @param {Element} main The container element
  */
-function buildWidgetAutoBlocks(main) {
-  const widgetLinks = [...main.querySelectorAll('a[href*="/widgets/"]')];
-  widgetLinks.forEach((link) => {
-    if (link.closest('.widget')) return;
-    const newLink = link.cloneNode(true);
-    const widgetBlock = buildBlock('widget', { elems: [newLink] });
-    const p = link.closest('p');
-    if (
-      p
-      && p.querySelectorAll('a').length === 1
-      && p.querySelector('a') === link
-      && p.textContent.trim() === link.textContent.trim()
-    ) {
-      p.replaceWith(widgetBlock);
-    } else {
-      link.replaceWith(widgetBlock);
-    }
+function decorateButtons(main) {
+  main.querySelectorAll('p > strong:only-child > a:only-child, p > em:only-child > a:only-child').forEach((a) => {
+    const mark = a.parentElement;
+    const p = mark.parentElement;
+    if (p.textContent.trim() !== a.textContent.trim() || a.querySelector('code, picture')) return;
+    a.classList.add('button', mark.tagName === 'STRONG' ? 'primary' : 'secondary');
+    p.classList.add('button-wrapper');
+  });
+}
+
+/**
+ * Sections with the style dawn or dusk open with a band where the night turns into day, or the day
+ * into night. The band keeps its height from the start; the signature is painted into it later.
+ * @param {Element} main The container element
+ */
+function decorateSkies(main) {
+  main.querySelectorAll(':scope > .section:is(.dawn, .dusk)').forEach((section) => {
+    const sky = document.createElement('div');
+    sky.className = 'sky';
+    section.prepend(sky);
+  });
+}
+
+async function paintSkies(main) {
+  const skies = [...main.querySelectorAll('.section > .sky')];
+  if (!skies.length) return;
+  const { signature } = await import('./signature.js');
+  skies.forEach((sky) => {
+    const dawn = sky.parentElement.classList.contains('dawn');
+    const light = dawn ? { tone: 'dawn', seed: 1, max: 0.8 } : { tone: 'nightfall', seed: 3 };
+    sky.append(signature('dawn', { ...light, hears: sky }));
   });
 }
 
@@ -116,7 +131,6 @@ function buildAutoBlocks(main) {
         });
       });
     }
-    buildWidgetAutoBlocks(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
@@ -131,7 +145,9 @@ function buildAutoBlocks(main) {
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
+  decorateButtons(main);
   decorateSections(main);
+  decorateSkies(main);
   decorateBlocks(main);
 }
 
@@ -148,11 +164,6 @@ async function loadEager(doc) {
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
-  // html.story-on (head.html) keeps the first paint dark until the stage block has put the dark
-  // opening up; a page whose first section did not do that is the light page
-  const root = document.documentElement;
-  if (root.classList.contains('story-on') && !root.classList.contains('story-live')) root.classList.remove('story-on', 'story-wait');
-
   try {
     /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
     if (window.innerWidth >= 900 || sessionStorage.getItem('fonts-loaded')) {
@@ -177,17 +188,18 @@ async function loadLazy(doc) {
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
   if (hash && element) element.scrollIntoView();
   else {
-    // a reload or a step back in history returns to where the visitor was: the sections load one
-    // after the other, so the browser's own restoration stops wherever the page ended at the time
+    // the sections load one after the other, so the browser's own restoration stops wherever the
+    // page ended at the time
     try {
       const nav = performance.getEntriesByType('navigation')[0];
-      const y = Number(sessionStorage.getItem(`story-y:${window.location.pathname}`)) || 0;
+      const y = Number(sessionStorage.getItem(PLACE)) || 0;
       if (nav && nav.type !== 'navigate' && y > 0) window.scrollTo({ top: y, behavior: 'instant' });
     } catch (e) { /* do nothing */ }
   }
-  // the page is whole and stands where it will: the hero story may show itself (blocks/stage)
-  window.storySettled = true;
-  window.dispatchEvent(new Event('story:settled'));
+  // the page is whole: Stardust Live can take in the parts below the hero (scripts/page-live.js)
+  window.sectionsLoaded = true;
+  window.dispatchEvent(new Event('sections:loaded'));
+  if (main) paintSkies(main);
 
   loadFooter(doc.querySelector('body > footer'));
 

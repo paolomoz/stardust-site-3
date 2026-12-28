@@ -19,7 +19,7 @@
   <script nonce="aem" src="/scripts/scripts.js" type="module"></script>
   <script nonce="aem" type="module">
     window.addEventListener('load', () => {
-      // the missing path, shown like the hero's seed line (runtime value)
+      // the missing path, shown like a path in a terminal (runtime value)
       const path = document.querySelector('.error-path');
       if (path) path.textContent = window.location.pathname;
       // "Go back" only when the visitor came from this site
@@ -27,7 +27,7 @@
         const { origin, pathname } = new URL(document.referrer);
         if (origin === window.location.origin) {
           const back = document.createElement('a');
-          back.className = 'button button--small button--outline';
+          back.className = 'button secondary';
           back.href = pathname;
           back.textContent = 'Go back';
           document.querySelector('.error-cta').append(back);
@@ -43,28 +43,32 @@
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/styles.css">
   <style>
-    /* the light hero band, as tall as the window, with the home page's heading pattern */
-    main.error .content-header {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 100vh;
-      padding-bottom: var(--nav-underlap);
+    main.error .section {
+      display: grid;
+      align-content: center;
+      min-height: 80svh;
     }
 
-    main.error { margin-bottom: 86.4px; }
-
-    main.error .error-cta {
-      display: flex;
-      gap: 12px;
-      margin-top: 40px;
+    main.error h1 {
+      margin-left: -0.04em;
+      font-size: clamp(42px, 6.6vw, 90px);
+      font-weight: 250;
+      font-feature-settings: "ss05" 0;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
     }
 
-    main.error .button--outline {
-      background: none;
-      color: var(--color-fg);
-      border: 1px solid var(--color-fg);
-      font-weight: 400;
+    main.error p {
+      margin: 24px 0 30px;
+      color: var(--color-quiet);
+      font-size: clamp(18px, 1.6vw, 22px);
+      line-height: 1.42;
+    }
+
+    main.error code {
+      font: 0.85em var(--font-mono);
+      overflow-wrap: anywhere;
     }
   </style>
 </head>
@@ -72,16 +76,11 @@
 <body>
   <header></header>
   <main class="error">
-    <div class="content-header">
-      <div class="blk">
-        <div class="inner">
-          <div class="c-heading">
-            <div class="c-heading__top"><p class="c-sotd__subtitle"><strong>404</strong> <span class="error-path"></span></p></div>
-            <div class="c-heading__middle heading-1"><h1>Nothing here but stardust.</h1></div>
-            <div class="c-heading__bottom c-heading__offset"><div class="c-heading__short-desc is-wide"><p>This page isn't part of stardust.style, or it has moved.</p></div></div>
-            <div class="error-cta"><a class="button button--small" href="/">Back to the home page</a></div>
-          </div>
-        </div>
+    <div class="section night">
+      <div>
+        <h1>Nothing here but stardust.</h1>
+        <p>There is no page at <code class="error-path">this address</code>. It is not part of stardust.style, or it has moved.</p>
+        <div class="actions error-cta"><a class="button primary" href="/">Back to the home page</a></div>
       </div>
     </div>
   </main>
