@@ -326,6 +326,352 @@
   }
 }
 
+/* the handles (scripts/handles.js): on the frame, each where its property is */
+.lv-sel {
+  --fx: 10px;
+  --fy: 6px;
+}
+
+.lv-sel.flush {
+  --fx: 0px;
+  --fy: 0px;
+}
+
+.lv-grips,
+.lv-zone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lv-zone {
+  border: 0 solid rgb(231 165 45 / 26%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.lv-zone.gap {
+  top: 100%;
+  bottom: auto;
+  background: repeating-linear-gradient(-45deg, rgb(231 165 45 / 42%) 0 1px, transparent 1px 6px);
+}
+
+.lv-grips:has(:is(.sides, .ends):is(:hover, :focus-visible, .on)) .pad,
+.lv-grips:has(.lv-grip.gap:is(:hover, :focus-visible, .on)) .lv-zone.gap {
+  opacity: 1;
+}
+
+.lv-grip {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.lv-grip::before {
+  content: "";
+  width: 18px;
+  height: 3px;
+  background: var(--color-gold);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.lv-grip:is(:hover, .on)::before {
+  transform: scale(1.35);
+}
+
+.lv-grip:focus-visible:not(.on) {
+  outline: 2px solid var(--color-electric-hi);
+  outline-offset: 0;
+}
+
+.lv-grip:is(.at-n, .at-s, .at-below) {
+  left: calc(50% - 14px);
+  cursor: ns-resize;
+}
+
+.lv-grip.at-n {
+  top: calc(-1 * var(--fy) - 7px);
+}
+
+.lv-grip.at-s {
+  bottom: calc(-1 * var(--fy) - 7px);
+}
+
+.lv-grip.at-below {
+  top: calc(100% + max(var(--fy) + 8px, var(--gap, 0px) / 2 - 7px));
+}
+
+.lv-grip.at-below::before {
+  width: 30px;
+  background: linear-gradient(90deg, var(--color-gold) 12px, transparent 12px 18px, var(--color-gold) 18px);
+}
+
+.lv-grip:is(.at-e, .at-w) {
+  top: calc(50% - 14px);
+  width: 14px;
+  height: 28px;
+  cursor: ew-resize;
+}
+
+.lv-grip:is(.at-e, .at-w)::before {
+  width: 3px;
+  height: 18px;
+}
+
+.lv-grip.at-e {
+  right: calc(-1 * var(--fx) - 6.5px);
+}
+
+.lv-grip.at-w {
+  left: calc(-1 * var(--fx) - 6.5px);
+}
+
+/* the corners are drawn with the frame */
+.lv-grip.size {
+  width: 17px;
+  height: 17px;
+}
+
+.lv-grip.size::before {
+  width: 7px;
+  height: 7px;
+}
+
+.lv-grip.size:is(.at-nw, .at-ne) {
+  top: calc(-1 * var(--fy) - 8px);
+}
+
+.lv-grip.size:is(.at-sw, .at-se) {
+  bottom: calc(-1 * var(--fy) - 8px);
+}
+
+.lv-grip.size:is(.at-nw, .at-sw) {
+  left: calc(-1 * var(--fx) - 8px);
+}
+
+.lv-grip.size:is(.at-ne, .at-se) {
+  right: calc(-1 * var(--fx) - 8px);
+}
+
+.lv-grip:is(.at-nw, .at-se) {
+  cursor: nwse-resize;
+}
+
+.lv-grip:is(.at-ne, .at-sw) {
+  cursor: nesw-resize;
+}
+
+.lv-grip.round {
+  top: calc(-1 * var(--fy) + 5px);
+  right: calc(-1 * var(--fx) + 5px);
+  width: 16px;
+  height: 16px;
+  cursor: nesw-resize;
+}
+
+.lv-grip.round::before {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 50%;
+  background: none;
+}
+
+.lv-tag {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 3px);
+  left: 50%;
+  padding: 0 7px;
+  background: var(--color-gold);
+  color: var(--color-navy);
+  font: 600 12px/20px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lv-grip:is(.at-e, .at-ne, .at-se, .at-in) .lv-tag {
+  top: calc(50% - 10px);
+  left: calc(100% + 5px);
+  transform: none;
+}
+
+.lv-grip:is(.at-w, .at-nw, .at-sw) .lv-tag {
+  top: calc(50% - 10px);
+  right: calc(100% + 5px);
+  left: auto;
+  transform: none;
+}
+
+.lv-grips:not(.busy) .lv-grip:is(:hover, :focus-visible) .lv-tag,
+.lv-grip.on .lv-tag {
+  visibility: visible;
+}
+
+/* the colours: two tiles on the lower edge */
+.lv-paints {
+  position: absolute;
+  right: calc(12px - var(--fx));
+  bottom: calc(-1 * var(--fy) - 9px);
+  display: flex;
+  gap: 4px;
+}
+
+.lv-paint {
+  --c: transparent;
+
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1.5px solid var(--color-gold);
+  background: var(--color-navy);
+  pointer-events: auto;
+}
+
+.lv-paint.ink::before {
+  content: "A";
+  color: var(--c);
+  font: 700 12px/15px var(--font-sans);
+}
+
+.lv-sel:has(.lv-head:not(.on-night)) .lv-paint {
+  background: #fff;
+}
+
+.lv-paint.fill::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--c);
+}
+
+.lv-paint.fill.none::before,
+.lv-pick .none {
+  background: linear-gradient(135deg, transparent 45%, var(--color-brick) 45% 55%, transparent 55%);
+  box-shadow: inset 0 0 0 1px var(--color-morning);
+}
+
+.lv-paint:is(:hover, [aria-expanded="true"]) {
+  outline: 1.5px solid var(--color-gold);
+}
+
+.lv-pick {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + var(--fy) + 14px);
+  right: calc(-1 * var(--fx));
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 4px 0 11px;
+  border-radius: 3px;
+  background: var(--color-navy);
+  box-shadow: 0 6px 18px -8px rgb(18 27 46 / 45%);
+  color: var(--color-white);
+  font: 13px/1 var(--font-sans);
+  pointer-events: auto;
+}
+
+.lv-sel:has(.on-night) .lv-pick {
+  background: #fff;
+  color: var(--color-navy);
+}
+
+.lv-pick[hidden] {
+  display: none;
+}
+
+.lv-pick b {
+  margin-right: 10px;
+  font-weight: 600;
+}
+
+.lv-pick button,
+.lv-pick label {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  box-shadow: inset 0 0 0 1px rgb(90 114 154 / 45%);
+}
+
+.lv-pick button:is(:hover, [aria-pressed="true"]) {
+  position: relative;
+  outline: 2px solid var(--color-gold);
+  outline-offset: -1px;
+}
+
+.lv-pick label {
+  position: relative;
+  margin-left: 6px;
+  background: conic-gradient(#d07168, #e7a52d, #7d9a7c, #2a57b3, #8a5fb0, #d07168);
+  overflow: hidden;
+}
+
+.lv-pick label:focus-within {
+  outline: 2px solid var(--color-gold);
+}
+
+.lv-pick input {
+  position: absolute;
+  inset: -4px;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+}
+
+.lv-pick output {
+  width: 80px;
+  padding: 0 7px 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width <= 760px) {
+  .lv-pick output {
+    display: none;
+  }
+}
+
+/* a finger scrolls the page: no handles to drag there, the colours stay */
+@media (pointer: coarse) {
+  .lv-grip {
+    display: none;
+  }
+
+  .lv-paints {
+    bottom: calc(-1 * var(--fy) - 14px);
+    gap: 6px;
+  }
+
+  .lv-paint {
+    width: 28px;
+    height: 28px;
+  }
+
+  .lv-pick {
+    top: calc(100% + var(--fy) + 20px);
+    height: 40px;
+  }
+
+  .lv-pick button,
+  .lv-pick label {
+    width: 24px;
+    height: 32px;
+  }
+}
+
 .lv-ask {
   display: flex;
   align-items: center;

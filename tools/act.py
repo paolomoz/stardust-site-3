@@ -76,8 +76,43 @@ async def hero(x):
     await p.keyboard.press('Enter')
     await w(1700)
     x.ok('free request', await x.css('h1', 'color'), lambda v: v != 'rgb(245, 245, 245)')
+    if x.w > 760:
+        await p.click('.lv-reset')
+        await w(800)
+
+        async def drag(s, dx, dy):
+            b = await p.locator(s).bounding_box()
+            a = (b['x'] + b['width'] / 2, b['y'] + b['height'] / 2)
+            await p.mouse.move(*a)
+            await p.mouse.down()
+            await p.mouse.move(a[0] + dx, a[1] + dy, steps=6)
+            await p.mouse.up()
+            await w(700)
+        for n, s, d, k, want in (
+                ('padding', '.lv-grip.at-e', (24, 0), 'padding-left', '24px'),
+                ('padding above and below', '.lv-grip.at-s', (0, 20), 'padding-top', '10px'),
+                ('radius', '.lv-grip.round', (-24, 0), 'border-top-left-radius', '12px'),
+                ('size', '.lv-grip.size.at-se', (-60, 0), 'font-size', lambda v: float(v[:-2]) < 88)):
+            await drag(s, *d)
+            x.ok(f'handle: {n}', await x.css('h1', k), want)
+        top = "document.querySelector('.hero [data-lp=lede]').getBoundingClientRect().top - document.querySelector('.hero h1').getBoundingClientRect().bottom"
+        was = await p.evaluate(top)
+        await drag('.lv-grip.at-below', 0, -20)
+        x.ok('handle: margin', round(await p.evaluate(top) - was), -20)
+        await p.focus('.lv-grip.round')
+        await p.keyboard.press('Shift+ArrowUp')
+        await p.keyboard.press('ArrowUp')
+        await w(700)
+        x.ok('handle: keys', await x.css('h1', 'border-top-left-radius'), '23px')
+        await x.snap('handles')
+    for k, c, want in (('fill', 'electric', 'rgb(30, 72, 157)'), ('ink', 'gold', 'rgb(231, 165, 45)')):
+        await p.click(f'.lv-paint.{k}')
+        await p.click(f'.lv-pick [aria-label={c}]')
+        await w(800)
+        x.ok(f'picker: {k}', await x.css('h1', 'background-color' if k == 'fill' else 'color'), want)
     await p.click('.lv-reset')
     await w(800)
+    x.ok('nothing left on the title', await p.get_attribute('.hero h1', 'style'), lambda v: not v)
     x.ok('put back', await x.css('h1 em', 'color'), 'rgb(245, 245, 245)')
     x.ok('panel gone', await x.css('.float', 'visibility'), 'hidden')
     was = p.url

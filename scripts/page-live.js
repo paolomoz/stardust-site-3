@@ -4,6 +4,7 @@
 import {
   $, $$, el,
 } from './dom.js';
+import handles from './handles.js';
 import live, { loadLiveStyles, panelHtml } from './live.js';
 
 const heading = (path, weight, more) => ({
@@ -88,6 +89,7 @@ export default async function pageLive(hero) {
     parts,
     panel,
     bar: true,
+    handles,
     onchange: (n) => { if (!n) panel.classList.remove('open'); },
   });
   $('.lv-reset', panel).onclick = () => page.reset();

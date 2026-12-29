@@ -57,6 +57,7 @@ export default function live(root, cfg) {
     return el && nested ? mine(el) : el;
   };
   let cur = null;
+  let grips = null;
   let n = 0;
   let editing = null;
   let chase = 0;
@@ -95,6 +96,7 @@ export default function live(root, cfg) {
       const left = Math.max(8 - x, Math.min(-10, o.width - 8 - x - w));
       head.style.left = `${left.toFixed(1)}px`;
       head.style.setProperty('--h', `${r.height.toFixed(1)}px`);
+      if (grips && cur) grips();
     } else if (tab) {
       const w = Math.min(380, o.width - 16);
       under.style.width = `${w}px`;
@@ -135,7 +137,7 @@ export default function live(root, cfg) {
         };
         targets(p, s).forEach((t) => {
           Object.entries(s.css || {}).forEach(([k, v]) => set(t, k, v));
-          (s.tune || []).forEach((u) => set(t, u.prop, fmt(u.val, u.unit)));
+          (s.tune || []).forEach((u) => set(t, u.prop, u.put ? u.put(u.val) : fmt(u.val, u.unit)));
         });
       });
     }
@@ -243,6 +245,37 @@ export default function live(root, cfg) {
       still ? 0 : 850,
     );
   };
+  /* a change made on the page itself (handles.js). The same handle again goes on with its step */
+  const hand = (p, step, done) => {
+    let s = p.steps[p.steps.length - 1];
+    if (s !== step) {
+      if (s && s.say === step.say) {
+        const { note, lines } = s;
+        Object.assign(s, step, { css: { ...s.css, ...step.css }, note });
+        if (lines && step.lines) {
+          s.lines = lines.map(([k, from, to]) => {
+            const same = step.lines.find((l) => l[0] === k);
+            return [k, from, same ? same[2] : to];
+          });
+        }
+      } else {
+        s = step;
+        p.steps.push(s);
+      }
+    }
+    show(p);
+    if (done) {
+      card(p);
+      pillNow();
+      panel.classList.add('open');
+    }
+    return s;
+  };
+  if (cfg.handles) {
+    grips = cfg.handles({
+      sel, root, now: () => cur, hand,
+    });
+  }
   const refuse = (box, text) => {
     let t = $('.lv-no', box);
     if (!t) {
