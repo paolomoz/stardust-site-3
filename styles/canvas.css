@@ -13,10 +13,10 @@
 .cv-view {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  background: radial-gradient(var(--color-dots) 1px, transparent 1.4px) 0 0 / 20px 20px var(--color-board);
-  cursor: grab;
-  touch-action: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: radial-gradient(var(--color-dots) 1px, transparent 1.4px) 0 0 / 20px 20px local var(--color-board);
+  touch-action: manipulation;
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -25,8 +25,9 @@
   opacity: 1;
 }
 
-.cv.drags .cv-view {
-  cursor: grabbing;
+/* as large as what lies on it: this is what scrolls */
+.cv-ground {
+  position: relative;
 }
 
 .cv-world {
@@ -42,6 +43,10 @@
   left: 0;
   top: 0;
   transition: transform 0.6s var(--ease-out);
+}
+
+.cv.at-once .cv-frame {
+  transition: none;
 }
 
 .cv-page {
@@ -73,7 +78,6 @@
   padding: 0;
   border: 0;
   background: none;
-  cursor: inherit;
 }
 
 .cv-hit:focus-visible {
@@ -440,6 +444,10 @@
 }
 
 /* back into the page: the frame lands, the board goes */
+.cv.leaves .cv-view {
+  overflow: hidden;
+}
+
 .cv.leaves :is(.cv-bar, .cv-dock) {
   opacity: 0;
   transition-delay: 0s;
@@ -471,13 +479,8 @@
   }
 
   .cv-back span,
-  .cv-zoom button:not(.cv-fit),
   .cv-zoom output {
     display: none;
-  }
-
-  .cv-zoom .cv-fit {
-    border: 0;
   }
 
   .cv-dock {

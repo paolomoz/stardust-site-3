@@ -425,6 +425,22 @@ async def canvas(x):
     x.ok('three grounds', await p.evaluate("new Set([...document.querySelectorAll('.cv-page .bento-container')].map((n)=>getComputedStyle(n).backgroundColor)).size"), 4)
     x.ok('the page waits', await p.evaluate(look), '')
     await x.snap('directions')
+    # a plain scroll area: the browser moves the board both ways, at once and by as much as the wheel says
+    at = "(()=>{const v=document.querySelector('.cv-view'),r=document.querySelector('.cv-frame').getBoundingClientRect();return [v.scrollLeft,v.scrollTop,Math.round(r.left),Math.round(r.top)]})()"
+    x.ok('it scrolls both ways', await p.evaluate("(()=>{const v=document.querySelector('.cv-view');return getComputedStyle(v).overflow==='auto'&&v.scrollWidth>v.clientWidth&&v.scrollHeight>v.clientHeight})()"), lambda v: v or not wide)
+    await p.evaluate("document.querySelector('.cv-view').scrollTo({left:0,top:0,behavior:'instant'})")
+    await w(200)
+    was = await p.evaluate(at)
+    if wide:
+        await p.mouse.move(x.w / 2, 400)
+        await p.mouse.wheel(60, 40)
+        await w(400)
+        x.ok('the wheel scrolls it', [b - a for a, b in zip(was, await p.evaluate(at))], [60, 40, -60, -40])
+        await p.click('.cv-frame:nth-child(2) .cv-hit')
+        await p.keyboard.press('ArrowRight')
+        await w(500)
+        x.ok('the arrow keys scroll it', (await p.evaluate(at))[0], lambda v: v > 60)
+    x.ok('the page below stays', await p.evaluate("getComputedStyle(document.documentElement).overflow"), 'hidden')
     await ask('the same but dark')
     x.ok('a branch', (await p.evaluate(frames), await p.evaluate("document.querySelector('.cv-frame.on small').textContent")), (5, 'from 1'))
     await ask('bake a cake')
