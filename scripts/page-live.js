@@ -107,13 +107,13 @@ export default async function pageLive(hero) {
   const page = live(document.body, {
     parts,
     panel,
-    dock: true,
+    tab: true,
     onchange: (n) => { if (!n) panel.classList.remove('open'); },
   });
   $('.lv-reset', panel).onclick = () => page.reset();
   if (window.scrollY < window.innerHeight) {
     page.select('h1', true);
-    typeOnce($('.lv-dock input'), parts.h1.asks[0].say);
+    typeOnce($('.lv-head input'), parts.h1.asks[0].say);
   }
 
   /* the chapters below, as soon as they are there */

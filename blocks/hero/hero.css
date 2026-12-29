@@ -48,7 +48,7 @@ main > .section > .hero-wrapper {
 
 .hero [data-lp="lede"] {
   max-width: 33em;
-  margin: 26px auto 30px;
+  margin: 48px auto 32px; /* above it, room for its name and prompt */
   color: #d5dcea;
   font-size: calc(clamp(18px, 1.6vw, 22px) * var(--fs, 1));
   line-height: 1.42;
@@ -69,5 +69,12 @@ main > .section > .hero-wrapper {
 @media (width >= 641px) {
   .hero {
     min-height: max(820px, 100svh);
+  }
+}
+
+/* on a phone its suggestions hang below it, over the same gap */
+@media (width <= 760px) {
+  .hero [data-lp="lede"] {
+    margin-bottom: 52px;
   }
 }

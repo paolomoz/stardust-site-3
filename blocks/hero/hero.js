@@ -1,8 +1,8 @@
 /**
  * hero — the night the page opens on: a headline, a lede and the ways in, over the signature
  * shader.
- * Its headline is the first part Stardust Live has selected. The prompt has its place at the foot
- * of the screen, over the light, so the words never move for it.
+ * Its headline is the first part Stardust Live has selected. The prompt goes on from
+ * its name tag, on the edge of the frame, so the words never move for it.
  *
  * Authoring (one cell): <h1> with the gold-able word in <em>, <p> lede, <p><strong><a> primary,
  * <p><em><a> secondary.

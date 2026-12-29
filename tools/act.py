@@ -58,12 +58,14 @@ class Page:
 async def hero(x):
     p, w = x.p, x.p.wait_for_timeout
     x.ok('h1 selected', await p.evaluate("!!document.querySelector('body > .lv-layer .lv-sel:not([hidden])')"), True)
-    await p.click('.lv-dock .lv-sug button:has-text("carry the light")')
+    await p.click('.lv-head input')
+    await w(700)
+    await p.click('.lv-head .lv-sug button:has-text("carry the light")')
     await w(1700)
     x.ok('Live is gold', await x.css('h1 em', 'color'), 'rgb(231, 165, 45)')
     x.ok('panel open', await x.css('.float', 'visibility'), 'visible')
     await x.snap('gold')
-    await p.fill('.lv-dock input', 'make it thinner and red')
+    await p.fill('.lv-head input', 'make it thinner and red')
     await p.keyboard.press('Enter')
     await w(1700)
     x.ok('free request', await x.css('h1', 'color'), lambda v: v != 'rgb(245, 245, 245)')
