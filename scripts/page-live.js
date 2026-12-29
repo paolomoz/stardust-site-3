@@ -1,11 +1,16 @@
-/* Stardust Live runs on this very page: the headline is selected when it opens, and any heading and
-   the statement can be changed. The cards are not a part to change: a click opens them. What was
+/* Stardust Live runs on this very page. The title and the text under it can be changed at once, and
+   the title is selected when the page opens. The switch in the header makes every part of the page
+   one to change (page-parts.js): texts, buttons, cards, the grid around them, sections. What was
    changed is listed in a small panel with one way back. */
 import {
   $, $$, el,
 } from './dom.js';
 import handles from './handles.js';
 import live, { loadLiveStyles, panelHtml } from './live.js';
+import readPart from './ask-blocks.js';
+import {
+  LIST, describe, isNight, parentOf, partAt,
+} from './page-parts.js';
 
 const heading = (path, weight, more) => ({
   name: 'Heading',
@@ -72,17 +77,42 @@ const PARTS = {
   say: { ...heading('', 300), name: 'Statement', edit: false },
 };
 
+/* the switch in the header: a tile that moves, as in the shader */
+const switcher = (flip) => {
+  const b = el('button', 'edit-switch');
+  b.type = 'button';
+  b.setAttribute('role', 'switch');
+  b.setAttribute('aria-checked', 'false');
+  b.innerHTML = '<span>Edit page</span><i aria-hidden="true"></i>';
+  b.onclick = () => flip();
+  /* wide: beside the buttons; narrow: under the chapters, behind the menu */
+  const narrow = window.matchMedia('(width <= 860px)');
+  const lay = () => {
+    const to = narrow.matches ? $('.header nav') : $('.header .tools');
+    if (!to) return false;
+    if (narrow.matches) to.append(b);
+    else to.prepend(b);
+    return true;
+  };
+  narrow.addEventListener('change', lay);
+  if (!lay()) {
+    const wait = new MutationObserver(() => lay() && wait.disconnect());
+    wait.observe($('header'), { childList: true, subtree: true });
+  }
+  return b;
+};
+
 export default async function pageLive(hero) {
   await loadLiveStyles();
   const h1 = $('h1', hero);
   const parts = { ...PARTS, h1: heading('Hero', 250, carry(h1)) };
-  const reach = (scope) => $$('[data-lp]', scope).forEach((n) => {
-    if (!n.closest('[data-live]')) n.tabIndex = 0;
-  });
-  reach(hero);
+  const open = ['h1', 'lede'];
+  let editing = false;
+  const isOpen = (n) => open.includes(n.dataset.lp) && !n.closest('[data-live]');
+  $$('[data-lp]', hero).forEach((n) => { n.tabIndex = 0; });
   const panel = el('aside', 'lv-panel float');
   panel.setAttribute('aria-label', 'Changes on this page');
-  panel.innerHTML = panelHtml('Changes on this page', 'Select a part of the page.', '<button type="button" class="lv-reset">Put it all back</button>');
+  panel.innerHTML = panelHtml('Changes on this page', 'Select any part of the page: a title, a card, the grid around it. Links and tabs wait until you switch editing off.', '<button type="button" class="lv-reset">Put it all back</button>');
   document.body.append(panel);
   document.body.classList.add('editable');
   const page = live(document.body, {
@@ -90,21 +120,62 @@ export default async function pageLive(hero) {
     panel,
     bar: true,
     handles,
-    onchange: (n) => { if (!n) panel.classList.remove('open'); },
+    part: describe,
+    can: (n) => editing || isOpen(n),
+    find: (t) => {
+      if (editing) return partAt(t);
+      const n = t.closest?.('[data-lp]');
+      return n && isOpen(n) ? n : null;
+    },
+    up: (n) => (editing ? parentOf(n) : null),
+    read: readPart,
+    night: isNight,
+    top: () => (editing ? $('header').offsetHeight : 0),
+    onchange: (n) => { if (!n && !editing) panel.classList.remove('open'); },
   });
   $('.lv-reset', panel).onclick = () => page.reset();
+  $('header', panel).onclick = (e) => {
+    if (!e.target.closest('.lv-close')) panel.classList.toggle('unfold');
+  };
   if (window.scrollY < window.innerHeight) page.select('h1', true);
 
-  /* the chapters below, as soon as they are there */
-  const rest = () => {
-    $$('main > .section:is(.dawn, .chapter, .split) > .default-content-wrapper h2').forEach((h) => {
-      const name = h.textContent.trim();
-      parts[h.id] = heading(name, 250);
-      h.dataset.lp = h.id;
-    });
-    reach($('main'));
-    page.adopt();
+  /* the whole page: a click selects and nothing else happens. What the blocks do with the pointer
+     waits */
+  const reached = [];
+  const button = switcher(() => {
+    editing = !editing;
+    button.setAttribute('aria-checked', editing);
+    document.body.classList.toggle('editing', editing);
+    $('.header.open .menu')?.click();
+    if (editing) {
+      $$(LIST).forEach((n) => {
+        if (n.tabIndex >= 0 || partAt(n) !== n) return;
+        n.tabIndex = 0;
+        reached.push(n);
+      });
+      panel.classList.add('open');
+    } else {
+      reached.splice(0).forEach((n) => n.removeAttribute('tabindex'));
+      const now = page.now();
+      if (now && !isOpen(now)) page.drop();
+      if (!page.count()) panel.classList.remove('open');
+    }
+  });
+  const hold = (e) => {
+    const t = e.target;
+    if (!editing || !t.closest || page.writing()?.contains(t)) return;
+    const n = partAt(t);
+    /* a second click on a tab or an arrow, once it is selected, does what it does */
+    const again = n && n === page.now() && n.matches('.seg button, .arrows button');
+    if (again) return;
+    e.stopPropagation();
+    if (e.type === 'click') {
+      e.preventDefault();
+      if (n && !(n === page.now() && e.detail > 1)) page.pick(n, e.pointerType === 'touch');
+    }
+    if (e.type === 'dblclick') page.rewrite(e);
   };
-  if (window.sectionsLoaded) rest();
-  else window.addEventListener('sections:loaded', rest, { once: true });
+  ['click', 'dblclick', 'pointerdown', 'pointerenter', 'mouseenter', 'dragstart'].forEach((k) => {
+    $$('main, footer').forEach((n) => n.addEventListener(k, hold, true));
+  });
 }

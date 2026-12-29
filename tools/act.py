@@ -1,5 +1,5 @@
 """act.py <url> [width...]: act out the EDS page and assert what changed: hero, overlay, board, cards, dialogs, seeds,
-compare, steps, install, menu, anchors. Each part runs in its own page, a few at a time."""
+compare, steps, install, menu, anchors, edit mode. Each part runs in its own page, a few at a time."""
 import asyncio
 import io
 import sys
@@ -110,6 +110,8 @@ async def hero(x):
         await p.click(f'.lv-pick [aria-label={c}]')
         await w(800)
         x.ok(f'picker: {k}', await x.css('h1', 'background-color' if k == 'fill' else 'color'), want)
+    if x.w <= 760:
+        await p.click('.float header b')
     await p.click('.lv-reset')
     await w(800)
     x.ok('nothing left on the title', await p.get_attribute('.hero h1', 'style'), lambda v: not v)
@@ -281,7 +283,87 @@ async def rest(x):
     await w(1800)
     x.ok('anchor', await p.evaluate("Math.round(document.getElementById('redesign').getBoundingClientRect().top)"), lambda v: abs(v) < 40)
     await x.open('?x=1#migrate')
+    await w(1200)
     x.ok('deep link', await p.evaluate("Math.round(document.getElementById('migrate').getBoundingClientRect().top)"), lambda v: abs(v) < 60)
+
+
+async def edit(x):
+    """The switch in the header: off, only the title and the lede can change; on, every element."""
+    p, w = x.p, x.p.wait_for_timeout
+    wide = x.w > 860
+    name = "document.querySelector('body > .lv-layer .lv-sel:not([hidden]) .lv-head .lv-pill')?.textContent.trim() ?? ''"
+    cols = "getComputedStyle(document.querySelector('.bento')).gridTemplateColumns.split(' ').length"
+    touch = (lambda s: p.click(s)) if x.w > 700 else (lambda s: p.tap(s))
+
+    async def switch():
+        if not wide:
+            await touch('.header .menu')
+            await w(300)
+        await touch('.edit-switch')
+        await w(500)
+
+    async def at(s, up=170):
+        await p.evaluate("([s,u])=>scrollTo({top:document.querySelector(s).getBoundingClientRect().top+scrollY-u,behavior:'instant'})", [s, up])
+        await w(600)
+
+    async def ask(t):
+        await p.fill('.lv-head input', t)
+        await p.keyboard.press('Enter')
+        await w(1300)
+
+    x.ok('parts at load', await p.evaluate("[...document.querySelectorAll('main [data-lp]')].filter((e)=>!e.closest('.ov, .statement')).map((e)=>e.dataset.lp).join()"), lambda v: v.split(',')[1:] == ['lede'] and v.count(',') == 1)
+    before = await p.evaluate("document.querySelector('main').getBoundingClientRect().height")
+    await switch()
+    x.ok('switch on', await p.get_attribute('.edit-switch', 'aria-checked'), 'true')
+    x.ok('the page keeps its height', await p.evaluate("document.querySelector('main').getBoundingClientRect().height"), before)
+    await at('.bento')
+    await touch('.bento .bc h3')
+    await w(500)
+    x.ok('card title', await p.evaluate(name), lambda v: 'Heading' in v)
+    x.ok('no dialog while editing', await p.evaluate("!!document.querySelector('dialog[open]')"), False)
+    await ask('make it bolder')
+    await w(900)
+    x.ok('card title bolder', float(await x.css('.bento .bc h3', 'font-weight')), lambda v: v > 300)
+    await touch('.lv-up')
+    await w(400)
+    await touch('.lv-up')
+    await w(500)
+    x.ok('the grid', await p.evaluate(name), lambda v: 'Cards' in v)
+    was = await p.evaluate(cols)
+    await ask('put them in two columns')
+    x.ok('two columns', await p.evaluate(cols), 2)
+    x.ok('no card spills', await p.evaluate("[...document.querySelectorAll('.bento .bc')].every((c)=>c.getBoundingClientRect().right<=innerWidth)"), True)
+    await x.snap('two-columns')
+    await ask('make the gap 40px')
+    x.ok('gap', await x.css('.bento', 'column-gap'), '40px')
+    await ask('make the last card gold')
+    x.ok('one card', await x.css('.bento .bc:last-of-type', 'background-color'), 'rgb(231, 165, 45)')
+    await ask('nine columns please')
+    x.ok('says what it cannot do', bool(await x.txt('body > .lv-layer .lv-no')), True)
+    await touch('.lv-cols button:first-child')
+    await w(800)
+    x.ok('stepper', await p.evaluate(cols), 1)
+    if wide:
+        await p.keyboard.press('Escape')
+        for s, n in (('.hero .button.primary', 'Button'), ('.routes .seg button:nth-child(2)', 'Button'), ('.ov', 'Demo'), ('.skills .skill:nth-child(2)', 'Card'), ('.cut', 'Comparison'), ('.term.on', 'Terminal'), ('.footer li a', 'Link')):
+            await at(s, 300)
+            url = p.url
+            b = await p.locator(s).first.bounding_box()
+            await p.mouse.click(b['x'] + b['width'] / 2, b['y'] + min(b['height'] / 2, 40))
+            await w(400)
+            x.ok(f'selects {s}', (await p.evaluate(name), p.url == url), lambda v, n=n: n in v[0] and v[1])
+        x.ok('tab waits', await p.evaluate("document.querySelectorAll('.routes .seg button')[1].getAttribute('aria-pressed') || document.querySelectorAll('.routes .seg button')[1].getAttribute('aria-selected')"), lambda v: v != 'true')
+    await switch()
+    x.ok('changes stay', await p.evaluate(cols), 1)
+    x.ok('a card opens again', await p.evaluate("(()=>{document.querySelector('.bc-hit').click();return !!document.querySelector('dialog[open]')})()"), True)
+    await p.keyboard.press('Escape')
+    await w(600)
+    if not await p.evaluate("document.querySelector('.lv-reset').checkVisibility()"):
+        await touch('.float header b')
+        await w(300)
+    await touch('.lv-reset')
+    await w(900)
+    x.ok('all back', (await p.evaluate(cols), await p.evaluate("[...document.querySelectorAll('.bento, .bento > .bc, .bento h3')].filter((e)=>e.getAttribute('style')).length")), (was, 0))
 
 
 async def main():
@@ -303,7 +385,7 @@ async def main():
                     BAD.append(f'{w} {fn.__name__} errors')
                     print('ERR ', w, fn.__name__, x.err[:4], flush=True)
                 await c.close()
-        await asyncio.gather(*[one(f, w) for w in WIDTHS for f in (hero, overlay, dialogs, rest)])
+        await asyncio.gather(*[one(f, w) for w in WIDTHS for f in (hero, overlay, dialogs, rest, edit)])
         await b.close()
         print('all good' if not BAD else f'{len(BAD)} bad: {BAD}')
 

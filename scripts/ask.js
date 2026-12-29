@@ -89,10 +89,13 @@ const lum = (c) => {
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
-const ratio = (a, b) => {
+export const ratio = (a, b) => {
   const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
   return (x + 0.05) / (y + 0.05);
 };
+/* nothing for a colour that is not there */
+export const hexOf = (c) => (rgb(c)[3] === 0 ? '' : hex(c));
+export const inkOn = (c) => (ratio('#F5F5F5', c) > ratio('#121B2E', c) ? '#F5F5F5' : '#121B2E');
 const ground = (el) => {
   const ink = getComputedStyle(el).color;
   for (let e = el; e; e = e.parentElement) {
@@ -104,6 +107,14 @@ const ground = (el) => {
     }
   }
   return lum(ink) > 0.4 ? '#121B2E' : '#F5F5F5';
+};
+
+/* a named colour as a fill; beside an element, as a line on its ground */
+const PALE = ['gold', 'yellow', 'orange', 'pink', 'beige', 'white'];
+export const shade = (hue, el) => {
+  const [pale, deep] = HUE[hue];
+  const light = el ? lum(ground(el)) < 0.3 : PALE.includes(hue);
+  return (light ? pale || deep : deep || pale);
 };
 
 const SIZE_UP = /\b(big|bigger|biggest|large|larger|largest|huge|giant|enormous|louder|loud|increase|enlarge)\b/i;

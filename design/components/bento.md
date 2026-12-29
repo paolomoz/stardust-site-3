@@ -14,4 +14,7 @@ The mock is chosen by the first cell: ask, tune, board, infuse, figma, save. The
 or drift; only what the feature itself moves is allowed to move, and the field behind it stays subtle. A dialog fits one
 screen without scrolling, at every size the check covers (tools/act.py).
 
+The columns, the gap and the cards can be changed on the page in edit mode. A card therefore answers to its own width
+(`@container card`), not to the window: in a narrow one the mock is drawn smaller, it does not break.
+
 Authoring rows: the comment at the top of `blocks/bento/bento.js`.

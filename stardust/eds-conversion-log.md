@@ -29,6 +29,8 @@ Section heads are default content. The section styles are `night`, `dawn`, `chap
 5. **Fonts:** Stardust Sans and Stardust Mono, renamed subsets as the OFL asks (`fonts/LICENSES.txt`), with Arial fallbacks matched at four weights.
 6. **The way in is the Chrome extension.** Its store page does not exist yet, so "Add to Chrome" is authored to `#soon` (hero and `install`): the button looks final and goes nowhere. Running your own server is a link to the README.
 7. **`<picture>` has no box** (`display: contents`, `styles.css`). A block that clips, fades or places a `<picture>` gives it one first, as `compare` does; without it all four pictures showed and the last one won. `tools/act.py` compares what is on screen there.
+8. **At load only the title and the lede can be changed; "Edit page" in the header opens the rest.** `page-parts.js` names each element (first matching rule wins), `ask-blocks.js` reads requests for cards, grids, sections and pictures, `handles.js` has the gutters, the column stepper and the card corners. While it is on, links, tabs and cards only select; a second click on a selected tab or arrow acts. Changes stay when it goes off, and a reload clears them. The header and the dialogs cannot be edited, and an interactive mock is one part.
+9. **A grid takes only as many columns as its cards can be read at** (250px a card, 140px on phones and in the footer). A request for more says so.
 
 ## Checks, on the preview
 

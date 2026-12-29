@@ -53,16 +53,19 @@ export default function live(root, cfg) {
   const mine = (el) => (el && (el.closest('[data-live]') || document.body) === root ? el : null);
   const nested = root.hasAttribute('data-live') || root === document.body;
   const find = (t) => {
+    if (cfg.find) return cfg.find(t);
     const el = t.closest && t.closest('[data-lp]');
     return el && nested ? mine(el) : el;
   };
   let cur = null;
   let grips = null;
+  let made = 0;
   let n = 0;
   let editing = null;
   let chase = 0;
-  /* what each part's changes have set, so that one part can be taken back alone */
-  const marks = new WeakMap();
+  /* what the changes have set, so that it can be taken back */
+  const marks = new Map();
+  let clock = 0;
   /* the parts of the page: every [data-lp] the list knows. Sections that load later are adopted
      later */
   const adopt = (scope = root) => {
@@ -81,6 +84,19 @@ export default function live(root, cfg) {
       });
   };
   adopt();
+  /* the part an element is; any element can become one when it is first selected (cfg.part) */
+  const partOf = (el, own) => {
+    const p = parts[el.dataset.lp] || cfg.part?.(el);
+    if (!own || !p || p.els) return p;
+    made += 1;
+    const k = `part-${made}`;
+    el.dataset.lp = k;
+    el.classList.add('lv-part');
+    parts[k] = {
+      ...p, k, els: [el], steps: [],
+    };
+    return parts[k];
+  };
   const place = (box, el, tab) => {
     const r = el.getBoundingClientRect();
     const o = root.getBoundingClientRect();
@@ -96,6 +112,14 @@ export default function live(root, cfg) {
       const left = Math.max(8 - x, Math.min(-10, o.width - 8 - x - w));
       head.style.left = `${left.toFixed(1)}px`;
       head.style.setProperty('--h', `${r.height.toFixed(1)}px`);
+      /* the bar of a part that is taller than the view stays in the view */
+      const top = cfg.top?.() || 0;
+      const tall = r.height > 420;
+      const inside = (tall && r.top < top + 50) || (y < 60 && !!cfg.top);
+      box.classList.toggle('tall', tall);
+      box.classList.toggle('inside', inside);
+      const stick = inside ? Math.max(0, Math.min(r.height - 90, top - r.top)) : 0;
+      box.style.setProperty('--stick', `${stick.toFixed(1)}px`);
       if (grips && cur) grips();
     } else if (tab) {
       const w = Math.min(380, o.width - 16);
@@ -118,29 +142,33 @@ export default function live(root, cfg) {
     f();
   };
   const targets = (p, s) => (s && s.on ? p.els.flatMap((e) => $$(s.on, e)) : p.els);
+  /* all changes again, in the order they were made; hide leaves out those of one part */
   const show = (p, hide) => {
-    p.els.forEach((e) => {
-      [e, ...$$('*', e)].forEach((x) => {
-        const m = marks.get(x);
-        if (!m || !m[p.k]) return;
-        m[p.k].forEach((k) => x.style.removeProperty(k));
-        m[p.k] = null;
-      });
+    marks.forEach((props, x) => props.forEach((k) => x.style.removeProperty(k)));
+    marks.clear();
+    const set = (t, k, v) => {
+      t.style.setProperty(k, v);
+      if (!marks.has(t)) marks.set(t, new Set());
+      marks.get(t).add(k);
+    };
+    const all = Object.values(parts)
+      .filter((q) => !hide || q !== p)
+      .flatMap((q) => q.steps.map((s) => [q, s]));
+    all.forEach(([, s]) => {
+      if (!s.t) {
+        clock += 1;
+        s.t = clock;
+      }
     });
-    if (!hide) {
-      p.steps.forEach((s) => {
-        const set = (t, k, v) => {
-          t.style.setProperty(k, v);
-          const m = marks.get(t) || {};
-          m[p.k] = [...(m[p.k] || []), k];
-          marks.set(t, m);
-        };
-        targets(p, s).forEach((t) => {
-          Object.entries(s.css || {}).forEach(([k, v]) => set(t, k, v));
-          (s.tune || []).forEach((u) => set(t, u.prop, u.put ? u.put(u.val) : fmt(u.val, u.unit)));
-        });
+    all.sort((a, b) => a[1].t - b[1].t).forEach(([q, s]) => {
+      (s.els || targets(q, s)).forEach((t) => {
+        Object.entries(s.css || {}).forEach(([k, v]) => set(t, k, v));
+        (s.tune || []).forEach((u) => set(t, u.prop, u.put ? u.put(u.val) : fmt(u.val, u.unit)));
       });
-    }
+      (s.more || []).forEach((m) => m.els.forEach((t) => {
+        Object.entries(m.css).forEach(([k, v]) => set(t, k, v));
+      }));
+    });
     follow();
     if (cfg.onchange) cfg.onchange(count());
   };
@@ -213,8 +241,18 @@ export default function live(root, cfg) {
     const { p } = cur;
     $('.lv-pill', sel).innerHTML = pill(p, p.num);
     if (!head) return;
+    const up = cfg.up?.(cur.el);
+    if (up) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lv-up';
+      b.textContent = partOf(up).name;
+      b.setAttribute('aria-label', `Select the ${b.textContent.toLowerCase()} around it`);
+      b.onclick = () => select(up);
+      $('.lv-pill b', sel).before(b);
+    }
     /* the first suggestion that is not on yet */
-    const next = p.asks.find((a) => !p.steps.some((s) => s.say === a.say));
+    const next = p.asks.find((a) => !p.steps.some((s) => s.say === a.say || s.said === a.say));
     $('input', under).placeholder = next ? next.say : 'Ask for a change';
     $('.lv-take', under).hidden = !next;
   };
@@ -241,6 +279,19 @@ export default function live(root, cfg) {
         show(p);
         card(p);
         if (cfg.onrun) cfg.onrun(p, a);
+        /* it may have moved out of the view */
+        if (cfg.top && cur && cur.p === p) {
+          const { top, bottom } = cur.el.getBoundingClientRect();
+          if (bottom > 0 && (top > window.innerHeight * 0.7 || bottom < cfg.top() + 80)) {
+            window.scrollBy({ top: top - cfg.top() - 70, behavior: still ? 'instant' : 'smooth' });
+          }
+        }
+        /* it is hidden: go to what is around it */
+        if (cfg.up && cur && cur.p === p && !cur.el.getClientRects().length) {
+          const up = cfg.up(cur.el);
+          if (up) select(up, true);
+          else drop();
+        }
       },
       still ? 0 : 850,
     );
@@ -250,12 +301,19 @@ export default function live(root, cfg) {
     let s = p.steps[p.steps.length - 1];
     if (s !== step) {
       if (s && s.say === step.say) {
-        const { note, lines } = s;
-        Object.assign(s, step, { css: { ...s.css, ...step.css }, note });
+        const {
+          note, lines, t, more,
+        } = s;
+        Object.assign(s, step, { css: { ...s.css, ...step.css }, note, t });
+        /* what an earlier colour did to the words holds until the new one says otherwise */
+        const same = (a, b) => a.els[0] === b.els[0]
+          && Object.keys(a.css)[0] === Object.keys(b.css)[0];
+        const kept = (more || []).filter((m) => !(step.more || []).some((m2) => same(m, m2)));
+        s.more = [...kept, ...(step.more || [])];
         if (lines && step.lines) {
           s.lines = lines.map(([k, from, to]) => {
-            const same = step.lines.find((l) => l[0] === k);
-            return [k, from, same ? same[2] : to];
+            const line = step.lines.find((l) => l[0] === k);
+            return [k, from, line ? line[2] : to];
           });
         }
       } else {
@@ -289,6 +347,11 @@ export default function live(root, cfg) {
   /* a text answers plain requests first (smaller, thinner, red…); a block goes to its own
      suggestions */
   const typed = (p, el, v) => {
+    if (p.auto) return cfg.read(p, el, v) || { no: NOTE };
+    const a = known(p, el, v);
+    return (a.no && cfg.read?.(p, el, v)) || a;
+  };
+  const known = (p, el, v) => {
     const near = closest(v, p.asks);
     const exact = near >= 0 && p.asks[near].say.toLowerCase() === v.toLowerCase();
     const text = (p.icon || 'text') === 'text';
@@ -330,8 +393,10 @@ export default function live(root, cfg) {
     });
     $('.lv-send', under).before(b);
   };
+  const watch = new ResizeObserver(() => cur && place(sel, cur.el, true));
   const select = (el, quiet) => {
-    const p = parts[el.dataset.lp];
+    if (cfg.can && !cfg.can(el)) return;
+    const p = partOf(el, true);
     if (editing) keep(true);
     cur = { el, p };
     sel.hidden = false;
@@ -345,7 +410,7 @@ export default function live(root, cfg) {
       : `${prompt(ask)}<div class="lv-sug">${p.asks.map((a, i) => `<button type="button" data-i="${i}">${esc(a.say)}</button>`).join('')}</div>`;
     if (head) takes();
     pillNow();
-    if (head) head.classList.toggle('on-night', !!el.closest('.hero,.night,.dusk'));
+    if (head) head.classList.toggle('on-night', cfg.night ? cfg.night(el) : !!el.closest('.hero,.night,.dusk'));
     $$('.lv-sug button', under).forEach((b) => {
       b.onclick = () => run(p, +b.dataset.i);
     });
@@ -363,6 +428,8 @@ export default function live(root, cfg) {
         run(p, a, v);
       }
     };
+    watch.disconnect();
+    watch.observe(el);
     place(sel, el, true);
     if (cfg.onselect) cfg.onselect(p);
     follow();
@@ -383,7 +450,8 @@ export default function live(root, cfg) {
       el.innerHTML = was;
       return;
     }
-    if (el.innerHTML === was) return;
+    const words = el.innerHTML;
+    if (words === was) return;
     const text = new DOMParser().parseFromString(was, 'text/html').body.textContent;
     p.steps.push({
       say: 'You changed the words',
@@ -393,7 +461,7 @@ export default function live(root, cfg) {
       lines: [['Words', text.slice(0, 26), now.slice(0, 40)]],
       redo: () => {
         const w = el.innerHTML;
-        el.textContent = now;
+        el.innerHTML = words;
         return () => {
           el.innerHTML = w;
         };
@@ -406,9 +474,9 @@ export default function live(root, cfg) {
     pillNow();
     show(p);
   };
-  root.addEventListener('dblclick', (e) => {
+  const rewrite = (e) => {
     const el = find(e.target);
-    if (!el || !parts[el.dataset.lp] || !parts[el.dataset.lp].edit) return;
+    if (!el || !partOf(el)?.edit) return;
     e.preventDefault();
     select(el, true);
     editing = { el, was: el.innerHTML, p: parts[el.dataset.lp] };
@@ -421,7 +489,8 @@ export default function live(root, cfg) {
     g.removeAllRanges();
     g.addRange(r);
     follow();
-  });
+  };
+  root.addEventListener('dblclick', rewrite);
   root.addEventListener('keydown', (e) => {
     if (editing) {
       if (e.key === 'Enter') {
@@ -439,8 +508,7 @@ export default function live(root, cfg) {
       if (b.tabIndex >= 0) b.focus();
     } else if (
       (e.key === 'Enter' || e.key === ' ')
-      && e.target.matches('[data-lp]')
-      && find(e.target)
+      && (cfg.find ? find(e.target) === e.target : e.target.matches('[data-lp]') && find(e.target))
     ) {
       e.preventDefault();
       select(e.target);
@@ -456,10 +524,11 @@ export default function live(root, cfg) {
       hov.hidden = true;
       return;
     }
-    const p = parts[el.dataset.lp];
+    const p = partOf(el);
     if (!p) return;
     hov.hidden = false;
-    $('.lv-pill', hov).innerHTML = pill(p, p.num);
+    const up = cfg.up?.(el);
+    $('.lv-pill', hov).innerHTML = pill(up ? { ...p, path: partOf(up).name } : p, p.num);
     place(hov, el);
   });
   root.addEventListener('pointerleave', () => {
@@ -501,8 +570,19 @@ export default function live(root, cfg) {
     show(p);
     card(p);
   };
+  if (cfg.top) {
+    window.addEventListener('scroll', () => {
+      hov.hidden = true;
+      if (cur) place(sel, cur.el, true);
+    }, { passive: true });
+  }
   const api = {
     start,
+    pick: (el, q) => select(el, q),
+    rewrite,
+    drop,
+    now: () => cur?.el,
+    writing: () => editing?.el,
     apply: (k, i) => run(parts[k], i),
     has: (k, i) => parts[k].steps.some((s) => s.say === parts[k].asks[i].say),
     select: (k, q) => select(parts[k].els[0], q),

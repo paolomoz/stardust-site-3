@@ -17,6 +17,7 @@
   min-height: 560px;
   padding: 26px;
   isolation: isolate;
+  container: card / inline-size;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -103,6 +104,7 @@
   margin-top: auto;
   padding-top: 34px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
 }
 
@@ -654,6 +656,61 @@
 
   .bento .dlg-art .a-word {
     font-size: calc(var(--s) * 0.78);
+  }
+}
+
+/* the columns can change on the page (edit mode): in a narrow card the mock is laid out at the
+   width it needs and drawn smaller */
+@container card (width < 560px) {
+  .bento .a-sel {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    top: 66px;
+    height: 132px;
+  }
+
+  .bento .a-say {
+    left: 10px;
+    width: auto;
+    right: 60px;
+    top: 212px;
+  }
+
+  .bento .a-save {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .bento .a-git {
+    margin-top: 0;
+  }
+}
+
+@container card (width < 280px) {
+  .bento .bc h3 {
+    font-size: 21px;
+    max-width: none;
+    padding-right: 40px;
+  }
+
+  .bento .bc-art {
+    zoom: 0.72;
+  }
+}
+
+@container card (width < 180px) {
+  .bento .bc h3 {
+    font-size: 17px;
+    padding: 38px 0 0;
+  }
+
+  .bento .bc-art {
+    zoom: 0.42;
+  }
+
+  .bento .a-word {
+    font-size: calc(var(--s) * 0.8);
   }
 }
 

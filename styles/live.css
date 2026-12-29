@@ -200,6 +200,77 @@
   display: none;
 }
 
+.lv-head .lv-up {
+  height: 100%;
+  margin: 0;
+  padding: 0 7px 0 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font: 400 13px/1 var(--font-sans);
+}
+
+.lv-head .lv-up::after {
+  content: "›";
+  margin-left: 6px;
+}
+
+.lv-head .lv-up:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* a tall part has its tiles on the upper edge; where there is no room above it, the bar goes inside
+   and stays in view */
+.lv-sel.tall .lv-paints {
+  top: calc(-1 * var(--fy) - 9px);
+  right: calc(30px - var(--fx));
+  bottom: auto;
+}
+
+.lv-sel.tall .lv-cols {
+  right: calc(-1 * var(--fx));
+  bottom: calc(100% + var(--fy) + 7px);
+  left: auto;
+}
+
+.lv-sel.tall .lv-pick {
+  top: 16px;
+}
+
+.lv-sel.inside .lv-head {
+  top: calc(var(--stick, 0px) + 12px);
+  bottom: auto;
+  margin-left: 22px;
+}
+
+.lv-sel.inside .lv-paints {
+  top: calc(var(--stick, 0px) + 19px);
+  right: 14px;
+  bottom: auto;
+}
+
+.lv-sel.inside .lv-cols {
+  inset: calc(var(--stick, 0px) + 12px) 72px auto auto;
+}
+
+.lv-sel.inside .lv-pick {
+  top: calc(var(--stick, 0px) + 50px);
+  right: 12px;
+}
+
+/* no room beside the bar: the columns go over it, or under it when it is inside */
+@media (width <= 640px) {
+  .lv-sel.tall .lv-cols {
+    bottom: calc(100% + var(--fy) + 43px);
+  }
+
+  .lv-sel.inside .lv-cols {
+    inset: calc(var(--stick, 0px) + 48px) auto auto 22px;
+  }
+}
+
 .lv-head .lv-pill:not(:has(i))::before {
   content: "";
   width: 7px;
@@ -434,29 +505,29 @@
 }
 
 /* the corners are drawn with the frame */
-.lv-grip.size {
+.lv-grip.corner {
   width: 17px;
   height: 17px;
 }
 
-.lv-grip.size::before {
+.lv-grip.corner::before {
   width: 7px;
   height: 7px;
 }
 
-.lv-grip.size:is(.at-nw, .at-ne) {
+.lv-grip.corner:is(.at-nw, .at-ne) {
   top: calc(-1 * var(--fy) - 8px);
 }
 
-.lv-grip.size:is(.at-sw, .at-se) {
+.lv-grip.corner:is(.at-sw, .at-se) {
   bottom: calc(-1 * var(--fy) - 8px);
 }
 
-.lv-grip.size:is(.at-nw, .at-sw) {
+.lv-grip.corner:is(.at-nw, .at-sw) {
   left: calc(-1 * var(--fx) - 8px);
 }
 
-.lv-grip.size:is(.at-ne, .at-se) {
+.lv-grip.corner:is(.at-ne, .at-se) {
   right: calc(-1 * var(--fx) - 8px);
 }
 
@@ -516,6 +587,95 @@
 .lv-grips:not(.busy) .lv-grip:is(:hover, :focus-visible) .lv-tag,
 .lv-grip.on .lv-tag {
   visibility: visible;
+}
+
+/* the gutters of a grid */
+.lv-gutters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lv-band {
+  position: absolute;
+  background: repeating-linear-gradient(-45deg, rgb(231 165 45 / 42%) 0 1px, transparent 1px 6px);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.lv-grips:has(.gutter:is(:hover, :focus-visible, .on)) .lv-band {
+  opacity: 1;
+}
+
+.lv-grip.gutter {
+  width: 20px;
+  height: 34px;
+  margin: -17px 0 0 -10px;
+  cursor: ew-resize;
+}
+
+.lv-grip.gutter::before {
+  width: 4px;
+  height: 26px;
+}
+
+.lv-grip.gutter.at-gy {
+  width: 34px;
+  height: 20px;
+  margin: -10px 0 0 -17px;
+  cursor: ns-resize;
+}
+
+.lv-grip.gutter.at-gy::before {
+  width: 26px;
+  height: 4px;
+}
+
+.lv-cols {
+  position: absolute;
+  bottom: calc(-1 * var(--fy) - 16px);
+  left: calc(12px - var(--fx));
+  display: flex;
+  align-items: stretch;
+  height: 32px;
+  border-radius: 3px;
+  background: var(--color-navy);
+  color: var(--color-white);
+  font: 600 13px/32px var(--font-sans);
+  pointer-events: auto;
+}
+
+.lv-sel:has(.on-night) .lv-cols {
+  background: #fff;
+  color: var(--color-navy);
+}
+
+.lv-cols button {
+  width: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 18px/1 var(--font-sans);
+}
+
+.lv-cols button:disabled {
+  opacity: 0.35;
+}
+
+.lv-cols button:not(:disabled):hover {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.lv-cols output {
+  min-width: 78px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.lv-grips [hidden] {
+  display: none;
 }
 
 /* the colours: two tiles on the lower edge */
@@ -669,6 +829,100 @@
   .lv-pick label {
     width: 24px;
     height: 32px;
+  }
+}
+
+/* the whole page can be edited: the switch, and what waits meanwhile */
+.edit-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  margin-right: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-white);
+  font: 450 15.5px/1 var(--font-sans);
+}
+
+.edit-switch i {
+  width: 34px;
+  height: 18px;
+  padding: 3px;
+  border: 1px solid var(--color-morning);
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+
+.edit-switch i::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: var(--color-gold);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.edit-switch:hover i {
+  border-color: var(--color-gold);
+}
+
+.edit-switch[aria-checked="true"] i {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+}
+
+.edit-switch[aria-checked="true"] i::before {
+  background: var(--color-navy);
+  transform: translateX(16px);
+}
+
+.header nav .edit-switch {
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-top: 1px solid var(--color-box);
+  font-size: 17px;
+}
+
+/* the switch stays at hand */
+.editing header.header-wrapper {
+  position: fixed;
+  background: var(--color-navy);
+}
+
+.editing :is(.bc-hit, .skill-hit, .seed-hit) {
+  pointer-events: none;
+}
+
+.editing :is(main, footer) :is(a, button, .bc, .skill, .seed) {
+  cursor: default;
+}
+
+.editing .bento .bc:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.editing .skills .skill:hover img {
+  transform: none;
+}
+
+.float:not(.has) .lv-reset {
+  display: none;
+}
+
+/* on a phone the list is one line until it is touched */
+@media (width <= 760px) {
+  .float header {
+    cursor: pointer;
+  }
+
+  .float:not(.unfold) > :not(header) {
+    display: none;
   }
 }
 
@@ -871,6 +1125,7 @@ body:not(.lv-hand) [data-lp] {
 
 .lv-reset {
   align-self: start;
+  flex: none;
   height: 32px;
   margin: 0 12px 12px;
   padding: 0 12px;
