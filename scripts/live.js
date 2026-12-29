@@ -40,6 +40,25 @@ export default function live(root, cfg) {
   const hov = $('.lv-hov', layer);
   const sel = $('.lv-sel', layer);
   const under = $('.lv-under', layer);
+  /* cfg.dock: the prompt has one place, at the foot of the screen, and only the frame goes from
+     part to part. It leaves when the selected part is off the screen. */
+  let dock = null;
+  let seen = null;
+  if (cfg.dock) {
+    dock = document.createElement('div');
+    dock.className = 'lv-dock away';
+    dock.inert = true;
+    dock.setAttribute('role', 'group');
+    dock.setAttribute('aria-label', 'Ask for a change');
+    dock.innerHTML = '<span class="lv-pill"></span>';
+    dock.append(under);
+    root.append(dock);
+    seen = new IntersectionObserver((all) => {
+      const { isIntersecting: on } = all[all.length - 1];
+      dock.classList.toggle('away', !on);
+      dock.inert = !on;
+    });
+  }
   const mine = (el) => (el && (el.closest('[data-live]') || document.body) === root ? el : null);
   const nested = root.hasAttribute('data-live') || root === document.body;
   const find = (t) => {
@@ -80,7 +99,7 @@ export default function live(root, cfg) {
     box.style.height = `${r.height.toFixed(1)}px`;
     box.classList.toggle('below', y < 30);
     box.classList.toggle('flush', x < 10);
-    if (tab) {
+    if (tab && !dock) {
       const w = Math.min(380, o.width - 16);
       under.style.width = `${w}px`;
       const cx = cfg.center ? (r.width - w) / 2 : 0;
@@ -192,7 +211,10 @@ export default function live(root, cfg) {
     if (c) c.textContent = count() || '';
   };
   const pillNow = () => {
-    if (cur) $('.lv-pill', sel).innerHTML = pill(cur.p, cur.p.num);
+    if (!cur) return;
+    [sel, dock].forEach((n0) => {
+      if (n0) $('.lv-pill', n0).innerHTML = pill(cur.p, cur.p.num);
+    });
   };
   const run = (p, i, said) => {
     const a = typeof i === 'object' ? i : p.asks[i];
@@ -280,12 +302,21 @@ export default function live(root, cfg) {
       }
     };
     place(sel, el, true);
+    if (seen) {
+      seen.disconnect();
+      seen.observe(el);
+    }
     if (cfg.onselect) cfg.onselect(p);
     follow();
     if (!quiet) $('input', f).focus({ preventScroll: true });
   };
   const drop = () => {
     cur = null;
+    if (seen) {
+      seen.disconnect();
+      dock.classList.add('away');
+      dock.inert = true;
+    }
     if (cfg.onselect) cfg.onselect(null);
     sel.hidden = true;
     Object.values(parts).forEach((q) => q.card && q.card.classList.remove('open'));
@@ -368,7 +399,7 @@ export default function live(root, cfg) {
   root.addEventListener('pointerover', (e) => {
     if (e.pointerType === 'touch') return;
     const el = find(e.target);
-    if (!el || e.target.closest('.lv-layer') || (cur && cur.el === el) || editing) {
+    if (!el || e.target.closest('.lv-layer,.lv-dock') || (cur && cur.el === el) || editing) {
       hov.hidden = true;
       return;
     }
@@ -382,7 +413,7 @@ export default function live(root, cfg) {
     hov.hidden = true;
   });
   root.addEventListener('click', (e) => {
-    if (e.target.closest('.lv-layer') || editing) return;
+    if (e.target.closest('.lv-layer,.lv-dock') || editing) return;
     const el = find(e.target);
     if (!el) {
       if (cur && !e.target.closest('a,button,input,label,.lv-panel')) drop();

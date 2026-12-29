@@ -140,6 +140,74 @@
   bottom: 12px;
 }
 
+/* the prompt of the page itself: always in the same place, tagged as the frame it speaks for */
+.lv-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 36px;
+  z-index: 43;
+  width: min(100% - 24px, 600px);
+  padding: 6px 8px 8px;
+  border: 2px solid var(--color-gold);
+  border-radius: 0 16px 16px;
+  background: var(--color-navy);
+  box-shadow: 0 24px 70px -18px rgb(6 10 20 / 80%);
+  translate: -50% 0;
+  transition:
+    opacity 0.3s,
+    translate 0.6s var(--ease-out),
+    visibility 0s;
+}
+
+.lv-dock.away {
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% 28px;
+  transition:
+    opacity 0.2s,
+    translate 0.4s,
+    visibility 0s 0.4s;
+}
+
+.lv-dock > .lv-pill {
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  border-radius: 12px 10px 0 0;
+}
+
+.lv-dock .lv-under {
+  position: static;
+}
+
+.lv-dock .lv-sug {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.lv-dock .lv-sug button {
+  flex: none;
+}
+
+.lv-dock .lv-ask {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.lv-dock .lv-ask input {
+  height: 40px;
+}
+
+.lv-dock:focus-within {
+  outline: 3px solid rgb(231 165 45 / 35%);
+}
+
+.lv-dock .lv-no {
+  order: 3;
+}
+
 .lv-ask {
   display: flex;
   align-items: center;
@@ -562,7 +630,56 @@ body:not(.lv-hand) [data-lp] {
   }
 }
 
+/* one line where there is room: words, suggestions, send */
+@media (width >= 861px) {
+  .lv-dock {
+    bottom: 32px;
+    width: 780px;
+    padding: 6px 8px;
+  }
+
+  .lv-dock .lv-under {
+    display: flex;
+    align-items: center;
+  }
+
+  .lv-dock .lv-ask {
+    display: contents;
+  }
+
+  .lv-dock .lv-ask input {
+    flex: 1;
+  }
+
+  .lv-dock .lv-sug {
+    order: 1;
+    flex: none;
+  }
+
+  .lv-dock .lv-send {
+    order: 2;
+    margin-left: 4px;
+  }
+
+  .lv-dock .lv-no {
+    position: absolute;
+    right: -2px;
+    bottom: calc(100% + 8px);
+    max-width: 560px;
+  }
+}
+
+@media (width <= 1520px) {
+  .float {
+    bottom: 132px;
+  }
+}
+
 @media (width <= 760px) {
+  .lv-dock {
+    bottom: 12px;
+  }
+
   .float {
     left: 12px;
     right: 12px;
@@ -571,9 +688,9 @@ body:not(.lv-hand) [data-lp] {
   }
 }
 
-@media (width <= 640px) {
+@media (width <= 860px) {
   .float {
-    bottom: 12px;
+    bottom: 160px;
   }
 }
 

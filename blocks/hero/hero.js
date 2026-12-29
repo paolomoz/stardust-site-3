@@ -1,8 +1,8 @@
 /**
  * hero — the night the page opens on: a headline, a lede and the ways in, over the signature
  * shader.
- * Its headline is the first part Stardust Live has selected, so space for the prompt is kept from
- * the start.
+ * Its headline is the first part Stardust Live has selected. The prompt has its place at the foot
+ * of the screen, over the light, so the words never move for it.
  *
  * Authoring (one cell): <h1> with the gold-able word in <em>, <p> lede, <p><strong><a> primary,
  * <p><em><a> secondary.
@@ -34,7 +34,6 @@ export default function decorate(block) {
   }
   const sky = el('div', 'hero-sky');
   block.prepend(sky);
-  if (title) block.classList.add('asking');
   idle(async () => {
     sky.append(signature('hero', {
       tone: 'night', seed: 1, low: 0.66, hears: block,

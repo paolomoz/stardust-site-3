@@ -27,7 +27,7 @@ main > .section > .hero-wrapper {
   position: relative;
   width: min(100% - 32px, var(--max-width));
   margin-inline: auto;
-  padding: clamp(116px, 15svh, 170px) var(--spacing-gutter) 0;
+  padding: clamp(116px, 18svh, 200px) var(--spacing-gutter) 0;
   text-align: center;
 }
 
@@ -54,14 +54,8 @@ main > .section > .hero-wrapper {
   line-height: 1.42;
   text-wrap: balance;
   transition:
-    margin-top 0.6s var(--ease-out),
     font-size 0.5s var(--ease-out),
     max-width 0.5s;
-}
-
-/* room for the prompt under the selected headline (scripts/page-live.js) */
-.hero.asking [data-lp="lede"] {
-  margin-top: 190px;
 }
 
 .hero .actions {
@@ -75,11 +69,5 @@ main > .section > .hero-wrapper {
 @media (width >= 641px) {
   .hero {
     min-height: max(820px, 100svh);
-  }
-}
-
-@media (width >= 761px) {
-  .hero.asking [data-lp="lede"] {
-    margin-top: 170px;
   }
 }

@@ -85,14 +85,11 @@ export default async function pageLive(hero) {
   const page = live(document.body, {
     parts,
     panel,
-    center: true,
-    tall: true,
-    onselect: (p) => hero.classList.toggle('asking', p?.k === 'h1'),
+    dock: true,
     onchange: (n) => { if (!n) panel.classList.remove('open'); },
   });
   $('.lv-reset', panel).onclick = () => page.reset();
   if (window.scrollY < window.innerHeight) page.select('h1', true);
-  else hero.classList.remove('asking');
 
   /* the chapters below, as soon as they are there */
   const rest = () => {
