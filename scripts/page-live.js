@@ -2,7 +2,7 @@
    the statement can be changed. The cards are not a part to change: a click opens them. What was
    changed is listed in a small panel with one way back. */
 import {
-  $, $$, el, still,
+  $, $$, el,
 } from './dom.js';
 import live, { loadLiveStyles, panelHtml } from './live.js';
 
@@ -15,7 +15,6 @@ const heading = (path, weight, more) => ({
   asks: [
     {
       say: 'Make it bolder',
-      mark: ['bolder', 'bold'],
       also: 'heavier weight strong',
       did: 'The title is heavier, in the same size.',
       lines: [['Weight', String(weight), '640']],
@@ -28,7 +27,6 @@ const heading = (path, weight, more) => ({
     },
     {
       say: 'Say it louder',
-      mark: ['louder', 'loud'],
       also: 'bigger larger size huge',
       did: 'A quarter larger, and tighter to match.',
       lines: [['Scale', '1', '1.25']],
@@ -38,7 +36,7 @@ const heading = (path, weight, more) => ({
       }],
     },
     more || {
-      say: 'Try it in cobalt', mark: ['cobalt', 'cobalt'], also: 'blue colour color electric', did: 'The title is electric blue. Contrast stays above 7 to 1.', lines: [['Colour', '#121B2E', '#1E489D']], css: { color: '#1E489D' },
+      say: 'Try it in cobalt', also: 'blue colour color electric', did: 'The title is electric blue. Contrast stays above 7 to 1.', lines: [['Colour', '#121B2E', '#1E489D']], css: { color: '#1E489D' },
     },
   ],
 });
@@ -47,7 +45,7 @@ const heading = (path, weight, more) => ({
 const carry = (h1) => {
   const word = $('em', h1)?.textContent.trim().replace(/\W+$/, '');
   return word && {
-    say: `Let “${word}” carry the light`, mark: [word, 'gold'], also: 'gold colour color yellow', on: 'em', did: `“${word}” is gold now. The rest stays white.`, lines: [['Colour', '#F5F5F5', '#E7A52D']], css: { color: '#E7A52D' },
+    say: `Let “${word}” carry the light`, also: 'gold colour color yellow', on: 'em', did: `“${word}” is gold now. The rest stays white.`, lines: [['Colour', '#F5F5F5', '#E7A52D']], css: { color: '#E7A52D' },
   };
 };
 
@@ -59,7 +57,6 @@ const PARTS = {
     edit: true,
     asks: [{
       say: 'Make it easier to read',
-      mark: ['easier to read', 'open'],
       also: 'bigger larger size',
       did: 'Larger, on shorter lines.',
       lines: [['Scale', '1', '1.18']],
@@ -72,27 +69,6 @@ const PARTS = {
     }],
   },
   say: { ...heading('', 300), name: 'Statement', edit: false },
-};
-
-/* an example typed into the empty prompt, once, so that it is seen; a hand on it ends it. It is not
-   one of the suggestions: anything can be asked */
-const typeOnce = (input, text) => {
-  if (still || !input) return;
-  const rest = input.placeholder;
-  let at = 0;
-  let timer = 0;
-  const stop = () => {
-    clearTimeout(timer);
-    input.placeholder = rest;
-    input.removeEventListener('focus', stop);
-  };
-  const step = () => {
-    at += 1;
-    input.placeholder = `${text.slice(0, at)}|`;
-    timer = at < text.length ? setTimeout(step, 85) : setTimeout(stop, 2200);
-  };
-  input.addEventListener('focus', stop);
-  timer = setTimeout(step, 1100);
 };
 
 export default async function pageLive(hero) {
@@ -115,10 +91,7 @@ export default async function pageLive(hero) {
     onchange: (n) => { if (!n) panel.classList.remove('open'); },
   });
   $('.lv-reset', panel).onclick = () => page.reset();
-  if (window.scrollY < window.innerHeight) {
-    page.select('h1', true);
-    typeOnce($('.lv-head input'), 'Make it thinner');
-  }
+  if (window.scrollY < window.innerHeight) page.select('h1', true);
 
   /* the chapters below, as soon as they are there */
   const rest = () => {

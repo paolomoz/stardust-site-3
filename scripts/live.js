@@ -40,8 +40,8 @@ export default function live(root, cfg) {
   const hov = $('.lv-hov', layer);
   const sel = $('.lv-sel', layer);
   const under = $('.lv-under', layer);
-  /* cfg.bar: name, prompt and suggestions are the cells of one bar over the frame, so nothing on
-     the page makes room for it. */
+  /* cfg.bar: name and prompt are one bar over the frame, so nothing on the page makes room for it.
+     One suggestion stands in the empty field in grey: the right arrow makes it the text. */
   let head = null;
   if (cfg.bar) {
     head = document.createElement('div');
@@ -115,10 +115,6 @@ export default function live(root, cfg) {
     };
     f();
   };
-  /* a suggestion shows what it does: one word of it is set that way (mark: [word, class]) */
-  const shown = ({ say, mark: [word, how] = [] }) => (word
-    ? esc(say).replace(word, `<span class="as-${how}">${word}</span>`)
-    : esc(say));
   const targets = (p, s) => (s && s.on ? p.els.flatMap((e) => $$(s.on, e)) : p.els);
   const show = (p, hide) => {
     p.els.forEach((e) => {
@@ -214,9 +210,11 @@ export default function live(root, cfg) {
     if (!cur) return;
     const { p } = cur;
     $('.lv-pill', sel).innerHTML = pill(p, p.num);
-    $$('.lv-sug button', under).forEach((b) => {
-      b.classList.toggle('on', p.steps.some((s) => s.say === p.asks[b.dataset.i]?.say));
-    });
+    if (!head) return;
+    /* the first suggestion that is not on yet */
+    const next = p.asks.find((a) => !p.steps.some((s) => s.say === a.say));
+    $('input', under).placeholder = next ? next.say : 'Ask for a change';
+    $('.lv-take', under).hidden = !next;
   };
   const run = (p, i, said) => {
     const a = typeof i === 'object' ? i : p.asks[i];
@@ -276,6 +274,29 @@ export default function live(root, cfg) {
     if (a && !a.no) return a;
     return near >= 0 ? near : a || { no: NOTE };
   };
+  const takes = () => {
+    const input = $('input', under);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lv-take';
+    b.setAttribute('aria-label', 'Use the suggestion');
+    b.innerHTML = ICONS.arrow;
+    const take = () => {
+      if (input.value || b.hidden) return false;
+      input.value = input.placeholder;
+      input.focus({ preventScroll: true });
+      input.setSelectionRange(input.value.length, input.value.length);
+      return true;
+    };
+    b.onclick = take;
+    input.addEventListener('keydown', (e) => {
+      if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+      if (e.key === 'ArrowRight' && take()) e.preventDefault();
+      /* Enter on the suggestion takes it and sends it */
+      if (e.key === 'Enter') take();
+    });
+    $('.lv-send', under).before(b);
+  };
   const select = (el, quiet) => {
     const p = parts[el.dataset.lp];
     if (editing) keep(true);
@@ -286,7 +307,10 @@ export default function live(root, cfg) {
     Object.values(parts).forEach((q) => q.card && q.card.classList.toggle('open', q === p));
     $('.lv-no', head || under)?.remove();
     const ask = `Ask for a change to this ${p.kind || 'part'}`;
-    under.innerHTML = `${head ? prompt('Ask for a change', ask) : prompt(ask)}<div class="lv-sug">${p.asks.map((a, i) => `<button type="button" data-i="${i}">${head ? shown(a) : esc(a.say)}</button>`).join('')}</div>`;
+    under.innerHTML = head
+      ? prompt('', `${ask}. The right arrow takes the suggestion`)
+      : `${prompt(ask)}<div class="lv-sug">${p.asks.map((a, i) => `<button type="button" data-i="${i}">${esc(a.say)}</button>`).join('')}</div>`;
+    if (head) takes();
     pillNow();
     if (head) head.classList.toggle('on-night', !!el.closest('.hero,.night,.dusk'));
     $$('.lv-sug button', under).forEach((b) => {

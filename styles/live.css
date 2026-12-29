@@ -140,8 +140,8 @@
   bottom: 12px;
 }
 
-/* the prompt of the page itself: name, prompt and suggestions are the cells of one bar over the
-   frame, white on the night and navy on the day. The handles are the tiles of the shader. */
+/* the prompt of the page itself: name and prompt are one bar over the frame, white on the night and
+   navy on the day. The handles are the tiles of the shader. */
 .lv-sel:has(.lv-head)::before {
   border-width: 1px;
   border-radius: 0;
@@ -225,7 +225,7 @@
 .lv-head .lv-ask {
   flex: none;
   gap: 0;
-  width: 148px;
+  width: 240px;
   padding: 0;
   border: 0;
   border-left: 1px solid var(--rule);
@@ -237,10 +237,6 @@
 .lv-head .lv-ask:focus-within {
   border-color: var(--rule);
   background: var(--lit);
-}
-
-.lv-head .lv-ask:has(input:not(:placeholder-shown)) {
-  width: 300px;
 }
 
 .lv-head .lv-under .lv-ask input {
@@ -259,92 +255,47 @@
   color: var(--soft);
 }
 
-/* the arrow comes with the first letter, in the place of the suggestions */
-.lv-head .lv-send {
-  display: none;
-  width: 36px;
+/* one place for two arrows: right takes the suggestion, up sends what is written */
+.lv-head :is(.lv-take, .lv-send) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
   height: 100%;
   margin: 0;
-  border-radius: 0 3px 3px 0;
-}
-
-.lv-head .lv-ask:has(input:not(:placeholder-shown)) .lv-send {
-  display: grid;
-}
-
-.lv-head .lv-ask:has(input:not(:placeholder-shown)) ~ .lv-sug {
-  display: none;
-}
-
-.lv-head .lv-sug {
-  flex-wrap: nowrap;
-  gap: 0;
-}
-
-.lv-head .lv-sug button {
-  position: relative;
-  flex: none;
-  min-height: 0;
-  height: 100%;
-  padding: 0 13px;
+  padding: 0;
   border: 0;
-  border-left: 1px solid var(--rule);
-  border-radius: 0;
-  background: none;
-  color: inherit;
-  font-weight: 400;
-  line-height: 32px;
-}
-
-.lv-head .lv-sug button:last-child {
   border-radius: 0 3px 3px 0;
 }
 
-.lv-head .lv-sug button:hover {
-  border-color: var(--rule);
-  background: var(--lit);
+.lv-head .lv-take {
+  background: none;
+  color: var(--soft);
 }
 
-/* one that is on has a tile in its corner */
-.lv-head .lv-sug .on::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 6px;
-  height: 6px;
-  background: var(--color-gold);
+.lv-head .lv-take:hover {
+  background: var(--lit);
+  color: var(--ink);
+}
+
+.lv-take svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lv-head .lv-take[hidden],
+.lv-head .lv-ask:has(input:placeholder-shown) .lv-send,
+.lv-head .lv-ask:has(input:not(:placeholder-shown)) .lv-take {
+  display: none;
 }
 
 .lv-head :is(button, input):focus-visible {
   outline-offset: -2px;
-}
-
-/* the words show what they do */
-.as-bold {
-  font-weight: 750;
-}
-
-.as-loud {
-  font-size: 1.28em;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.as-open {
-  letter-spacing: 0.06em;
-}
-
-.as-gold,
-.as-cobalt {
-  padding: 1px 3px;
-  background: var(--color-gold);
-  color: var(--color-navy);
-}
-
-.as-cobalt {
-  background: var(--color-electric);
-  color: var(--color-white);
 }
 
 .lv-head .lv-no {
@@ -361,29 +312,17 @@
     height: 38px;
   }
 
-  /* the cells after the name move under the finger */
-  .lv-head .lv-under {
+  .lv-head :is(.lv-under, .lv-ask) {
     flex: 1;
-    overflow: auto hidden;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
+    min-width: 0;
   }
 
   .lv-head .lv-under .lv-ask input {
     font-size: 16px;
   }
 
-  .lv-head .lv-ask:has(input:not(:placeholder-shown)) {
-    flex: 1;
-    width: auto;
-  }
-
-  .lv-head .lv-send {
-    width: 40px;
-  }
-
-  .lv-head .lv-sug button {
-    line-height: 38px;
+  .lv-head :is(.lv-take, .lv-send) {
+    width: 42px;
   }
 }
 
