@@ -34,13 +34,19 @@
       </div>
     </div>
     <div>
-      <div class="statement">
-        <div><div><p>Design tools draw pictures of websites.</p><p>Stardust works on the website.</p></div></div>
+      <div class="statement frame">
+        <div><div><p>Design tools draw pictures of websites.</p><p>Stardust works on the website.</p><p>Ceci n’est pas un site web.</p></div></div>
       </div>
     </div>
     <div>
       <h2>Redesign</h2>
       <p>A new design for the site you have.</p>
+      <div class="flow">
+        <div><div><p><img src="https://content.da.live/paolomoz/stardust-site-3/media/next/frescopa-before.jpg" alt="The Frescopa home page as it is"></p></div><div>Your site</div><div>Extract</div></div>
+        <div><div></div><div>What it is made of</div><div>Direct</div></div>
+        <div><div>Warmer, and all about the cup.</div><div>Where it should go</div><div>Prototype</div></div>
+        <div><div><p><img src="https://content.da.live/paolomoz/stardust-site-3/media/next/after-real.jpg" alt="The Frescopa home page, redesigned"></p></div><div>A new page</div><div></div></div>
+      </div>
       <div class="skills">
         <div><div><p><img src="https://content.da.live/paolomoz/stardust-site-3/media/next/p-extract.jpg" alt="A flower-shaped star of eight glowing petals"></p></div><div><p><strong>Extract</strong></p><p>Reads the site you have.</p></div><div><h3>Read the site you already have.</h3><p>Point it at a URL. Stardust renders each page in a real browser and writes down what it finds.</p><ul><li>Palette, type, motifs, voice</li><li>Every line of copy</li><li>Five pages, or the whole site</li></ul><p><code>/stardust:extract &lt;url&gt;</code></p><p><strong><a href="https://github.com/adobe/skills/tree/main/plugins/stardust/skills/extract">Read extract on GitHub</a></strong></p></div></div>
         <div><div><p><img src="https://content.da.live/paolomoz/stardust-site-3/media/next/p-direct.jpg" alt="A woman looking up, lit in gold, with page layouts floating behind her"></p></div><div><p><strong>Direct</strong></p><p>Turns a sentence into a direction.</p></div><div><h3>One sentence in. A direction out.</h3><p>Say what you want in plain words. Direct keeps your palette and fonts unless you ask for a rebrand.</p><ul><li>Brand-faithful by default</li><li>References first, seed for the rest</li><li>Its reasoning in a file you can edit</li></ul><p><code>/stardust:direct</code></p><p><strong><a href="https://github.com/adobe/skills/tree/main/plugins/stardust/skills/direct">Read direct on GitHub</a></strong></p></div></div>
@@ -77,6 +83,12 @@
     <div>
       <h2>Migrate</h2>
       <p>The same design, on AEM Edge Delivery.</p>
+      <div class="flow">
+        <div><div><p><img src="https://content.da.live/paolomoz/stardust-site-3/media/next/frescopa-before.jpg" alt="The Frescopa home page as it is"></p></div><div>Your site</div><div>Replica</div></div>
+        <div><div></div><div>A clean copy</div><div>Deploy</div></div>
+        <div><div></div><div>Blocks you can edit</div><div>Rollout</div></div>
+        <div><div></div><div>The whole site, live</div><div></div></div>
+      </div>
       <div class="skills steps">
         <div><div><p><img src="https://content.da.live/paolomoz/stardust-site-3/media/next/p-replica.jpg" alt="A white pavilion mirrored in still water"></p></div><div><p><strong>Replica</strong></p><p>Rebuilds the site as it is, clean.</p></div><div><h3>The site you have, rebuilt clean.</h3><p>Replica recreates one page per template as clean HTML and CSS, and checks each one against the original.</p><ul><li>One archetype per page type</li><li>No DOM copy</li><li>Pixel check at two breakpoints</li></ul><p><code>/stardust:replica &lt;url&gt;</code></p><p><strong><a href="https://github.com/adobe/skills/tree/main/plugins/stardust/skills/replica">Read replica on GitHub</a></strong></p></div></div>
         <div><div><p><img src="https://content.da.live/paolomoz/stardust-site-3/media/next/p-deploy.jpg" alt="A tower of coloured glass blocks, one of them glowing gold"></p></div><div><p><strong>Deploy</strong></p><p>Turns a page into blocks.</p></div><div><h3>One page into blocks.</h3><p>Each pattern becomes an Edge Delivery block. The copy stays editable in Document Authoring.</p><ul><li>One block per pattern</li><li>Links rewritten</li><li>Live page checked</li></ul><p><code>/stardust:deploy</code></p><p><strong><a href="https://github.com/adobe/skills/tree/main/plugins/stardust/skills/deploy">Read deploy on GitHub</a></strong></p></div></div>

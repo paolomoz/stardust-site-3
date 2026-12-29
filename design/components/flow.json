@@ -1,0 +1,47 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "flow",
+  "title": "Flow — what goes in, the step, what comes out",
+  "anatomy": [
+    {
+      "part": "state",
+      "selector": ".flow-state",
+      "description": "A small picture of what there is at this point, and what it is in a few words.",
+      "repeats": true
+    },
+    {
+      "part": "step",
+      "selector": ".flow-step",
+      "description": "The name of the step on the line; it opens the card of the same name. The line is gold as far as the work has come.",
+      "repeats": true
+    }
+  ],
+  "properties": [
+    {
+      "name": "states",
+      "type": "list",
+      "part": "state",
+      "description": "One row for each state, from what you have to what you get.",
+      "required": true,
+      "of": [
+        {
+          "name": "look",
+          "type": "richtext"
+        },
+        {
+          "name": "label",
+          "type": "text"
+        },
+        {
+          "name": "next-step",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

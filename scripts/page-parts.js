@@ -89,6 +89,7 @@ const RULES = [
   ['.seg', demo('Tabs')],
   ['.term', demo('Terminal')],
   ['.diagram', demo('Diagram')],
+  ['.flow', demo('Workflow')],
   ['.cut', demo('Comparison')],
   ['picture, img', demo('Picture')],
   ['.seed-view', demo('Carousel')],
@@ -101,7 +102,7 @@ const RULES = [
   })],
 ];
 /* these act by themselves: they are one part, whatever is in them */
-const WHOLE = '.bc-art, .ov, .demo-stage, .bd, .diagram, .cut, .term';
+const WHOLE = '.bc-art, .flow, .ov, .demo-stage, .bd, .diagram, .cut, .term';
 const SKIP = '.cv, .lv-layer, .lv-panel, header, dialog, .vh';
 const NIGHT = '.hero, .night, .dusk, footer';
 
@@ -143,5 +144,5 @@ export const LIST = `:is(main, footer) :is(${RULES.map(([s]) => s).join(', ')})`
 /* the ones to show when editing starts: what is in the sections, not the sections and rows
    around it */
 const AROUND = '.section, .hero, .footer, .bento, .skill-row, .columns, .compare, .seed-view, p a:not(.button), .column *';
-export const shown = () => [...document.querySelectorAll(`${LIST}, .ov, .demo-stage, [data-lp="say"]`)]
+export const shown = () => [...document.querySelectorAll(`${LIST}, .flow, .ov, .demo-stage, [data-lp="say"]`)]
   .filter((n) => !n.matches(AROUND) && !bare(n) && partAt(n) === n);

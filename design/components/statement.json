@@ -32,11 +32,31 @@
       "part": "works",
       "description": "Ends with a full stop.",
       "required": true
+    },
+    {
+      "name": "plate",
+      "type": "text",
+      "description": "The plate on the frame; optional, variant frame only."
     }
   ],
   "looks": [
     {
       "name": "default"
+    },
+    {
+      "name": "frame",
+      "class": "frame",
+      "description": "The first sentence is the headline of a drawn website, crooked on its nail; it swings when pushed."
+    },
+    {
+      "name": "cuttings",
+      "class": "cuttings",
+      "description": "Option not chosen yet: the first sentence is cut out of other pages, word by word."
+    },
+    {
+      "name": "real",
+      "class": "real",
+      "description": "Option not chosen yet: one line, a picture until Stardust makes it real."
     }
   ]
 }
