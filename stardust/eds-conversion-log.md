@@ -35,7 +35,7 @@ Section heads are default content. The section styles are `night`, `dawn`, `chap
 11. **A look dresses the page, not the demos on it.** The overlay, the shop, the scenes in the bento and the terminal keep their own design. The header is not on the canvas. Variants last until the page is reloaded.
 12. **A second version, simpler to scan, at `/next/simple`** (`Template: simple`). `/next/` is unchanged. Reference: stitch.google.com/loop. Every section opens the same way: a few words and one line, in the middle. One demo (`demo`) replaces the tabs of `routes`, whose stories the chapters tell anyway. The cards are `bento (simple)`. Kept: palette, signature, cards that open, elastic cards, carousel, pictures. Left out: the quote, the captions of the seeds and of the directions, the points on the open step card.
 13. **The skills as a workflow** (`flow`), before the cards of Redesign and Migrate: four small pictures of what there is at each point, the names of the skills on the line between them. In Redesign the picture changes at the end, in Migrate it stays the same.
-14. **The statement has three looks to choose from** (`frame`, `cuttings`, `real`); the page has `frame` until one is picked, then the other two go.
+14. **The statement as a ransom note** (`statement (cuttings)`), picked from three options on 2026-12-29: the words of the first sentence are cut out of other pages and can be thrown around, the second sentence stays put.
 
 ## Checks, on the preview
 

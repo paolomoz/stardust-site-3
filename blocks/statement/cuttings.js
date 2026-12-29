@@ -1,5 +1,5 @@
 /* The drawn sentence is made of cuttings, each word from another page. They can be moved and
-   thrown; the sentence under them stays where it is. */
+   thrown; the sentence under them stays where it is. Once out of sight they go back in order. */
 import {
   $$, clamp, el, esc, html, loop, still,
 } from '../../scripts/dom.js';
@@ -8,7 +8,7 @@ import { loadShopStyles } from '../../scripts/shop.js';
 /* how each one lies: degrees, and how far from the line, in hundredths of the type size */
 const LIE = [[-4, 0], [3, 10], [-2, -6], [2.5, 4], [-6, 12], [3, -2]];
 
-export default function cuttings({ box, drawn }) {
+export default function cuttings(box, drawn) {
   loadShopStyles(); /* its serif */
   const words = drawn.textContent.trim().split(' ');
   drawn.replaceChildren(
@@ -27,6 +27,17 @@ export default function cuttings({ box, drawn }) {
     b.n.style.rotate = `${b.r.toFixed(2)}deg`;
   };
   bits.forEach(put);
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) return;
+    bits.forEach((b, i) => {
+      [b.r] = LIE[i % LIE.length];
+      Object.assign(b, {
+        x: 0, y: 0, vx: 0, vy: 0, w: 0, rest: true,
+      });
+      b.n.style.zIndex = '';
+      put(b);
+    });
+  }).observe(box);
   let top = 1;
   const room = box.closest('.section');
   bits.forEach((b) => {

@@ -523,19 +523,21 @@ async def simple(x):
         x.ok(f'workflow {i} opens its card', await p.evaluate("document.querySelector('dialog[open]')?.id"), f'skill-{last}')
         await p.keyboard.press('Escape')
         await w(500)
-    await x.show('.st-frame', 'center')
-    await w(500)
-    at = "parseFloat(document.querySelector('.st-hang').style.rotate)"
-    b = await p.locator('.st-frame').bounding_box()
-    await p.mouse.move(b['x'] + b['width'] / 2, b['y'] + 60)
+    # the loose words: one is thrown, stays in the section, and is back once it was out of sight
+    await x.show('.statement .drawn', 'center')
+    await w(400)
+    far = "(()=>{const t=getComputedStyle(document.querySelector('.cu-6')).translate.split(' ').map(parseFloat);return Math.hypot(t[0]||0,t[1]||0)})()"
+    b = await p.locator('.cu-6').bounding_box()
+    await p.mouse.move(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2)
     await p.mouse.down()
-    await p.mouse.move(b['x'] + b['width'] / 2 + 90, b['y'] + 60, steps=6)
-    await w(300)
-    x.ok('the picture swings', await p.evaluate(at), lambda v: v < -0.1)
+    await p.mouse.move(b['x'] + b['width'] / 2 + 60, b['y'] + b['height'] / 2 - 70, steps=6)
     await p.mouse.up()
-    await p.mouse.move(2, 2)
-    await w(6000)
-    x.ok('and hangs a little crooked', await p.evaluate(at), lambda v: abs(v + 0.032) < 0.02)
+    await w(1800)
+    x.ok('a word is thrown', await p.evaluate(far), lambda v: v > 30)  # on a phone it bounces off the edge
+    x.ok('no sideways scroll after it', await p.evaluate('document.documentElement.scrollWidth <= innerWidth'), True)
+    await p.evaluate("scrollTo({top:0,behavior:'instant'})")
+    await w(400)
+    x.ok('and is back in its place', await p.evaluate(far), 0)
     n = await p.locator('.bc-hit, .skill-hit').count()
     for i in range(n):
         await p.evaluate("(i)=>{const b=document.querySelectorAll('.bc-hit, .skill-hit')[i];b.scrollIntoView({behavior:'instant',block:'center'});b.click()}", i)
