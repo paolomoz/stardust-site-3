@@ -1,0 +1,135 @@
+/* The shop, its title selected, and under it one line with three steps on it. */
+.demo-stage {
+  max-width: 1040px;
+  margin-inline: auto;
+  overflow: clip;
+  border-radius: 10px;
+}
+
+/* the frame of a part may stand over the edge of the page it is on */
+.demo-stage .sh-top {
+  padding-block: 14px;
+}
+
+.demo-stage .sh-hero {
+  min-height: min(38cqw, 400px);
+}
+
+/* the steps: a thread, and a tile where each one is */
+.demo-steps {
+  display: grid;
+  gap: 26px;
+  max-width: 1040px;
+  margin: 44px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-steps li {
+  position: relative;
+  min-height: 52px;
+  padding-left: 38px;
+  color: var(--color-quiet);
+}
+
+.demo-steps li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  background: var(--color-morning);
+  transition: background 0.4s;
+}
+
+.demo-steps li::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: -38px;
+  left: 7px;
+  width: 1px;
+  background: var(--color-morning);
+  transition: background 0.4s;
+}
+
+.demo-steps li:last-child::after {
+  display: none;
+}
+
+.demo-steps .on::before {
+  background: var(--color-gold);
+}
+
+.demo-steps li:has(+ .on)::after {
+  background: var(--color-gold);
+}
+
+.demo-name {
+  color: var(--color-white);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.demo-line {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.demo-undo {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--color-morning);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-white);
+  font: 500 14.5px/1 var(--font-sans);
+  transition:
+    opacity 0.3s,
+    border-color 0.25s;
+}
+
+.demo-undo:hover {
+  border-color: var(--color-white);
+}
+
+.demo-undo:disabled {
+  opacity: 0;
+}
+
+@container (width <= 560px) {
+  .demo-stage .sh-copy {
+    padding-top: 66px;
+  }
+}
+
+@media (width >= 861px) {
+  .demo-steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .demo-steps li {
+    padding: 38px 24px 0 0;
+  }
+
+  .demo-steps li::after {
+    inset: 12px 0 auto;
+    width: auto;
+    height: 1px;
+  }
+
+  .demo-undo {
+    top: 32px;
+    right: auto;
+    left: 116px;
+  }
+}

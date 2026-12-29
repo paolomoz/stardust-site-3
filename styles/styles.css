@@ -324,6 +324,63 @@ main > .section.split > div {
   max-width: 21em;
 }
 
+/* the page template simple: every section opens the same way, a few words and one line under them */
+.simple main > .section:not(.hero-container, .statement-container, .night) {
+  padding-bottom: 128px;
+}
+
+.simple main > .section.night {
+  padding-block: 88px 40px;
+}
+
+.simple main > .section > .default-content-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  justify-items: center;
+  margin-bottom: 52px;
+  padding-top: 0;
+  text-align: center;
+}
+
+.simple main > .section > .default-content-wrapper :is(h2, h3) {
+  max-width: 18em;
+  margin: 0;
+  font-size: calc(clamp(46px, 6.6vw, 90px) * var(--fs, 1));
+  font-weight: 250;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.simple main > .section > .default-content-wrapper h3 {
+  font-size: calc(clamp(31px, 3.7vw, 50px) * var(--fs, 1));
+  letter-spacing: -0.02em;
+}
+
+.simple main > .section > .default-content-wrapper p {
+  justify-self: center;
+  max-width: 30em;
+  padding: 0;
+  color: var(--color-slate);
+  font-size: clamp(19px, 1.7vw, 23px);
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.simple main > .section:is(.night, .dusk) > .default-content-wrapper p {
+  color: var(--color-quiet);
+}
+
+.simple main > .section :is(.bento, .skill-row) {
+  margin-top: 0;
+}
+
+.simple main > .section.chapter {
+  padding-top: 72px;
+}
+
 /* dusk: the page goes back into the night */
 main > .section.dusk {
   padding-top: 0;

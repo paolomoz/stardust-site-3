@@ -29,6 +29,7 @@ class Page:
         p.set_default_timeout(6000)
         p.on('pageerror', lambda e: self.err.append(str(e)[:200]))
         p.on('console', lambda m: m.type == 'error' and self.err.append(m.text[:200]))
+        p.on('response', lambda r: r.status > 399 and self.err.append(f'{r.status} {r.url}'))
 
     async def open(self, hash=''):
         await self.p.goto(URL + hash)
@@ -483,6 +484,57 @@ async def canvas(x):
     x.ok('all back', (await p.evaluate("document.querySelectorAll('[data-look],[data-turn],[data-night]').length"), await p.evaluate("document.querySelector('.bento-container').getBoundingClientRect().height")), lambda v: v[0] == 0 and abs(v[1] - before) < 2)
 
 
+async def simple(x):
+    """the page of the template simple: ONLY=simple, with its address"""
+    p, w = x.p, x.p.wait_for_timeout
+    wide = x.w > 860
+    sel = "document.querySelector('.demo-stage .lv-sel')"
+    x.ok('heads in the middle', await p.evaluate("[...document.querySelectorAll('main > .section > .default-content-wrapper :is(h2,h3,p)')].filter((n)=>{const r=document.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect();return Math.abs(b.left+b.right-document.documentElement.clientWidth)>6}).map((n)=>n.textContent)"), [])
+    x.ok('no sideways scroll', await p.evaluate('document.documentElement.scrollWidth <= innerWidth'), True)
+    await x.show('.demo-stage', 'start')
+    await w(6000)
+    x.ok('it plays by itself', await p.evaluate("document.querySelectorAll('.demo-steps .on').length"), 3)
+    b = await p.locator('.demo-stage .sh-b').bounding_box()
+    await p.mouse.click(b['x'] + 20, b['y'] + 10)
+    await w(500)
+    x.ok('somebody takes over', (await p.evaluate("document.querySelectorAll('.demo-steps .on').length"), 'Button' in await x.txt('.demo-stage .lv-sel .lv-pill')), lambda v: v[1])
+    await p.fill('.demo-stage .lv-ask input', 'make it red')
+    x.ok('the second step', await p.evaluate("document.querySelectorAll('.demo-steps .on').length"), 2)
+    was = await x.css('.demo-stage .sh-b', 'background-color')
+    await p.keyboard.press('Enter')
+    await w(1700)
+    x.ok('it answers', await x.css('.demo-stage .sh-b', 'background-color'), lambda v: v != was)
+    x.ok('the third step', await p.evaluate("document.querySelectorAll('.demo-steps .on').length"), 3)
+    await p.click('.demo-undo')
+    await w(900)
+    x.ok('undo', await x.css('.demo-stage .sh-b', 'background-color'), was)
+    await w(4000)
+    x.ok('it does not play again', await p.evaluate("document.querySelectorAll('.demo-steps .on').length"), 1)
+    x.ok('the page keeps its own title', await p.evaluate("!!document.querySelector('.hero h1.lv-part')"), True)
+    n = await p.locator('.bc-hit, .skill-hit').count()
+    for i in range(n):
+        await p.evaluate("(i)=>{const b=document.querySelectorAll('.bc-hit, .skill-hit')[i];b.scrollIntoView({behavior:'instant',block:'center'});b.click()}", i)
+        await w(750)
+        d = await p.evaluate(f"({DLG})(document.querySelector('dialog[open]'))")
+        x.ok(f'dialog {i} fits', d, lambda v: v['scroll'] <= 0 and not v['cut'] and not v['over'] or not wide)
+        if i in (0, 3, 6):
+            await x.snap(f'dialog-{i}')
+        await p.keyboard.press('Escape')
+        await w(450)
+    if wide:
+        await p.evaluate("scrollTo({top:0,behavior:'instant'})")
+        await p.click('.edit-switch')
+        await w(400)
+        x.ok('canvas names', await p.evaluate("[...document.querySelectorAll('.cv-slot .cv-door')].map((b)=>b.ariaLabel.replace(/Open | in its canvas/g,''))"), ['Hero', 'Demo', 'Live', 'Statement', 'Redesign', 'Seeds', 'Comparison', 'Migrate', 'Install', 'Footer'])
+        await p.click('.cv-door.whole')
+        await w(1200)
+        await p.fill('.cv-dock input', 'three directions')
+        await p.keyboard.press('Enter')
+        await w(4200)
+        x.ok('variants', await p.evaluate("document.querySelectorAll('.cv-frame').length"), 4)
+        await x.snap('canvas')
+
+
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch(channel='chrome', args=['--use-angle=metal'])
@@ -502,7 +554,7 @@ async def main():
                     BAD.append(f'{w} {fn.__name__} errors')
                     print('ERR ', w, fn.__name__, x.err[:4], flush=True)
                 await c.close()
-        await asyncio.gather(*[one(f, w) for w in WIDTHS for f in (hero, overlay, dialogs, rest, edit, canvas) if not ONLY or f.__name__ in ONLY])
+        await asyncio.gather(*[one(f, w) for w in WIDTHS for f in (hero, overlay, dialogs, rest, edit, canvas, simple) if (f.__name__ in ONLY if ONLY else f is not simple)])
         await b.close()
         print('all good' if not BAD else f'{len(BAD)} bad: {BAD}')
 

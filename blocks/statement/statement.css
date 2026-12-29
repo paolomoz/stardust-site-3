@@ -52,3 +52,13 @@ main > .section.statement-container {
     -webkit-text-stroke-width: 2px;
   }
 }
+
+/* page template simple: in the middle, like the headings */
+.simple main > .section.statement-container {
+  padding-block: 40px 128px;
+}
+
+.simple .statement .statement-words {
+  margin-inline: auto;
+  text-align: center;
+}

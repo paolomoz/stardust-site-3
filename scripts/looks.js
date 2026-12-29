@@ -70,7 +70,7 @@ const FACE = {
   mono: 'var(--font-mono)',
 };
 /* the demos on the page have a design of their own: a look goes around them */
-const OUT = ':not(:is(.ov, .bc-art, .term, .diagram) *)';
+const OUT = ':not(:is(.ov, .demo-stage, .bc-art, .term, .diagram) *)';
 const HEADS = `:is(h1, h2, h3, blockquote, .route-line p, .seed-note, .statement-words, .skill-words strong, .seed-label, .default-content-wrapper p)${OUT}`;
 const SIDES = 'max(32px, (100% - var(--max-width)) / 2 + var(--spacing-gutter))';
 
@@ -81,6 +81,9 @@ ${S} .hero-sky { mix-blend-mode: ${g.dark ? 'lighten' : 'multiply'}; border-colo
 ${g.loud ? `${S} .hero { min-height: 0; padding-bottom: 140px; }` : ''}
 ${S} :is(h2, h3, .two, .seed-note, .default-content-wrapper p) em${OUT} { color: ${g.soft}; }
 ${S} .hero [data-lp="lede"], ${S} figcaption, ${S} .compare-lines { color: ${g.soft}; }
+${S} .demo-name { color: ${g.ink}; }
+.simple ${S} > .default-content-wrapper p, ${S} .demo-line { color: ${g.soft}; }
+${S} .demo-undo { color: ${g.ink}; border-color: ${g.soft}; }
 ${S} .compare-lines a { color: ${ratio(g.act, g.bg) > 4.5 ? g.act : g.ink}; }
 ${S} .drawn { color: ${g.bg}; -webkit-text-stroke-color: ${g.soft}; }
 ${S} .works i { background: ${g.spot}; }
@@ -93,6 +96,8 @@ ${S} .button.secondary { background: transparent; border-color: ${g.soft}; color
 ${S} .bc { background: ${g.box}; border-color: ${g.line}; }
 ${S} .bc > .sig { ${g.dark ? 'filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; opacity: 0.5;' : 'mix-blend-mode: multiply;'} }
 ${S} .bc-art { color: ${NAVY}; }
+${S} .a-one { --thumb: ${g.ink}; --spot: ${g.spot}; color: ${g.ink}; }
+${S} .one-btn { color: ${g.soft}; }
 ${S} .a-board svg { stroke: ${g.soft}; }
 ${S} :is(.ov, .term) { color: #F5F5F5; }
 ${g.dark ? '' : `${S} .diagram { padding: 28px; border-radius: 10px; background: ${NAVY}; color: #F5F5F5; }`}
@@ -173,6 +178,7 @@ const columns = (S, n, cards) => {
 @media (width >= ${n > 2 ? 861 : 1}px) {
 ${S} .bento { grid-template-columns: repeat(${n}, minmax(0, 1fr)); }
 ${S} .bento .wide { grid-column: span ${wide}; }
+${n === 2 ? `${S} .bento.simple .wide { grid-column: span 1; }` : ''}
 ${S} .bento .row { grid-column: ${left ? `span ${n - left}` : '1 / -1'}; min-height: ${n > 1 && left ? 560 : 470}px; }
 ${cards ? '' : `${S} .skills:not(.steps) .skill-row { grid-template-columns: repeat(${n}, minmax(0, 1fr)); }`}
 ${!cards && n === 2 ? `${S} .skills:not(.steps) .skill:last-child { grid-column: 1 / -1; aspect-ratio: 2.1; }` : ''}

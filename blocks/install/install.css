@@ -137,3 +137,46 @@ main > .section.install-container > .default-content-wrapper {
     margin-top: 0;
   }
 }
+
+/* page template simple: one column, in the middle */
+.simple .install-container {
+  grid-template-columns: minmax(0, 860px);
+  grid-template-rows: none;
+  justify-content: center;
+}
+
+.simple main > .section.install-container > .default-content-wrapper {
+  margin-bottom: 0;
+}
+
+.simple .install .install-ways {
+  grid-column: 1;
+  text-align: center;
+}
+
+.simple .install .actions {
+  justify-content: center;
+}
+
+.simple .install .install-terms {
+  grid-area: auto;
+  justify-self: center;
+  width: min(100%, 560px);
+  margin-top: 40px;
+}
+
+.simple .install .term {
+  margin: 0;
+  border-width: 1px;
+  border-color: var(--color-morning);
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.simple .install .term-name {
+  display: none;
+}
+
+.simple .install .term-lines {
+  padding: 24px 26px;
+}

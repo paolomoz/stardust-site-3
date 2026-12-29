@@ -1,0 +1,344 @@
+/* stylelint-disable no-descending-specificity -- rules are grouped by the part they draw, not by weight */
+
+/* The simple cards (variant simple): two words and a line, one object in the middle.
+   Wide and narrow cards take turns. Loaded by bento.js. */
+.bento.simple .bc {
+  min-height: 430px;
+}
+
+.bento.simple .bc h3 {
+  max-width: 17em;
+}
+
+.bento.simple .bc h3 em {
+  display: block;
+}
+
+.bento.simple .bc-art {
+  flex: 1;
+  margin: 0;
+  padding: 10px 0 0;
+  align-items: center;
+}
+
+.bento .a-one {
+  --serif: newsreader, georgia, serif;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-navy);
+}
+
+.bento .a-one .one-word {
+  display: block;
+  font-family: var(--serif);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* a thread from one thing to the next, a tile where it arrives */
+.bento .one-thread {
+  position: relative;
+  flex: 0 1 64px;
+  height: 1.5px;
+  background: var(--spot, var(--color-gold));
+}
+
+.bento .one-thread::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 9px;
+  height: 9px;
+  translate: 0 -50%;
+  background: var(--spot, var(--color-gold));
+}
+
+/* ask */
+.bento .one-part {
+  position: relative;
+  padding: 0.16em 0.24em 0.2em;
+  border: 1.5px solid var(--spot, var(--color-gold));
+}
+
+.bento .one-part::before {
+  --t: linear-gradient(var(--spot, var(--color-gold)), var(--spot, var(--color-gold))) no-repeat;
+
+  content: "";
+  position: absolute;
+  inset: -5px;
+  background:
+    var(--t) 0 0 / 9px 9px,
+    var(--t) 100% 0 / 9px 9px,
+    var(--t) 0 100% / 9px 9px,
+    var(--t) 100% 100% / 9px 9px;
+}
+
+.bento .one-ask .one-word {
+  font-size: clamp(34px, 11.5cqw, 100px);
+  font-weight: 350;
+  transition: font-weight 0.8s var(--ease-out);
+}
+
+/* in the dialog there is no card to measure */
+.bento .dlg-art .one-ask .one-word {
+  font-size: clamp(34px, 5vw, 72px);
+}
+
+.bento .one-ask.done .one-word {
+  font-weight: 750;
+}
+
+.bento .one-bar {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: -1px;
+  display: flex;
+  align-items: center;
+  width: 268px;
+  height: 40px;
+  padding-right: 13px;
+  border-radius: 3px;
+  background: var(--color-navy);
+  color: var(--color-white);
+  font: 400 15px/1 var(--font-sans);
+}
+
+.bento .one-bar b {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin-right: 13px;
+  padding: 0 13px;
+  border-right: 1px solid #34435f;
+  font-weight: 600;
+}
+
+.bento .one-bar span {
+  flex: 1;
+}
+
+/* tune */
+.bento .a-one.one-tune {
+  flex-direction: column;
+  gap: 30px;
+  pointer-events: none;
+}
+
+.bento .one-tune .one-word {
+  font-size: 150px;
+  font-weight: var(--w, 420);
+}
+
+.bento .one-range {
+  position: relative;
+  z-index: 3;
+  width: min(260px, 100%);
+  pointer-events: auto;
+}
+
+.bento .one-range input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(90deg, var(--spot, var(--color-gold)) var(--p, 50%), var(--color-dots) 0) 50% / 100% 2px no-repeat;
+  cursor: ew-resize;
+}
+
+.bento .one-range input::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 3px;
+  appearance: none;
+  background: var(--thumb, var(--color-navy));
+}
+
+.bento .one-range input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--thumb, var(--color-navy));
+}
+
+/* infuse: the way it is stacked comes from there, the rest is yours */
+.bento .one-stack {
+  position: relative;
+  flex: 0 1 124px;
+  height: 158px;
+}
+
+.bento .one-stack i {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.bento .one-stack i:nth-child(1) {
+  transform: translateY(-20px) scale(0.84);
+}
+
+.bento .one-stack i:nth-child(2) {
+  transform: translateY(-10px) scale(0.92);
+}
+
+.bento .bc:hover .one-stack i:nth-child(1) {
+  transform: translateY(-34px) scale(0.84);
+}
+
+.bento .bc:hover .one-stack i:nth-child(2) {
+  transform: translateY(-17px) scale(0.92);
+}
+
+.bento .ref i:nth-child(1) {
+  background: #ffd1c4;
+}
+
+.bento .ref i:nth-child(2) {
+  background: #ff9a80;
+}
+
+.bento .ref i:nth-child(3) {
+  background: #ff5a36;
+}
+
+.bento .own i {
+  border-radius: 3px;
+}
+
+.bento .own i:nth-child(1) {
+  background: #c9d3c4;
+}
+
+.bento .own i:nth-child(2) {
+  background: #7f907f;
+}
+
+.bento .own i:nth-child(3) {
+  background: url("/images/shop/beans.webp") 40% 50% / cover;
+}
+
+/* board */
+.bento .a-one.one-board {
+  gap: 18px;
+}
+
+.bento .one-f {
+  position: relative;
+  flex: 1;
+  max-width: 250px;
+  aspect-ratio: 1100 / 720;
+  overflow: hidden;
+  outline: 2px solid transparent;
+  outline-offset: 5px;
+  transition: outline-color 0.5s;
+}
+
+.bento .one-f.on {
+  outline-color: var(--spot, var(--color-gold));
+}
+
+.bento .one-f .shop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 1100px;
+  height: 720px;
+  overflow: hidden;
+  transform: scale(var(--k, 0.2));
+  transform-origin: 0 0;
+}
+
+/* the page down to its first screen: no products */
+.bento .one-f .sh-cards {
+  display: none;
+}
+
+.bento .one-f .sh-hero {
+  min-height: 640px;
+}
+
+/* save */
+.bento .one-stop {
+  position: relative;
+  flex: 1;
+  max-width: 210px;
+  padding-top: 40px;
+  font-size: clamp(16px, 3.2cqw, 22px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.bento .one-stop::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  translate: -50% 0;
+  background: var(--color-dots);
+  transition: background 0.5s;
+}
+
+.bento .one-stop + .one-stop::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--spot, var(--color-gold)) 50%, var(--color-dots) 50%) 100% 0 / 200% 100%;
+  transition: background-position 0.5s;
+}
+
+.bento .one-stop.on::before {
+  background: var(--spot, var(--color-gold));
+}
+
+.bento .one-stop.on::after {
+  background-position: 0 0;
+}
+
+/* figma */
+.bento .one-btn {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  color: var(--color-slate);
+  font-size: 15px;
+}
+
+.bento .one-btn b {
+  padding: 15px 17px;
+  border-radius: 2px;
+  background: #1d2b24;
+  color: #fbf9f4;
+  font: 500 16px/1 var(--serif);
+  white-space: nowrap;
+}
+
+.bento .one-figma .one-thread {
+  flex-basis: 40px;
+  margin-bottom: 33px;
+}
+
+@media (width <= 640px) {
+  .bento.simple .bc {
+    min-height: 360px;
+  }
+
+  .bento .a-one.one-board {
+    gap: 12px;
+  }
+}

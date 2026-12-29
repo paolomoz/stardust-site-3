@@ -151,3 +151,16 @@ main > .section > .compare-wrapper {
     padding: 0 18px;
   }
 }
+
+/* page template simple: heading, choices and link stand in one column */
+.simple main > .section.compare-container {
+  padding-bottom: 0;
+}
+
+.simple main > .section.compare-container > .default-content-wrapper {
+  margin-bottom: 0;
+}
+
+.simple .compare .compare-head {
+  flex-direction: column;
+}

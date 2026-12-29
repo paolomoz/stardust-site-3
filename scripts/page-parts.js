@@ -7,6 +7,7 @@ import { isGrid } from './ask-blocks.js';
 const PLACES = [
   ['hero-container', 'Hero', 'hero'],
   ['routes-container', 'Three routes', 'routes'],
+  ['demo-container', 'Demo', 'routes'],
   ['bento-container', 'Live', 'bento'],
   ['statement-container', 'Statement', 'statement'],
   ['split', 'Migrate', 'steps'],
@@ -17,7 +18,8 @@ const PLACES = [
   ['footer-wrapper', 'Footer', 'footer'],
 ];
 export const placeOf = (el) => {
-  const p = PLACES.find(([c]) => el.classList.contains(c));
+  const c = el.querySelector(':scope > .skills-wrapper > .steps') ? 'split' : '';
+  const p = PLACES.find(([k]) => k === c || (!c && el.classList.contains(k)));
   return p && {
     key: p[0], name: p[1], kind: p[2], el, els: () => [el],
   };
@@ -99,7 +101,7 @@ const RULES = [
   })],
 ];
 /* these act by themselves: they are one part, whatever is in them */
-const WHOLE = '.bc-art, .ov, .bd, .diagram, .cut, .term';
+const WHOLE = '.bc-art, .ov, .demo-stage, .bd, .diagram, .cut, .term';
 const SKIP = '.cv, .lv-layer, .lv-panel, header, dialog, .vh';
 const NIGHT = '.hero, .night, .dusk, footer';
 
@@ -141,5 +143,5 @@ export const LIST = `:is(main, footer) :is(${RULES.map(([s]) => s).join(', ')})`
 /* the ones to show when editing starts: what is in the sections, not the sections and rows
    around it */
 const AROUND = '.section, .hero, .footer, .bento, .skill-row, .columns, .compare, .seed-view, p a:not(.button), .column *';
-export const shown = () => [...document.querySelectorAll(`${LIST}, .ov, [data-lp="say"]`)]
+export const shown = () => [...document.querySelectorAll(`${LIST}, .ov, .demo-stage, [data-lp="say"]`)]
   .filter((n) => !n.matches(AROUND) && !bare(n) && partAt(n) === n);

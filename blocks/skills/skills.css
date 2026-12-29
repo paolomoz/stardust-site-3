@@ -661,3 +661,12 @@
     transform: translateY(195%);
   }
 }
+
+/* page template simple: an open card shows its line, not its points */
+.simple .skills .first-points {
+  display: none;
+}
+
+.simple .skills.steps {
+  height: 560px;
+}

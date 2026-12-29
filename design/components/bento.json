@@ -65,6 +65,9 @@
   "looks": [
     {
       "name": "default"
+    },
+    {
+      "name": "simple"
     }
   ]
 }
