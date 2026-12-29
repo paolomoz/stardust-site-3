@@ -40,10 +40,10 @@ export default function live(root, cfg) {
   const hov = $('.lv-hov', layer);
   const sel = $('.lv-sel', layer);
   const under = $('.lv-under', layer);
-  /* cfg.tab: the prompt goes on from the name, on the upper edge of the frame, so nothing on the
-     page makes room for it. The suggestions come out when it is in use. */
+  /* cfg.bar: name, prompt and suggestions are the cells of one bar over the frame, so nothing on
+     the page makes room for it. */
   let head = null;
-  if (cfg.tab) {
+  if (cfg.bar) {
     head = document.createElement('div');
     head.className = 'lv-head';
     head.append($('.lv-pill', sel), under);
@@ -95,8 +95,6 @@ export default function live(root, cfg) {
       const left = Math.max(8 - x, Math.min(-10, o.width - 8 - x - w));
       head.style.left = `${left.toFixed(1)}px`;
       head.style.setProperty('--h', `${r.height.toFixed(1)}px`);
-      sel.classList.toggle('over', left + w > r.width - 4);
-      if (cfg.outline) cfg.outline(sel, r, left, w);
     } else if (tab) {
       const w = Math.min(380, o.width - 16);
       under.style.width = `${w}px`;
@@ -117,6 +115,10 @@ export default function live(root, cfg) {
     };
     f();
   };
+  /* a suggestion shows what it does: one word of it is set that way (mark: [word, class]) */
+  const shown = ({ say, mark: [word, how] = [] }) => (word
+    ? esc(say).replace(word, `<span class="as-${how}">${word}</span>`)
+    : esc(say));
   const targets = (p, s) => (s && s.on ? p.els.flatMap((e) => $$(s.on, e)) : p.els);
   const show = (p, hide) => {
     p.els.forEach((e) => {
@@ -209,7 +211,12 @@ export default function live(root, cfg) {
     if (c) c.textContent = count() || '';
   };
   const pillNow = () => {
-    if (cur) $('.lv-pill', sel).innerHTML = pill(cur.p, cur.p.num);
+    if (!cur) return;
+    const { p } = cur;
+    $('.lv-pill', sel).innerHTML = pill(p, p.num);
+    $$('.lv-sug button', under).forEach((b) => {
+      b.classList.toggle('on', p.steps.some((s) => s.say === p.asks[b.dataset.i]?.say));
+    });
   };
   const run = (p, i, said) => {
     const a = typeof i === 'object' ? i : p.asks[i];
@@ -275,11 +282,13 @@ export default function live(root, cfg) {
     cur = { el, p };
     sel.hidden = false;
     hov.hidden = true;
-    pillNow();
     if (p.steps.length) panel.classList.add('open');
     Object.values(parts).forEach((q) => q.card && q.card.classList.toggle('open', q === p));
+    $('.lv-no', head || under)?.remove();
     const ask = `Ask for a change to this ${p.kind || 'part'}`;
-    under.innerHTML = `${head ? prompt('Ask for a change', ask) : prompt(ask)}<div class="lv-sug">${p.asks.map((a, i) => `<button type="button" data-i="${i}">${esc(a.say)}</button>`).join('')}</div>`;
+    under.innerHTML = `${head ? prompt('Ask for a change', ask) : prompt(ask)}<div class="lv-sug">${p.asks.map((a, i) => `<button type="button" data-i="${i}">${head ? shown(a) : esc(a.say)}</button>`).join('')}</div>`;
+    pillNow();
+    if (head) head.classList.toggle('on-night', !!el.closest('.hero,.night,.dusk'));
     $$('.lv-sug button', under).forEach((b) => {
       b.onclick = () => run(p, +b.dataset.i);
     });
@@ -289,19 +298,14 @@ export default function live(root, cfg) {
       const v = $('input', f).value.trim();
       if (!v) return;
       const a = typed(p, el, v);
-      if (a.no) refuse(under, a.no);
+      if (a.no) refuse(head || under, a.no);
       else {
-        const no = $('.lv-no', under);
+        const no = $('.lv-no', head || under);
         if (no) no.remove();
         $('input', f).value = '';
         run(p, a, v);
       }
     };
-    if (cfg.dress) {
-      cfg.dress({
-        el, p, sel, head, under, run,
-      });
-    }
     place(sel, el, true);
     if (cfg.onselect) cfg.onselect(p);
     follow();

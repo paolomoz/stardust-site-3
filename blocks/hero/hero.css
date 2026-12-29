@@ -71,10 +71,3 @@ main > .section > .hero-wrapper {
     min-height: max(820px, 100svh);
   }
 }
-
-/* on a phone its suggestions hang below it, over the same gap */
-@media (width <= 760px) {
-  .hero [data-lp="lede"] {
-    margin-bottom: 52px;
-  }
-}

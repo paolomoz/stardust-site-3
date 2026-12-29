@@ -10,8 +10,9 @@ lifecycle: interim
 
 ## 2. Rules and reasons
 
-The headline can be changed by the visitor: Stardust Live runs on this very page (scripts/page-live.js), so the
-space for its prompt is kept from the first paint (`.asking`) and nothing moves when it arrives. The shader and Live
+The headline can be changed by the visitor: Stardust Live runs on this very page (scripts/page-live.js), so its
+prompt is a bar over the frame of the selected part, in the space that is there from the first paint, and nothing moves
+when it arrives. The shader and Live
 load when the words are painted.
 
 Authoring rows: the comment at the top of `blocks/hero/hero.js`.
