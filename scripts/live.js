@@ -11,6 +11,8 @@ import { closest, hued, read } from './ask.js';
 
 export const NOTE = 'There is no model behind this page. It understands size, weight, colour, spacing and exact words. In Stardust you can ask for anything.';
 const fmt = (v, u) => `${Math.round(v * 1000) / 1000}${u || ''}`;
+/* the width of the field in the bar (.lv-head .lv-ask in live.css) */
+const FIELD = 240;
 let uid = 0;
 
 /* one promise for every caller: loadCSS answers at once when the link is there, loaded or not */
@@ -48,6 +50,11 @@ export default function live(root, cfg) {
     head.className = 'lv-head';
     head.append($('.lv-pill', sel), under);
     sel.append(head);
+    /* the name of a part under the pointer is the first cell of that bar, in the same place */
+    const tag = document.createElement('div');
+    tag.className = 'lv-head lv-name';
+    tag.append($('.lv-pill', hov));
+    hov.append(tag);
     new ResizeObserver(() => cur && place(sel, cur.el, true)).observe(head);
   }
   const mine = (el) => (el && (el.closest('[data-live]') || document.body) === root ? el : null);
@@ -108,10 +115,13 @@ export default function live(root, cfg) {
     box.classList.toggle('below', y < 30);
     box.classList.toggle('flush', x < 10);
     if (tab && head) {
-      const w = head.offsetWidth;
+      const bar = $('.lv-head', box);
+      /* the width with the field open, also while it opens or before it is there */
+      const cell = $('.lv-pill', bar).offsetWidth;
+      const w = window.innerWidth > 760 ? cell + FIELD : head.offsetWidth;
       const left = Math.max(8 - x, Math.min(-10, o.width - 8 - x - w));
-      head.style.left = `${left.toFixed(1)}px`;
-      head.style.setProperty('--h', `${r.height.toFixed(1)}px`);
+      bar.style.left = `${left.toFixed(1)}px`;
+      bar.style.setProperty('--h', `${r.height.toFixed(1)}px`);
       /* the bar of a part that is taller than the view stays in the view */
       const top = cfg.top?.() || 0;
       const tall = r.height > 420;
@@ -120,7 +130,7 @@ export default function live(root, cfg) {
       box.classList.toggle('inside', inside);
       const stick = inside ? Math.max(0, Math.min(r.height - 90, top - r.top)) : 0;
       box.style.setProperty('--stick', `${stick.toFixed(1)}px`);
-      if (grips && cur) grips();
+      if (grips && cur && box === sel) grips();
     } else if (tab) {
       const w = Math.min(380, o.width - 16);
       under.style.width = `${w}px`;
@@ -236,21 +246,35 @@ export default function live(root, cfg) {
     const c = $('.lv-n', panel);
     if (c) c.textContent = count() || '';
   };
+  /* the name of a part and of what is around it, the same under the pointer and when selected */
+  const called = (box, el, p) => {
+    $('.lv-pill', box).innerHTML = pill(p, p.num);
+    if (!head) return;
+    $('.lv-head', box).classList.toggle('on-night', cfg.night ? cfg.night(el) : !!el.closest('.hero,.night,.dusk'));
+    const up = cfg.up?.(el);
+    if (!up) return;
+    const b = document.createElement(box === sel ? 'button' : 'span');
+    b.className = 'lv-up';
+    b.textContent = partOf(up).name;
+    if (box === sel) {
+      b.type = 'button';
+      b.setAttribute('aria-label', `Select the ${b.textContent.toLowerCase()} around it`);
+      b.onclick = () => select(up);
+    }
+    $('.lv-pill b', box).before(b);
+  };
+  /* the field comes out of the name */
+  const unfold = () => {
+    if (still || !head) return;
+    sel.classList.remove('opens');
+    sel.getBoundingClientRect();
+    sel.classList.add('opens');
+  };
   const pillNow = () => {
     if (!cur) return;
     const { p } = cur;
-    $('.lv-pill', sel).innerHTML = pill(p, p.num);
+    called(sel, cur.el, p);
     if (!head) return;
-    const up = cfg.up?.(cur.el);
-    if (up) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'lv-up';
-      b.textContent = partOf(up).name;
-      b.setAttribute('aria-label', `Select the ${b.textContent.toLowerCase()} around it`);
-      b.onclick = () => select(up);
-      $('.lv-pill b', sel).before(b);
-    }
     /* the first suggestion that is not on yet */
     const next = p.asks.find((a) => !p.steps.some((s) => s.say === a.say || s.said === a.say));
     $('input', under).placeholder = next ? next.say : 'Ask for a change';
@@ -398,6 +422,7 @@ export default function live(root, cfg) {
     if (cfg.can && !cfg.can(el)) return;
     const p = partOf(el, true);
     if (editing) keep(true);
+    if (cur?.el !== el) unfold();
     cur = { el, p };
     sel.hidden = false;
     hov.hidden = true;
@@ -410,7 +435,6 @@ export default function live(root, cfg) {
       : `${prompt(ask)}<div class="lv-sug">${p.asks.map((a, i) => `<button type="button" data-i="${i}">${esc(a.say)}</button>`).join('')}</div>`;
     if (head) takes();
     pillNow();
-    if (head) head.classList.toggle('on-night', cfg.night ? cfg.night(el) : !!el.closest('.hero,.night,.dusk'));
     $$('.lv-sug button', under).forEach((b) => {
       b.onclick = () => run(p, +b.dataset.i);
     });
@@ -517,8 +541,13 @@ export default function live(root, cfg) {
   root.addEventListener('focusout', (e) => {
     if (editing && e.target === editing.el) keep(true);
   });
-  root.addEventListener('pointerover', (e) => {
+  /* a part can grow under the pointer: its frame goes with it */
+  let pointed = null;
+  const grows = new ResizeObserver(() => !hov.hidden && pointed && place(hov, pointed, !!head));
+  let stale = false;
+  const over = (e) => {
     if (e.pointerType === 'touch') return;
+    stale = false;
     const el = find(e.target);
     if (!el || e.target.closest('.lv-layer') || (cur && cur.el === el) || editing) {
       hov.hidden = true;
@@ -527,10 +556,16 @@ export default function live(root, cfg) {
     const p = partOf(el);
     if (!p) return;
     hov.hidden = false;
-    const up = cfg.up?.(el);
-    $('.lv-pill', hov).innerHTML = pill(up ? { ...p, path: partOf(up).name } : p, p.num);
-    place(hov, el);
-  });
+    called(hov, el, p);
+    place(hov, el, !!head);
+    if (pointed === el) return;
+    pointed = el;
+    grows.disconnect();
+    grows.observe(el);
+  };
+  root.addEventListener('pointerover', over);
+  /* after a scroll the pointer can be on a part without having entered it */
+  root.addEventListener('pointermove', (e) => stale && over(e));
   root.addEventListener('pointerleave', () => {
     hov.hidden = true;
   });
@@ -573,6 +608,7 @@ export default function live(root, cfg) {
   if (cfg.top) {
     window.addEventListener('scroll', () => {
       hov.hidden = true;
+      stale = true;
       if (cur) place(sel, cur.el, true);
     }, { passive: true });
   }

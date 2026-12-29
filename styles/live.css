@@ -142,9 +142,15 @@
 
 /* the prompt of the page itself: name and prompt are one bar over the frame, white on the night and
    navy on the day. The handles are the tiles of the shader. */
-.lv-sel:has(.lv-head)::before {
+:is(.lv-sel, .lv-hov):has(.lv-head)::before {
   border-width: 1px;
   border-radius: 0;
+}
+
+/* under the pointer: the same frame, lighter, and the same name. Selected, the frame gets its
+   tiles and the name its field */
+.lv-hov:has(.lv-head)::before {
+  border-color: rgb(231 165 45 / 65%);
 }
 
 .lv-sel:has(.lv-head)::after {
@@ -188,6 +194,10 @@
   background: #fff;
 }
 
+.lv-head.lv-name {
+  pointer-events: none;
+}
+
 .lv-head .lv-pill {
   height: 100%;
   padding: 0 12px 0 11px;
@@ -201,6 +211,8 @@
 }
 
 .lv-head .lv-up {
+  display: inline-flex;
+  align-items: center;
   height: 100%;
   margin: 0;
   padding: 0 7px 0 0;
@@ -239,7 +251,7 @@
   top: 16px;
 }
 
-.lv-sel.inside .lv-head {
+:is(.lv-sel, .lv-hov).inside .lv-head {
   top: calc(var(--stick, 0px) + 12px);
   bottom: auto;
   margin-left: 22px;
@@ -284,6 +296,44 @@
   border-radius: 0;
   background: var(--color-gold);
   color: var(--color-navy);
+}
+
+.lv-sel.opens .lv-head .lv-under {
+  animation: lv-field 0.32s var(--ease-out);
+}
+
+.lv-sel.opens:has(.lv-head)::after {
+  animation: lv-tiles 0.32s var(--ease-out);
+}
+
+.lv-sel.opens :is(.lv-grips, .lv-paints, .lv-cols) {
+  animation: lv-late 0.4s;
+}
+
+@keyframes lv-field {
+  from {
+    width: 0;
+    overflow: clip;
+  }
+
+  to {
+    width: 240px;
+    overflow: clip;
+  }
+}
+
+@keyframes lv-tiles {
+  from {
+    inset: -6px -10px;
+    opacity: 0;
+  }
+}
+
+@keyframes lv-late {
+  0%,
+  40% {
+    opacity: 0;
+  }
 }
 
 .lv-head .lv-under {
@@ -381,6 +431,10 @@
   .lv-head {
     width: max(100% + 20px, min(330px, 100vw - 24px));
     height: 38px;
+  }
+
+  .lv-sel.opens .lv-head .lv-under {
+    animation: lv-late 0.4s;
   }
 
   .lv-head :is(.lv-under, .lv-ask) {
@@ -832,18 +886,65 @@
   }
 }
 
-/* the whole page can be edited: the switch, and what waits meanwhile */
+/* the whole page can be edited: the switch looks like a part that is selected */
 .edit-switch {
+  --out: 0px;
+
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   min-height: 42px;
-  margin-right: 14px;
-  padding: 0;
+  margin-right: 10px;
+  padding: 0 11px 0 13px;
   border: 0;
   background: none;
   color: var(--color-white);
-  font: 450 15.5px/1 var(--font-sans);
+  font: 450 15px/1 var(--font-sans);
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.edit-switch::before,
+.edit-switch::after {
+  content: "";
+  position: absolute;
+  inset: calc(3px - var(--out));
+  z-index: -1;
+  border: 1px solid rgb(231 165 45 / 55%);
+  transition:
+    inset 0.35s var(--ease-out),
+    background-color 0.25s,
+    border-color 0.25s;
+}
+
+/* the corner tiles */
+.edit-switch::after {
+  --tile: linear-gradient(var(--color-gold), var(--color-gold)) no-repeat;
+
+  inset: calc(0px - var(--out));
+  border: 0;
+  background:
+    var(--tile) 0 0 / 6px 6px,
+    var(--tile) 100% 0 / 6px 6px,
+    var(--tile) 0 100% / 6px 6px,
+    var(--tile) 100% 100% / 6px 6px;
+}
+
+/* the word gets heavier in the room it already has */
+.edit-switch b {
+  display: inline-grid;
+  font-weight: 500;
+  transition: font-weight 0.35s var(--ease-out);
+}
+
+.edit-switch b::after {
+  content: "Edit";
+  height: 0;
+  overflow: hidden;
+  font-weight: 800;
+  visibility: hidden;
 }
 
 .edit-switch i {
@@ -865,27 +966,231 @@
   transition: transform 0.35s var(--ease-out);
 }
 
+.edit-switch .es-hand {
+  position: absolute;
+  right: 14px;
+  top: 21px;
+  width: 20px;
+  height: 20px;
+  fill: var(--color-white);
+  stroke: var(--color-navy);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.edit-switch:hover {
+  --out: 2px;
+}
+
+.edit-switch:hover::before {
+  border-color: var(--color-gold);
+}
+
+.edit-switch:hover b {
+  font-weight: 800;
+}
+
 .edit-switch:hover i {
   border-color: var(--color-gold);
 }
 
-.edit-switch[aria-checked="true"] i {
+.edit-switch:not([aria-checked="true"]):hover i::before {
+  transform: translateX(5px);
+}
+
+.edit-switch[aria-checked="true"] {
+  color: var(--color-navy);
+}
+
+.edit-switch[aria-checked="true"]::before {
   border-color: var(--color-gold);
   background: var(--color-gold);
 }
 
-.edit-switch[aria-checked="true"] i::before {
+.edit-switch[aria-checked="true"] b {
+  font-weight: 800;
+}
+
+.edit-switch[aria-checked="true"] i {
+  border-color: var(--color-navy);
   background: var(--color-navy);
+}
+
+.edit-switch[aria-checked="true"] i::before {
   transform: translateX(16px);
+}
+
+/* the act: a pointer comes, tries the tile, and lets it go */
+.edit-switch.invite .es-hand {
+  animation: es-hand 3s var(--ease-out);
+}
+
+.edit-switch.invite i::before {
+  animation: es-tile 3s ease-in-out;
+}
+
+.edit-switch.invite b {
+  animation: es-word 3s ease-in-out;
+}
+
+.edit-switch.invite::before,
+.edit-switch.invite::after {
+  animation: es-frame 3s ease-in-out;
+}
+
+@keyframes es-hand {
+  0% {
+    opacity: 0;
+    transform: translate(52px, 46px);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  34%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+
+  40%,
+  60% {
+    transform: scale(0.84);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(26px, 40px);
+  }
+}
+
+@keyframes es-tile {
+  0%,
+  40%,
+  78%,
+  100% {
+    transform: none;
+  }
+
+  54%,
+  64% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes es-word {
+  0%,
+  40%,
+  84%,
+  100% {
+    font-weight: 500;
+  }
+
+  54%,
+  66% {
+    font-weight: 800;
+  }
+}
+
+@keyframes es-frame {
+  0%,
+  38%,
+  84%,
+  100% {
+    transform: none;
+  }
+
+  54%,
+  66% {
+    transform: scale(1.03, 1.12);
+  }
+}
+
+@media (861px <= width <= 980px) {
+  .edit-switch .es-this {
+    display: none;
+  }
 }
 
 .header nav .edit-switch {
   justify-content: space-between;
   width: 100%;
   min-height: 48px;
+  margin-top: 6px;
   padding: 0 14px;
-  border-top: 1px solid var(--color-box);
   font-size: 17px;
+}
+
+/* on a phone the switch is behind the menu: a tile says that something is there */
+@media (width <= 860px) {
+  .editable:not(.tried) .header .menu {
+    position: relative;
+  }
+
+  .editable:not(.tried) .header .menu::after {
+    content: "";
+    position: absolute;
+    right: -3px;
+    top: -3px;
+    width: 8px;
+    height: 8px;
+    background: var(--color-gold);
+  }
+}
+
+/* what can be selected, for a moment (glow.js) */
+.lv-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 29;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.lv-glow i {
+  --wash: rgb(231 165 45 / 8%);
+
+  position: absolute;
+  outline: 1px solid var(--color-gold);
+  outline-offset: 5px;
+  background: var(--wash);
+  box-shadow: 0 0 0 5px var(--wash);
+}
+
+.lv-glow i.on-night {
+  --wash: rgb(94 128 205 / 12%);
+}
+
+/* the name as on the bar, smaller */
+.lv-glow span {
+  position: absolute;
+  left: -6px;
+  bottom: calc(100% + 9px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 3px;
+  background: var(--color-navy);
+  color: var(--color-white);
+  font: 600 11.5px/1 var(--font-sans);
+  white-space: nowrap;
+}
+
+.lv-glow span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--color-gold);
+}
+
+.lv-glow .on-night span {
+  background: #fff;
+  color: var(--color-navy);
 }
 
 /* the switch stays at hand */

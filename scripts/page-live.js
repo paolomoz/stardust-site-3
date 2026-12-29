@@ -5,11 +5,12 @@
 import {
   $, $$, el,
 } from './dom.js';
+import glow from './glow.js';
 import handles from './handles.js';
 import live, { loadLiveStyles, panelHtml } from './live.js';
 import readPart from './ask-blocks.js';
 import {
-  LIST, describe, isNight, parentOf, partAt,
+  LIST, describe, isNight, parentOf, partAt, shown,
 } from './page-parts.js';
 
 const heading = (path, weight, more) => ({
@@ -77,14 +78,31 @@ const PARTS = {
   say: { ...heading('', 300), name: 'Statement', edit: false },
 };
 
-/* the switch in the header: a tile that moves, as in the shader */
+/* the switch in the header is dressed as a selected part: the frame, the corner tiles, and a tile
+   that moves. Until it is used, a pointer comes by now and then, tries it, and leaves */
 const switcher = (flip) => {
   const b = el('button', 'edit-switch');
   b.type = 'button';
   b.setAttribute('role', 'switch');
   b.setAttribute('aria-checked', 'false');
-  b.innerHTML = '<span>Edit page</span><i aria-hidden="true"></i>';
-  b.onclick = () => flip();
+  b.innerHTML = '<span><b>Edit</b><span class="es-this"> this</span> page</span><i aria-hidden="true"></i><svg class="es-hand" viewBox="0 0 16 16" aria-hidden="true"><path d="m2 2 11.500 4.700-5 1.800-1.800 5z"/></svg>';
+  let tried = false;
+  const invite = () => {
+    if (tried || !b.checkVisibility() || b.matches(':hover, :focus-visible')) return;
+    b.classList.remove('invite');
+    /* read the size: the act starts again */
+    b.getBoundingClientRect();
+    b.classList.add('invite');
+  };
+  b.onanimationend = (e) => { if (e.animationName === 'es-hand') b.classList.remove('invite'); };
+  b.onpointerenter = () => b.classList.remove('invite');
+  [2600, 12000].forEach((t) => setTimeout(() => window.scrollY < 60 && invite(), t));
+  b.onclick = () => {
+    tried = true;
+    b.classList.remove('invite');
+    document.body.classList.add('tried');
+    flip();
+  };
   /* wide: beside the buttons; narrow: under the chapters, behind the menu */
   const narrow = window.matchMedia('(width <= 860px)');
   const lay = () => {
@@ -95,6 +113,9 @@ const switcher = (flip) => {
     return true;
   };
   narrow.addEventListener('change', lay);
+  $('header').addEventListener('click', (e) => {
+    if (narrow.matches && e.target.closest('.menu')) setTimeout(invite, 350);
+  });
   if (!lay()) {
     const wait = new MutationObserver(() => lay() && wait.disconnect());
     wait.observe($('header'), { childList: true, subtree: true });
@@ -142,12 +163,20 @@ export default async function pageLive(hero) {
   /* the whole page: a click selects and nothing else happens. What the blocks do with the pointer
      waits */
   const reached = [];
+  let understood = false;
+  const hint = glow({
+    list: shown,
+    name: (n) => describe(n).name,
+    night: isNight,
+    skip: (n) => n === page.now(),
+  });
   const button = switcher(() => {
     editing = !editing;
     button.setAttribute('aria-checked', editing);
     document.body.classList.toggle('editing', editing);
     $('.header.open .menu')?.click();
     if (editing) {
+      hint.start(button, understood);
       $$(LIST).forEach((n) => {
         if (n.tabIndex >= 0 || partAt(n) !== n) return;
         n.tabIndex = 0;
@@ -155,6 +184,7 @@ export default async function pageLive(hero) {
       });
       panel.classList.add('open');
     } else {
+      hint.stop();
       reached.splice(0).forEach((n) => n.removeAttribute('tabindex'));
       const now = page.now();
       if (now && !isOpen(now)) page.drop();
@@ -171,11 +201,15 @@ export default async function pageLive(hero) {
     e.stopPropagation();
     if (e.type === 'click') {
       e.preventDefault();
-      if (n && !(n === page.now() && e.detail > 1)) page.pick(n, e.pointerType === 'touch');
+      if (n && !(n === page.now() && e.detail > 1)) {
+        understood = true;
+        hint.stop();
+        page.pick(n, e.pointerType === 'touch');
+      }
     }
     if (e.type === 'dblclick') page.rewrite(e);
   };
-  ['click', 'dblclick', 'pointerdown', 'pointerenter', 'mouseenter', 'dragstart'].forEach((k) => {
+  ['click', 'dblclick', 'pointerdown', 'pointerenter', 'mouseenter', 'focus', 'focusin', 'dragstart'].forEach((k) => {
     $$('main, footer').forEach((n) => n.addEventListener(k, hold, true));
   });
 }

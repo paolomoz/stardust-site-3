@@ -300,7 +300,7 @@ async def edit(x):
             await touch('.header .menu')
             await w(300)
         await touch('.edit-switch')
-        await w(500)
+        await w(700)
 
     async def at(s, up=170):
         await p.evaluate("([s,u])=>scrollTo({top:document.querySelector(s).getBoundingClientRect().top+scrollY-u,behavior:'instant'})", [s, up])
@@ -315,6 +315,21 @@ async def edit(x):
     before = await p.evaluate("document.querySelector('main').getBoundingClientRect().height")
     await switch()
     x.ok('switch on', await p.get_attribute('.edit-switch', 'aria-checked'), 'true')
+    lit = "document.querySelectorAll('.lv-glow i').length"
+    x.ok('the parts show themselves', await p.evaluate(lit), lambda v: v >= 3)
+    await x.snap('glow')
+    await w(3000)
+    x.ok('and stop', await p.evaluate(lit), 0)
+    if wide:
+        # the name under the pointer is the first cell of the bar of the selected part
+        cell = "(b)=>{const p=document.querySelector(`body > .lv-layer ${b}:not([hidden]) .lv-pill`),r=p?.getBoundingClientRect();return p&&[r.x,r.y,r.width,r.height,getComputedStyle(p.parentElement).backgroundColor,p.textContent].join()}"
+        await p.hover('.hero .button.primary', force=True)
+        await w(300)
+        hovered = await p.evaluate(cell, '.lv-hov')
+        await p.mouse.down()
+        await p.mouse.up()
+        await w(700)
+        x.ok('the name stays where it was', await p.evaluate(cell, '.lv-sel'), lambda v: v and v == hovered)
     x.ok('the page keeps its height', await p.evaluate("document.querySelector('main').getBoundingClientRect().height"), before)
     await at('.bento')
     await touch('.bento .bc h3')
@@ -324,9 +339,9 @@ async def edit(x):
     await ask('make it bolder')
     await w(900)
     x.ok('card title bolder', float(await x.css('.bento .bc h3', 'font-weight')), lambda v: v > 300)
-    await touch('.lv-up')
+    await touch('.lv-sel .lv-up')
     await w(400)
-    await touch('.lv-up')
+    await touch('.lv-sel .lv-up')
     await w(500)
     x.ok('the grid', await p.evaluate(name), lambda v: 'Cards' in v)
     was = await p.evaluate(cols)

@@ -84,10 +84,10 @@ export const partAt = (t) => {
   return null;
 };
 /* a line that holds only links or buttons is not worth a stop of its own */
+const bare = (n) => n.matches('p, li') && [...n.childNodes].every((c) => (c.nodeType === 1 ? c.matches('.button, a, button, :has(> .button)') : !c.textContent.trim()));
 export const parentOf = (el) => {
   let up = partAt(el.parentElement);
-  const bare = (n) => [...n.childNodes].every((c) => (c.nodeType === 1 ? c.matches('.button, a, button, :has(> .button)') : !c.textContent.trim()));
-  while (up?.matches('p, li') && bare(up)) up = partAt(up.parentElement);
+  while (up && bare(up)) up = partAt(up.parentElement);
   return up;
 };
 export const isNight = (el) => !!el.closest(NIGHT);
@@ -102,3 +102,8 @@ export const describe = (el) => {
 };
 /* all of them, for the keyboard */
 export const LIST = `:is(main, footer) :is(${RULES.map(([s]) => s).join(', ')})`;
+/* the ones to show when editing starts: what is in the sections, not the sections and rows
+   around it */
+const AROUND = '.section, .hero, .footer, .bento, .skill-row, .columns, .compare, .seed-view, p a:not(.button), .column *';
+export const shown = () => [...document.querySelectorAll(`${LIST}, .ov, [data-lp="say"]`)]
+  .filter((n) => !n.matches(AROUND) && !bare(n) && partAt(n) === n);
