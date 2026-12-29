@@ -409,7 +409,8 @@ async def canvas(x):
         await w(1300)
     x.ok('no doors before editing', await p.evaluate("document.querySelectorAll('.cv-door').length"), 0)
     await switch()
-    x.ok('a door for each section and the page', await p.evaluate("document.querySelectorAll('.cv-door').length === document.querySelectorAll('main > .section').length + 2"), True)
+    # the backend leaves an empty section where the metadata was
+    x.ok('a door for each section and the page', await p.evaluate("document.querySelectorAll('.cv-door').length === document.querySelectorAll('main > .section:has(> *)').length + 2"), True)
     if not wide:
         await p.click('.header .menu')
     await x.show('.bento')
@@ -468,14 +469,14 @@ async def canvas(x):
     x.ok('nothing spills', await p.evaluate('document.documentElement.scrollWidth <= innerWidth'), True)
     await x.snap('used')
     await door('the whole page')
-    x.ok('the page has all of its sections', await p.evaluate("document.querySelectorAll('.cv-page main > .section').length === document.querySelectorAll('body > main > .section').length"), True)
+    x.ok('the page has all of its sections', await p.evaluate("document.querySelectorAll('.cv-page main > .section:has(> *)').length === document.querySelectorAll('body > main > .section:has(> *)').length"), True)
     await ask('two directions', 3600)
     x.ok('pages side by side', await p.evaluate(frames), 3)
     x.ok('no id twice', await p.evaluate("(()=>{const i=[...document.querySelectorAll('[id]')].map((n)=>n.id);return i.filter((n,k)=>i.indexOf(n)!==k)})()"), [])
     await x.snap('page')
     await p.click('.cv-use')
     await w(1500)
-    x.ok('the whole page wears it', await p.evaluate("[...document.querySelectorAll('body > main > .section, footer .footer-wrapper, footer.footer-wrapper')].every((n)=>n.dataset.look)"), True)
+    x.ok('the whole page wears it', await p.evaluate("[...document.querySelectorAll('body > main > .section:has(> *), footer .footer-wrapper, footer.footer-wrapper')].every((n)=>n.dataset.look)"), True)
     if not await p.evaluate("document.querySelector('.lv-reset').checkVisibility()"):
         await p.click('.float header b')
         await w(300)
