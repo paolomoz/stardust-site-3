@@ -305,6 +305,7 @@ export default function live(root, cfg) {
     if (seen) {
       seen.disconnect();
       seen.observe(el);
+      dock.classList.toggle('on-night', !!el.closest('.hero,.night,.dusk'));
     }
     if (cfg.onselect) cfg.onselect(p);
     follow();

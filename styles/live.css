@@ -140,44 +140,100 @@
   bottom: 12px;
 }
 
-/* the prompt of the page itself: always in the same place, tagged as the frame it speaks for */
+/* the prompt of the page itself: always in the same place, tagged as the frame it speaks for. Over the
+   night it is the brightest thing there; over the day it is dark. */
 .lv-dock {
+  --face: var(--color-navy);
+  --ink: var(--color-white);
+  --soft: var(--color-quiet);
+  --chip: var(--color-box);
+  --edge: var(--color-morning);
+
   position: fixed;
   left: 50%;
-  bottom: 36px;
+  bottom: 14px;
   z-index: 43;
   width: min(100% - 24px, 600px);
-  padding: 6px 8px 8px;
-  border: 2px solid var(--color-gold);
-  border-radius: 0 16px 16px;
-  background: var(--color-navy);
-  box-shadow: 0 24px 70px -18px rgb(6 10 20 / 80%);
+  padding: 8px 10px 10px;
+  border: 3px solid var(--color-gold);
+  border-radius: 0 20px 20px;
+  background: var(--face);
+  box-shadow: 0 24px 70px -14px rgb(6 10 20 / 70%);
   translate: -50% 0;
   transition:
-    opacity 0.3s,
-    translate 0.6s var(--ease-out),
+    opacity 0.4s,
+    translate 0.9s var(--ease-out),
+    background-color 0.3s,
     visibility 0s;
+}
+
+.lv-dock.on-night {
+  --face: #fff;
+  --ink: var(--color-navy);
+  --soft: var(--color-slate);
+  --chip: var(--color-board);
+  --edge: transparent;
+
+  box-shadow: none; /* the light behind it is made of tiles: nothing soft over it */
 }
 
 .lv-dock.away {
   opacity: 0;
   visibility: hidden;
-  translate: -50% 28px;
+  translate: -50% 60px;
   transition:
     opacity 0.2s,
     translate 0.4s,
     visibility 0s 0.4s;
 }
 
+.lv-dock:focus-within {
+  outline: 4px solid rgb(231 165 45 / 40%);
+}
+
 .lv-dock > .lv-pill {
   position: absolute;
-  left: -2px;
+  left: -3px;
   bottom: 100%;
-  border-radius: 12px 10px 0 0;
+  height: 30px;
+  padding-right: 14px;
+  border-radius: 14px 12px 0 0;
+  font-size: 13.5px;
+  line-height: 30px;
 }
 
 .lv-dock .lv-under {
   position: static;
+}
+
+.lv-dock .lv-ask {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.lv-dock .lv-under .lv-ask input {
+  height: 46px;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.lv-dock .lv-ask input::placeholder {
+  color: var(--soft);
+}
+
+.lv-dock .lv-send {
+  width: 42px;
+  height: 42px;
+  margin-right: 0;
+  background: var(--color-electric);
+  box-shadow: none;
+  color: var(--color-white);
+}
+
+.lv-dock .lv-send:hover {
+  background: var(--color-electric-hi);
 }
 
 .lv-dock .lv-sug {
@@ -188,20 +244,18 @@
 
 .lv-dock .lv-sug button {
   flex: none;
+  min-height: 36px;
+  padding: 0 13px;
+  border-color: var(--edge);
+  background: var(--chip);
+  color: var(--ink);
+  font-size: 14px;
 }
 
-.lv-dock .lv-ask {
-  padding: 0;
-  border: 0;
-  box-shadow: none;
-}
-
-.lv-dock .lv-ask input {
-  height: 40px;
-}
-
-.lv-dock:focus-within {
-  outline: 3px solid rgb(231 165 45 / 35%);
+.lv-dock .lv-sug button:hover {
+  border-color: var(--color-electric);
+  background: var(--color-electric);
+  color: var(--color-white);
 }
 
 .lv-dock .lv-no {
@@ -633,9 +687,9 @@ body:not(.lv-hand) [data-lp] {
 /* one line where there is room: words, suggestions, send */
 @media (width >= 861px) {
   .lv-dock {
-    bottom: 32px;
-    width: 780px;
-    padding: 6px 8px;
+    bottom: 70px;
+    width: 840px;
+    padding: 9px 10px;
   }
 
   .lv-dock .lv-under {
@@ -658,28 +712,25 @@ body:not(.lv-hand) [data-lp] {
 
   .lv-dock .lv-send {
     order: 2;
-    margin-left: 4px;
+    margin-left: 6px;
   }
 
   .lv-dock .lv-no {
     position: absolute;
-    right: -2px;
-    bottom: calc(100% + 8px);
-    max-width: 560px;
+    right: -3px;
+    bottom: calc(100% + 12px);
+    max-width: 580px;
   }
 }
 
-@media (width <= 1520px) {
+/* the list of changes stands above the prompt where they would meet */
+@media (width <= 1580px) {
   .float {
-    bottom: 132px;
+    bottom: 184px;
   }
 }
 
 @media (width <= 760px) {
-  .lv-dock {
-    bottom: 12px;
-  }
-
   .float {
     left: 12px;
     right: 12px;
@@ -690,7 +741,7 @@ body:not(.lv-hand) [data-lp] {
 
 @media (width <= 860px) {
   .float {
-    bottom: 160px;
+    bottom: 170px;
   }
 }
 
