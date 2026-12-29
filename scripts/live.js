@@ -96,6 +96,7 @@ export default function live(root, cfg) {
       head.style.left = `${left.toFixed(1)}px`;
       head.style.setProperty('--h', `${r.height.toFixed(1)}px`);
       sel.classList.toggle('over', left + w > r.width - 4);
+      if (cfg.outline) cfg.outline(sel, r, left, w);
     } else if (tab) {
       const w = Math.min(380, o.width - 16);
       under.style.width = `${w}px`;
@@ -296,6 +297,11 @@ export default function live(root, cfg) {
         run(p, a, v);
       }
     };
+    if (cfg.dress) {
+      cfg.dress({
+        el, p, sel, head, under, run,
+      });
+    }
     place(sel, el, true);
     if (cfg.onselect) cfg.onselect(p);
     follow();

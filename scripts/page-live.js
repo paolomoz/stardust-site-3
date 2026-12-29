@@ -2,8 +2,12 @@
    the statement can be changed. The cards are not a part to change: a click opens them. What was
    changed is listed in a small panel with one way back. */
 import {
-  $, $$, el, still,
+  $, $$, el,
 } from './dom.js';
+import { loadCSS } from './aem.js';
+import {
+  dress, outline, switcher, typeOnce,
+} from './ask-options.js';
 import live, { loadLiveStyles, panelHtml } from './live.js';
 
 const heading = (path, weight, more) => ({
@@ -71,28 +75,8 @@ const PARTS = {
   say: { ...heading('', 300), name: 'Statement', edit: false },
 };
 
-/* an example typed into the empty prompt, once, so that it is seen; a hand on it ends it */
-const typeOnce = (input, text) => {
-  if (still || !input) return;
-  const rest = input.placeholder;
-  let at = 0;
-  let timer = 0;
-  const stop = () => {
-    clearTimeout(timer);
-    input.placeholder = rest;
-    input.removeEventListener('focus', stop);
-  };
-  const step = () => {
-    at += 1;
-    input.placeholder = `${text.slice(0, at)}|`;
-    timer = at < text.length ? setTimeout(step, 85) : setTimeout(stop, 2200);
-  };
-  input.addEventListener('focus', stop);
-  timer = setTimeout(step, 1100);
-};
-
 export default async function pageLive(hero) {
-  await loadLiveStyles();
+  await Promise.all([loadLiveStyles(), loadCSS(`${window.hlx.codeBasePath}/styles/ask-options.css`)]);
   const h1 = $('h1', hero);
   const parts = { ...PARTS, h1: heading('Hero', 250, carry(h1)) };
   const reach = (scope) => $$('[data-lp]', scope).forEach((n) => {
@@ -108,13 +92,17 @@ export default async function pageLive(hero) {
     parts,
     panel,
     tab: true,
+    dress,
+    outline,
     onchange: (n) => { if (!n) panel.classList.remove('open'); },
   });
   $('.lv-reset', panel).onclick = () => page.reset();
-  if (window.scrollY < window.innerHeight) {
+  const open = () => {
     page.select('h1', true);
     typeOnce($('.lv-head input'), parts.h1.asks[0].say);
-  }
+  };
+  if (window.scrollY < window.innerHeight) open();
+  switcher(open);
 
   /* the chapters below, as soon as they are there */
   const rest = () => {

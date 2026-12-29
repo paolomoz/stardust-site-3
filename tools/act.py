@@ -60,7 +60,11 @@ async def hero(x):
     x.ok('h1 selected', await p.evaluate("!!document.querySelector('body > .lv-layer .lv-sel:not([hidden])')"), True)
     await p.click('.lv-head input')
     await w(700)
-    await p.click('.lv-head .lv-sug button:has-text("carry the light")')
+    if 'ask=b' in URL:
+        for k in ('ArrowDown', 'ArrowDown', 'Enter'):
+            await p.keyboard.press(k)
+    else:
+        await p.click('.lv-head .lv-sug button:has-text("carry the light")')
     await w(1700)
     x.ok('Live is gold', await x.css('h1 em', 'color'), 'rgb(231, 165, 45)')
     x.ok('panel open', await x.css('.float', 'visibility'), 'visible')
