@@ -70,7 +70,7 @@
   content: "";
   position: absolute;
   inset: -6px -10px;
-  border: 2px solid var(--color-gold);
+  border: 2px solid var(--edge, var(--color-gold));
   border-radius: 0 12px 12px;
 }
 
@@ -153,8 +153,17 @@
   border-color: rgb(231 165 45 / 65%);
 }
 
+/* gold does not show on gold */
+.on-gold {
+  --edge: var(--color-navy);
+}
+
+.lv-hov.on-gold:has(.lv-head)::before {
+  border-color: rgb(18 27 46 / 60%);
+}
+
 .lv-sel:has(.lv-head)::after {
-  --t: linear-gradient(var(--color-gold), var(--color-gold));
+  --t: linear-gradient(var(--edge, var(--color-gold)), var(--edge, var(--color-gold)));
 
   content: "";
   position: absolute;
@@ -503,7 +512,7 @@
   content: "";
   width: 18px;
   height: 3px;
-  background: var(--color-gold);
+  background: var(--edge, var(--color-gold));
   transition: transform 0.2s var(--ease-out);
 }
 
@@ -604,7 +613,7 @@
 .lv-grip.round::before {
   width: 7px;
   height: 7px;
-  border: 1.5px solid var(--color-gold);
+  border: 1.5px solid var(--edge, var(--color-gold));
   border-radius: 50%;
   background: none;
 }
@@ -615,7 +624,7 @@
   top: calc(100% + 3px);
   left: 50%;
   padding: 0 7px;
-  background: var(--color-gold);
+  background: var(--edge, var(--color-gold));
   color: var(--color-navy);
   font: 600 12px/20px var(--font-sans);
   font-variant-numeric: tabular-nums;
@@ -1672,5 +1681,127 @@ body:not(.lv-hand) [data-lp] {
 @keyframes spin {
   to {
     transform: rotate(1turn);
+  }
+}
+
+/* the ways out to the canvas while the page is edited (scripts/doors.js) */
+.cv-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 31;
+  pointer-events: none;
+}
+
+.cv-slot {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.cv-door {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px 0 11px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--color-gold);
+  color: var(--color-navy);
+  font: 600 13px/1 var(--font-sans);
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+/* two frames: the one it is, and one beside it */
+.cv-door i {
+  width: 15px;
+  height: 9px;
+  background:
+    linear-gradient(currentcolor, currentcolor) 0 0 / 6px 9px no-repeat,
+    linear-gradient(currentcolor, currentcolor) 100% 0 / 6px 9px no-repeat;
+  opacity: 0.9;
+}
+
+.cv-door:hover {
+  background: #f0b548;
+}
+
+.cv-door:focus-visible {
+  outline: 2px solid var(--color-electric);
+  outline-offset: 2px;
+}
+
+.cv-slot .cv-door {
+  position: sticky;
+  top: calc(var(--nav-height) + 14px);
+  width: fit-content;
+  margin: 0 16px 0 auto;
+  translate: 0 14px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cv-slot.on-gold .cv-door {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.cv-slot.on .cv-door,
+.cv-slot .cv-door:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .cv-slot .cv-door {
+    position: static;
+    opacity: 1;
+  }
+}
+
+.cv-door.whole {
+  align-self: center;
+  height: 36px;
+  margin-right: 10px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--color-gold);
+  color: var(--color-white);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.cv-door.whole i {
+  color: var(--color-gold);
+}
+
+.cv-door.whole:hover {
+  background: var(--color-box);
+}
+
+.header nav .cv-door.whole {
+  width: 100%;
+  height: 46px;
+  margin: 6px 0 0;
+  font-size: 17px;
+}
+
+/* the last cell of the bar */
+.lv-head .lv-out {
+  flex: none;
+  height: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0 3px 3px 0;
+  background: var(--color-gold);
+  color: var(--color-navy);
+  font: 600 13px/1 var(--font-sans);
+}
+
+.lv-head .lv-out:hover {
+  background: #f0b548;
+}
+
+@media (861px <= width <= 1060px) {
+  .editing .header .tools .button.secondary {
+    display: none;
   }
 }

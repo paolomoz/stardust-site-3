@@ -188,6 +188,20 @@ export function signature(scene, o) {
     }
     paint(mode === 2 ? 'field' : 'split', cv, s);
   });
+  /* other colours: for a look with another ground (looks.js) */
+  cv.retone = (name) => {
+    s.tone = TONE[name || o.tone].map(hex);
+    if (last) paint(mode === 2 ? 'field' : 'split', cv, s);
+  };
+  /* one frame, for a copy of a canvas that has not been on screen yet */
+  cv.draw = () => {
+    if (last || !cv.clientWidth) return;
+    s.dpr = 1;
+    s.pr = 0.8 * (o.max || 1);
+    cv.width = cv.clientWidth;
+    cv.height = cv.clientHeight;
+    paint(mode === 2 ? 'field' : 'split', cv, s);
+  };
   if (still) {
     new ResizeObserver(kick).observe(cv);
     if (mode === 1) window.addEventListener('scroll', kick, { passive: true });

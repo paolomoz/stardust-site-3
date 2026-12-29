@@ -1,7 +1,9 @@
 """act.py <url> [width...]: act out the EDS page and assert what changed: hero, overlay, board, cards, dialogs, seeds,
-compare, steps, install, menu, anchors, edit mode. Each part runs in its own page, a few at a time."""
+compare, steps, install, menu, anchors, edit mode,
+canvas. Each part runs in its own page, a few at a time. ONLY=canvas,edit in the environment runs those parts."""
 import asyncio
 import io
+import os
 import sys
 from pathlib import Path
 
@@ -13,6 +15,7 @@ WIDTHS = [int(x) for x in sys.argv[2:]] or [1440, 390]
 OUT = Path('/private/tmp/stardust-act')
 OUT.mkdir(parents=True, exist_ok=True)
 BAD = []
+ONLY = [n for n in os.environ.get('ONLY', '').split(',') if n]
 
 DLG = '''(d)=>{const q=(s)=>d.querySelector(s),box=(e)=>e.getBoundingClientRect(),p=box(q('.dlg-panel')),a=box(q('.dlg-art')),r=q('.dlg-rise'),
 m=r.querySelector(':scope>[class^=a-],:scope>.m'),b=box(r),k=m&&box(m),h=box(q('.dlg-head'));
@@ -381,6 +384,89 @@ async def edit(x):
     x.ok('all back', (await p.evaluate(cols), await p.evaluate("[...document.querySelectorAll('.bento, .bento > .bc, .bento h3')].filter((e)=>e.getAttribute('style')).length")), (was, 0))
 
 
+async def canvas(x):
+    p, w = x.p, x.p.wait_for_timeout
+    wide = x.w > 860
+    frames = "document.querySelectorAll('.cv-frame').length"
+    look = "document.querySelector('.bento-container').dataset.look || ''"
+    said = "document.querySelector('.cv-say').textContent"
+
+    async def ask(t, ms=1800):
+        await p.fill('.cv-dock input', t)
+        await p.keyboard.press('Enter')
+        await w(ms)
+
+    async def switch():
+        if not wide:
+            await p.click('.header .menu')
+            await w(300)
+        await p.click('.edit-switch')
+        await w(500)
+
+    async def door(name):
+        await p.evaluate("(n)=>[...document.querySelectorAll('.cv-door')].find((b)=>b.ariaLabel===`Open ${n} in its canvas`).click()", name)
+        await w(1300)
+    x.ok('no doors before editing', await p.evaluate("document.querySelectorAll('.cv-door').length"), 0)
+    await switch()
+    x.ok('a door for each section and the page', await p.evaluate("document.querySelectorAll('.cv-door').length === document.querySelectorAll('main > .section').length + 2"), True)
+    if not wide:
+        await p.click('.header .menu')
+    await x.show('.bento')
+    before = await p.evaluate("document.querySelector('.bento-container').getBoundingClientRect().height")
+    await door('Live')
+    x.ok('one frame', await p.evaluate(frames), 1)
+    x.ok('field has the keyboard', await p.evaluate("document.activeElement.matches('.cv-dock input')"), lambda v: v or not wide)
+    await p.focus('.cv-dock input')
+    await p.keyboard.press('ArrowRight')
+    x.ok('the arrow takes the suggestion', await p.input_value('.cv-dock input'), lambda v: 'directions' in v)
+    await p.keyboard.press('Enter')
+    await w(4200)
+    x.ok('three more', await p.evaluate(frames), 4)
+    x.ok('three grounds', await p.evaluate("new Set([...document.querySelectorAll('.cv-page .bento-container')].map((n)=>getComputedStyle(n).backgroundColor)).size"), 4)
+    x.ok('the page waits', await p.evaluate(look), '')
+    await x.snap('directions')
+    await ask('the same but dark')
+    x.ok('a branch', (await p.evaluate(frames), await p.evaluate("document.querySelector('.cv-frame.on small').textContent")), (5, 'from 1'))
+    await ask('bake a cake')
+    x.ok('says what it cannot do', (await p.evaluate(frames), await p.evaluate(said)), lambda v: v[0] == 5 and 'no model' in v[1])
+    await ask('mix 1 and 2')
+    x.ok('a mix', await p.evaluate(frames), 6)
+    await p.click('.cv-frame.on .cv-drop')
+    await w(700)
+    x.ok('one can go', await p.evaluate(frames), 5)
+    x.ok('the dock fits', await p.evaluate("(()=>{const r=document.querySelector('.cv-dock .lv-head').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight})()"), True)
+    for _ in range(12):
+        await p.keyboard.press('Tab')
+    x.ok('the keyboard stays in', await p.evaluate("!!document.activeElement.closest('.cv')"), True)
+    await p.keyboard.press('Escape')
+    await w(1100)
+    x.ok('Escape leaves it as it was', (await p.evaluate("!!document.querySelector('.cv')"), await p.evaluate(look), await p.evaluate("document.querySelector('.bento-container').getBoundingClientRect().height")), (False, '', before))
+    await door('Live')
+    x.ok('the variants are kept', await p.evaluate(frames), 5)
+    await ask('green, two columns')
+    await p.click('.cv-use')
+    await w(1500)
+    x.ok('it is on the page', (await p.evaluate("!!document.querySelector('.cv')"), bool(await p.evaluate(look)), await p.evaluate("getComputedStyle(document.querySelector('.bento')).gridTemplateColumns.split(' ').length")), (False, True, 2))
+    x.ok('the panel lists it', await x.txt('.float'), lambda v: 'Use the variant' in v)
+    x.ok('nothing spills', await p.evaluate('document.documentElement.scrollWidth <= innerWidth'), True)
+    await x.snap('used')
+    await door('the whole page')
+    x.ok('the page has all of its sections', await p.evaluate("document.querySelectorAll('.cv-page main > .section').length === document.querySelectorAll('body > main > .section').length"), True)
+    await ask('two directions', 3600)
+    x.ok('pages side by side', await p.evaluate(frames), 3)
+    x.ok('no id twice', await p.evaluate("(()=>{const i=[...document.querySelectorAll('[id]')].map((n)=>n.id);return i.filter((n,k)=>i.indexOf(n)!==k)})()"), [])
+    await x.snap('page')
+    await p.click('.cv-use')
+    await w(1500)
+    x.ok('the whole page wears it', await p.evaluate("[...document.querySelectorAll('body > main > .section, footer .footer-wrapper, footer.footer-wrapper')].every((n)=>n.dataset.look)"), True)
+    if not await p.evaluate("document.querySelector('.lv-reset').checkVisibility()"):
+        await p.click('.float header b')
+        await w(300)
+    await p.click('.lv-reset')
+    await w(900)
+    x.ok('all back', (await p.evaluate("document.querySelectorAll('[data-look],[data-turn],[data-night]').length"), await p.evaluate("document.querySelector('.bento-container').getBoundingClientRect().height")), lambda v: v[0] == 0 and abs(v[1] - before) < 2)
+
+
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch(channel='chrome', args=['--use-angle=metal'])
@@ -400,7 +486,7 @@ async def main():
                     BAD.append(f'{w} {fn.__name__} errors')
                     print('ERR ', w, fn.__name__, x.err[:4], flush=True)
                 await c.close()
-        await asyncio.gather(*[one(f, w) for w in WIDTHS for f in (hero, overlay, dialogs, rest, edit)])
+        await asyncio.gather(*[one(f, w) for w in WIDTHS for f in (hero, overlay, dialogs, rest, edit, canvas) if not ONLY or f.__name__ in ONLY])
         await b.close()
         print('all good' if not BAD else f'{len(BAD)} bad: {BAD}')
 

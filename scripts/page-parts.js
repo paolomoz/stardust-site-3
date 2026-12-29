@@ -2,6 +2,35 @@
    can be asked, which handles it has. The first rule that an element matches names it. */
 import { isGrid } from './ask-blocks.js';
 
+/* the sections, as places that can be opened in a canvas: the class of the section, the name, the
+   kind of thing it is for a look (looks.js) */
+const PLACES = [
+  ['hero-container', 'Hero', 'hero'],
+  ['routes-container', 'Three routes', 'routes'],
+  ['bento-container', 'Live', 'bento'],
+  ['statement-container', 'Statement', 'statement'],
+  ['split', 'Migrate', 'steps'],
+  ['skills-container', 'Redesign', 'skills'],
+  ['seeds-container', 'Seeds', 'seeds'],
+  ['compare-container', 'Comparison', 'compare'],
+  ['install-container', 'Install', 'install'],
+  ['footer-wrapper', 'Footer', 'footer'],
+];
+export const placeOf = (el) => {
+  const p = PLACES.find(([c]) => el.classList.contains(c));
+  return p && {
+    key: p[0], name: p[1], kind: p[2], el, els: () => [el],
+  };
+};
+export const places = () => {
+  const all = [...document.querySelectorAll('body > main > .section, body > footer')]
+    .filter((n) => n.getClientRects().length).map(placeOf).filter(Boolean);
+  const whole = {
+    key: 'page', name: 'Whole page', kind: 'page', el: document.querySelector('main'), els: () => all.map((p) => p.el),
+  };
+  return [whole, ...all];
+};
+
 const TEXT = ['sides', 'ends', 'gap', 'round', 'size', 'ink', 'fill'];
 const BOX = ['round', 'gap'];
 const title = (night) => ({
@@ -35,8 +64,8 @@ const cards = (name, items, more) => (night, el) => ({
   asks: isGrid(el) ? ['Put them in two columns', 'More space between the cards', 'Make them all the same size'] : ['More space between the cards', 'Round their corners', 'Reverse the order'],
   ...more,
 });
-const section = (name) => () => ({
-  name, kind: 'section', icon: 'page', words: ':scope > .default-content-wrapper :is(h1, h2, h3, p)', grips: ['ends', 'fill'], asks: ['Give it more air', 'Make it beige'],
+const section = (name) => (night, el) => ({
+  name: name || placeOf(el)?.name || 'Section', kind: 'section', icon: 'page', words: ':scope > .default-content-wrapper :is(h1, h2, h3, p)', grips: ['ends', 'fill'], asks: ['Give it more air', 'Make it beige'],
 });
 
 /* a picture covers these cards: no padding and no fill to see */
@@ -64,11 +93,14 @@ const RULES = [
   ['.compare', demo('Comparison')],
   ['.footer', section('Footer')],
   ['.hero', section('Hero')],
-  ['.section', section('Section')],
+  ['.section:not(.hero-container)', section()],
+  ['main', () => ({
+    name: 'Page', kind: 'page', icon: 'page', grips: [], asks: [],
+  })],
 ];
 /* these act by themselves: they are one part, whatever is in them */
 const WHOLE = '.bc-art, .ov, .bd, .diagram, .cut, .term';
-const SKIP = '.lv-layer, .lv-panel, header, dialog, .vh';
+const SKIP = '.cv, .lv-layer, .lv-panel, header, dialog, .vh';
 const NIGHT = '.hero, .night, .dusk, footer';
 
 const ruleOf = (el) => RULES.find(([s]) => el.matches(s));
@@ -90,7 +122,11 @@ export const parentOf = (el) => {
   while (up && bare(up)) up = partAt(up.parentElement);
   return up;
 };
-export const isNight = (el) => !!el.closest(NIGHT);
+export const isGold = (el) => !!el.closest('[data-gold]');
+export const isNight = (el) => {
+  const look = el.closest('[data-night]');
+  return look ? look.dataset.night === '1' : !!el.closest(NIGHT);
+};
 
 export const describe = (el) => {
   const make = ruleOf(el)?.[1] || demo('Demo');

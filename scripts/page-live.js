@@ -5,12 +5,13 @@
 import {
   $, $$, el,
 } from './dom.js';
+import doors from './doors.js';
 import glow from './glow.js';
 import handles from './handles.js';
 import live, { loadLiveStyles, panelHtml } from './live.js';
 import readPart from './ask-blocks.js';
 import {
-  LIST, describe, isNight, parentOf, partAt, shown,
+  LIST, describe, isGold, isNight, parentOf, partAt, places, shown,
 } from './page-parts.js';
 
 const heading = (path, weight, more) => ({
@@ -129,6 +130,27 @@ export default async function pageLive(hero) {
   const parts = { ...PARTS, h1: heading('Hero', 250, carry(h1)) };
   const open = ['h1', 'lede'];
   let editing = false;
+  /* out to the canvas: a section or the whole page, and its variants (canvas.js) */
+  let board = null;
+  let page = null;
+  const step = async (key, from) => {
+    const [{ default: canvas }, looks] = await Promise.all([import('./canvas.js'), import('./looks.js')]);
+    board = board || await canvas({
+      get places() { return places(); },
+      top: () => $('header').offsetHeight,
+      worn: (p) => looks.worn(p.els()),
+      use: (p, v) => page.add(p.kind === 'hero' ? $('.hero') : p.el, {
+        say: `Variant ${v.name}`,
+        said: v.look ? `Use the variant “${v.name}”` : 'Go back to the original',
+        did: v.look ? v.did || 'It is on the page.' : 'The look it came with is on the page.',
+        lines: [],
+        css: {},
+        put: () => looks.wear(p.els(), v.look),
+      }),
+    });
+    page.drop();
+    board.open(key, from);
+  };
   const isOpen = (n) => open.includes(n.dataset.lp) && !n.closest('[data-live]');
   $$('[data-lp]', hero).forEach((n) => { n.tabIndex = 0; });
   const panel = el('aside', 'lv-panel float');
@@ -136,7 +158,7 @@ export default async function pageLive(hero) {
   panel.innerHTML = panelHtml('Changes on this page', 'Select any part of the page: a title, a card, the grid around it. Links and tabs wait until you switch editing off.', '<button type="button" class="lv-reset">Put it all back</button>');
   document.body.append(panel);
   document.body.classList.add('editable');
-  const page = live(document.body, {
+  page = live(document.body, {
     parts,
     panel,
     bar: true,
@@ -150,7 +172,13 @@ export default async function pageLive(hero) {
     },
     up: (n) => (editing ? parentOf(n) : null),
     read: readPart,
+    out: (n) => {
+      const p = editing && places().find((q) => q.el === n || q.el === n.closest('.hero-container, footer'));
+      return p && n.matches('.section, .hero, .footer')
+        ? { say: 'Canvas', label: `Open ${p.name} in its canvas`, act: (b) => step(p.key, b) } : null;
+    },
     night: isNight,
+    gold: isGold,
     top: () => (editing ? $('header').offsetHeight : 0),
     onchange: (n) => { if (!n && !editing) panel.classList.remove('open'); },
   });
@@ -163,6 +191,7 @@ export default async function pageLive(hero) {
   /* the whole page: a click selects and nothing else happens. What the blocks do with the pointer
      waits */
   const reached = [];
+  const ways = doors({ places, step });
   let understood = false;
   const hint = glow({
     list: shown,
@@ -177,6 +206,7 @@ export default async function pageLive(hero) {
     $('.header.open .menu')?.click();
     if (editing) {
       hint.start(button, understood);
+      ways.show(button);
       $$(LIST).forEach((n) => {
         if (n.tabIndex >= 0 || partAt(n) !== n) return;
         n.tabIndex = 0;
@@ -185,6 +215,7 @@ export default async function pageLive(hero) {
       panel.classList.add('open');
     } else {
       hint.stop();
+      ways.hide();
       reached.splice(0).forEach((n) => n.removeAttribute('tabindex'));
       const now = page.now();
       if (now && !isOpen(now)) page.drop();

@@ -28,6 +28,31 @@ export const prompt = (placeholder, label = 'What should change') => {
   return `<form class="lv-ask"><label class="vh" for="lv-${uid}">${label}</label><input id="lv-${uid}" autocomplete="off" placeholder="${esc(placeholder)}"><button class="lv-send" aria-label="Send">${ICONS.send}</button></form>`;
 };
 
+/* the suggestion stands in the empty field in grey: the right arrow makes it the text */
+export const takes = (form) => {
+  const input = $('input', form);
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'lv-take';
+  b.setAttribute('aria-label', 'Use the suggestion');
+  b.innerHTML = ICONS.arrow;
+  const take = () => {
+    if (input.value || b.hidden) return false;
+    input.value = input.placeholder;
+    input.focus({ preventScroll: true });
+    input.setSelectionRange(input.value.length, input.value.length);
+    return true;
+  };
+  b.onclick = take;
+  input.addEventListener('keydown', (e) => {
+    if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+    if (e.key === 'ArrowRight' && take()) e.preventDefault();
+    /* Enter on the suggestion takes it and sends it */
+    if (e.key === 'Enter') take();
+  });
+  $('.lv-send', form).before(b);
+};
+
 /* the list of changes */
 export const panelHtml = (title, empty, more = '') => `<header><b>${title}</b><span class="lv-n"></span><button type="button" class="lv-close" aria-label="Close">${ICONS.close}</button></header><div class="lv-list"></div><p class="lv-empty">${empty}</p>${more}`;
 
@@ -118,7 +143,8 @@ export default function live(root, cfg) {
       const bar = $('.lv-head', box);
       /* the width with the field open, also while it opens or before it is there */
       const cell = $('.lv-pill', bar).offsetWidth;
-      const w = window.innerWidth > 760 ? cell + FIELD : head.offsetWidth;
+      const w = window.innerWidth > 760
+        ? cell + FIELD + ($('.lv-out', bar)?.offsetWidth || 0) : head.offsetWidth;
       const left = Math.max(8 - x, Math.min(-10, o.width - 8 - x - w));
       bar.style.left = `${left.toFixed(1)}px`;
       bar.style.setProperty('--h', `${r.height.toFixed(1)}px`);
@@ -153,7 +179,9 @@ export default function live(root, cfg) {
   };
   const targets = (p, s) => (s && s.on ? p.els.flatMap((e) => $$(s.on, e)) : p.els);
   /* all changes again, in the order they were made; hide leaves out those of one part */
+  const puts = [];
   const show = (p, hide) => {
+    while (puts.length) puts.pop()();
     marks.forEach((props, x) => props.forEach((k) => x.style.removeProperty(k)));
     marks.clear();
     const set = (t, k, v) => {
@@ -171,6 +199,7 @@ export default function live(root, cfg) {
       }
     });
     all.sort((a, b) => a[1].t - b[1].t).forEach(([q, s]) => {
+      if (s.put) puts.push(s.put());
       (s.els || targets(q, s)).forEach((t) => {
         Object.entries(s.css || {}).forEach(([k, v]) => set(t, k, v));
         (s.tune || []).forEach((u) => set(t, u.prop, u.put ? u.put(u.val) : fmt(u.val, u.unit)));
@@ -250,6 +279,7 @@ export default function live(root, cfg) {
   const called = (box, el, p) => {
     $('.lv-pill', box).innerHTML = pill(p, p.num);
     if (!head) return;
+    box.classList.toggle('on-gold', !!cfg.gold?.(el));
     $('.lv-head', box).classList.toggle('on-night', cfg.night ? cfg.night(el) : !!el.closest('.hero,.night,.dusk'));
     const up = cfg.up?.(el);
     if (!up) return;
@@ -275,6 +305,18 @@ export default function live(root, cfg) {
     const { p } = cur;
     called(sel, cur.el, p);
     if (!head) return;
+    /* a door to somewhere else, at the end of the bar */
+    $('.lv-out', head)?.remove();
+    const out = cfg.out?.(cur.el);
+    if (out) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lv-out';
+      b.textContent = out.say;
+      b.setAttribute('aria-label', out.label);
+      b.onclick = () => out.act(b);
+      head.append(b);
+    }
     /* the first suggestion that is not on yet */
     const next = p.asks.find((a) => !p.steps.some((s) => s.say === a.say || s.said === a.say));
     $('input', under).placeholder = next ? next.say : 'Ask for a change';
@@ -394,29 +436,6 @@ export default function live(root, cfg) {
     if (a && !a.no) return a;
     return near >= 0 ? near : a || { no: NOTE };
   };
-  const takes = () => {
-    const input = $('input', under);
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'lv-take';
-    b.setAttribute('aria-label', 'Use the suggestion');
-    b.innerHTML = ICONS.arrow;
-    const take = () => {
-      if (input.value || b.hidden) return false;
-      input.value = input.placeholder;
-      input.focus({ preventScroll: true });
-      input.setSelectionRange(input.value.length, input.value.length);
-      return true;
-    };
-    b.onclick = take;
-    input.addEventListener('keydown', (e) => {
-      if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
-      if (e.key === 'ArrowRight' && take()) e.preventDefault();
-      /* Enter on the suggestion takes it and sends it */
-      if (e.key === 'Enter') take();
-    });
-    $('.lv-send', under).before(b);
-  };
   const watch = new ResizeObserver(() => cur && place(sel, cur.el, true));
   const select = (el, quiet) => {
     if (cfg.can && !cfg.can(el)) return;
@@ -433,7 +452,7 @@ export default function live(root, cfg) {
     under.innerHTML = head
       ? prompt('', `${ask}. The right arrow takes the suggestion`)
       : `${prompt(ask)}<div class="lv-sug">${p.asks.map((a, i) => `<button type="button" data-i="${i}">${esc(a.say)}</button>`).join('')}</div>`;
-    if (head) takes();
+    if (head) takes(under);
     pillNow();
     $$('.lv-sug button', under).forEach((b) => {
       b.onclick = () => run(p, +b.dataset.i);
@@ -615,6 +634,15 @@ export default function live(root, cfg) {
   const api = {
     start,
     pick: (el, q) => select(el, q),
+    /* a change made elsewhere: put() makes it and gives the way back */
+    add: (el, step) => {
+      const p = partOf(el, true);
+      p.steps.push(step);
+      show(p);
+      card(p);
+      pillNow();
+      panel.classList.add('open');
+    },
     rewrite,
     drop,
     now: () => cur?.el,
