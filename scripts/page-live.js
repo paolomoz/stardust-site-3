@@ -1,6 +1,6 @@
-/* Stardust Live runs on this very page: the headline is selected when it opens, and any heading,
-   the statement and the
-   cards can be changed. What was changed is listed in a small panel with one way back. */
+/* Stardust Live runs on this very page: the headline is selected when it opens, and any heading and
+   the statement can be changed. The cards are not a part to change: a click opens them. What was
+   changed is listed in a small panel with one way back. */
 import { $, $$, el } from './dom.js';
 import live, { loadLiveStyles, panelHtml } from './live.js';
 
@@ -67,23 +67,6 @@ const PARTS = {
     }],
   },
   say: { ...heading('', 300), name: 'Statement', edit: false },
-  bento: {
-    name: 'Cards',
-    icon: 'box',
-    kind: 'block',
-    asks: [{
-      say: 'Give the cards more air',
-      also: 'gap spacing space',
-      did: 'More room between the cards, softer corners.',
-      lines: [['Gap', '16px', '36px'], ['Corners', '7px', '18px']],
-      css: { '--gap': '36px', '--corner': '18px' },
-      tune: [{
-        label: 'Gap', prop: '--gap', unit: 'px', min: 4, max: 60, step: 1, val: 36,
-      }, {
-        label: 'Corners', prop: '--corner', unit: 'px', min: 0, max: 32, step: 1, val: 18,
-      }],
-    }],
-  },
 };
 
 export default async function pageLive(hero) {
@@ -91,7 +74,7 @@ export default async function pageLive(hero) {
   const h1 = $('h1', hero);
   const parts = { ...PARTS, h1: heading('Hero', 250, carry(h1)) };
   const reach = (scope) => $$('[data-lp]', scope).forEach((n) => {
-    if (!n.closest('[data-live]') && n.dataset.lp !== 'bento') n.tabIndex = 0;
+    if (!n.closest('[data-live]')) n.tabIndex = 0;
   });
   reach(hero);
   const panel = el('aside', 'lv-panel float');

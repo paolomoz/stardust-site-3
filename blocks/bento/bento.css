@@ -5,15 +5,14 @@
 .bento {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--gap, 16px);
+  gap: 16px;
   margin-top: 52px;
-  transition: gap 0.5s var(--ease-out);
 }
 
 .bento .bc {
   position: relative;
   border: 1px solid var(--color-line);
-  border-radius: var(--corner, 7px);
+  border-radius: 7px;
   background: #fff;
   min-height: 560px;
   padding: 26px;
@@ -23,8 +22,7 @@
   flex-direction: column;
   transition:
     transform 0.8s var(--ease-out),
-    box-shadow 0.8s var(--ease-out),
-    border-radius 0.5s;
+    box-shadow 0.8s var(--ease-out);
 }
 
 .bento .bc:hover {
@@ -38,7 +36,7 @@
   z-index: 2;
   background: none;
   border: 0;
-  border-radius: var(--corner, 7px);
+  border-radius: 7px;
 }
 
 .bento .bc-hit:focus-visible {

@@ -66,5 +66,4 @@ export default async function decorate(block) {
     return [card, dlg];
   });
   block.replaceChildren(...parts.map(([card]) => card), ...parts.map(([, dlg]) => dlg));
-  block.dataset.lp = 'bento';
 }

@@ -161,6 +161,15 @@ async def rest(x):
     await w(1200)
     x.ok('seed drag', await x.txt('.seed-note.on'), lambda v: not v.startswith('1980s'))
     await x.snap('seeds')
+    # a pointer on the cards selects nothing: they open, they are not a part to change
+    await x.show('.bento')
+    cards = await p.locator('.bento').bounding_box()
+    frames = "[...document.querySelectorAll('.lv-layer *')].filter((e)=>/cards/i.test(e.textContent)&&!e.children.length&&e.checkVisibility({opacityProperty:true,visibilityProperty:true})).length"
+    if x.w > 700:
+        await p.mouse.move(cards['x'] + 300, max(cards['y'], 0) + 40)
+        await p.mouse.move(cards['x'] + 320, max(cards['y'], 0) + 60, steps=4)
+        await w(500)
+    x.ok('no frame on the cards', (await p.evaluate(frames), await p.evaluate("!!document.querySelector('.bento[data-lp]')")), (0, False))
     await x.show('.compare .cut')
     await p.click('.compare .seg button >> nth=1')
     await w(900)
