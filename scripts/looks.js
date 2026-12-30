@@ -78,7 +78,7 @@ const ground = (S, g) => `
 ${S} { background: ${g.bg}; color: ${g.ink}; }
 ${S} .hero { background: ${g.bg}; color: ${g.ink}; }
 ${S} .hero-sky { mix-blend-mode: ${g.dark ? 'lighten' : 'multiply'}; border-color: ${g.line}; ${g.loud ? 'display: none;' : ''} }
-${S} .hero-word { color: ${g.ink}; opacity: ${g.dark ? 0.16 : 0.1}; ${g.loud ? 'display: none;' : ''} }
+${S} .hero-word { color: ${g.ink}; opacity: ${g.dark ? 0.07 : 0.06}; ${g.loud ? 'display: none;' : ''} }
 ${g.loud ? `${S} .hero { min-height: 0; padding-bottom: 140px; }` : ''}
 ${S} :is(h2, h3, .two, .seed-note, .default-content-wrapper p) em${OUT} { color: ${g.soft}; }
 ${S} .hero [data-lp="lede"], ${S} figcaption, ${S} .compare-lines { color: ${g.soft}; }

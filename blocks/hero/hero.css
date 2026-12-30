@@ -34,7 +34,7 @@ main > .section > .hero-wrapper {
   place-items: end center;
   overflow: hidden;
   padding-bottom: 4.5svh;
-  color: rgb(214 226 248 / 17%);
+  color: rgb(214 226 248 / 7%);
   font-size: var(--word);
   font-weight: 480;
   line-height: 0.74;
