@@ -43,6 +43,16 @@ function arrive() {
   store.set('state', null);
 }
 
+/* to the sign-in, which comes back by itself; other: Adobe asks which account, also when somebody is
+   signed in */
+function leave(other) {
+  const state = [...crypto.getRandomValues(new Uint8Array(16))]
+    .map((b) => b.toString(16).padStart(2, '0')).join('');
+  store.set('state', state);
+  const back = window.location.origin + window.location.pathname;
+  window.location.assign(`${SIGNIN}/?${new URLSearchParams({ back, state, ...(other && { other: 1 }) })}`);
+}
+
 async function ask(method, path, body) {
   const r = await fetch(`${API}/api/${path}`, {
     method,
@@ -109,12 +119,7 @@ export default function decorate(block) {
 
   const signIn = (focus, why) => {
     const go = button(first.more?.textContent.trim() || 'Sign in', 'button primary');
-    go.addEventListener('click', () => {
-      const state = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
-      store.set('state', state);
-      const back = window.location.origin + window.location.pathname;
-      window.location.assign(`${SIGNIN}/?${new URLSearchParams({ back, state })}`);
-    });
+    go.addEventListener('click', () => leave());
     const [title, line, ...rest] = first.words;
     rest.forEach((p) => p.classList.add('wl-note'));
     show('sign-in', focus, title, line, el('div', 'wl-go', go), rest);
@@ -205,13 +210,12 @@ export default function decorate(block) {
     const back = at > 0 && button('Back', 'button secondary');
     if (back) back.addEventListener('click', () => step(-1));
     const other = button('Use another account', 'wl-other');
-    other.addEventListener('click', () => {
-      ask('DELETE', 'me').catch(() => {});
+    other.addEventListener('click', async () => {
+      other.disabled = true;
+      await ask('DELETE', 'me').catch(() => {});
       store.set('session', null);
       store.set('answers', null);
-      Object.keys(answers).forEach((k) => delete answers[k]);
-      at = 0;
-      signIn(true);
+      leave(true);
     });
     account.replaceChildren(el('span', '', who.email), other);
     show('question', focus, thread, title, lines, field, el('div', 'wl-go', back, next));

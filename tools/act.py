@@ -598,7 +598,7 @@ async def waitlist(x):
 
     async def door(r):
         q = dict(kv.split('=', 1) for kv in r.request.url.split('?', 1)[1].split('&'))
-        state['signed'] = True
+        state.update(signed=True, other=q.get('other'))
         back = unquote(q['back'])
         await r.fulfill(content_type='text/html', body=f"<script>location.replace('{back}#sl-session=wl_test&sl-state={q['state'] if not state.get('forged') else 'no'}')</script>")
     await p.route('**/api/*', server)
@@ -632,6 +632,14 @@ async def waitlist(x):
     await press('Back')
     await w(400)
     x.ok('the answer is kept', await p.evaluate("[...document.querySelectorAll('.wl-option')].map((b)=>b.ariaPressed).join()"), lambda v: v.split(',')[1] == 'true' and v.count('true') == 1)
+    await press('Use another account')
+    await w(900)
+    x.ok('another account: Adobe is asked which, and the answers are gone', (state['other'], await screen('question'), await p.evaluate("document.querySelectorAll('.wl-thread .on').length+document.querySelectorAll('.wl-option[aria-pressed=true]').length")), ('1', True, 1))
+    for i in range(3):
+        await p.click('.wl-option >> nth=1')
+        await w(800)
+    await press('Back')
+    await w(400)
     await press('Continue')
     await w(400)
     x.ok('optional: it can be left out', await x.txt('.wl-go .primary'), 'Skip')
