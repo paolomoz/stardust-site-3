@@ -43,8 +43,8 @@ function arrive() {
   store.set('state', null);
 }
 
-/* to the sign-in, which comes back by itself; other: Adobe asks which account, also when somebody is
-   signed in */
+/* to the sign-in, which comes back by itself; other: Adobe asks which account, also when
+   somebody is signed in */
 function leave(other) {
   const state = [...crypto.getRandomValues(new Uint8Array(16))]
     .map((b) => b.toString(16).padStart(2, '0')).join('');
