@@ -11,6 +11,11 @@ main > .section.install-container > .default-content-wrapper {
   padding: 0;
 }
 
+/* a link to it shows the heading and what is under it */
+.install-container > .default-content-wrapper :is(h1, h2) {
+  scroll-margin-top: clamp(24px, 14svh, 130px);
+}
+
 .install-wrapper,
 .install {
   display: contents;

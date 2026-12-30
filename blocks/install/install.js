@@ -43,7 +43,9 @@ export default function decorate(block) {
   });
   block.replaceChildren(el('div', 'install-ways', seg, buttons), terms);
   const section = block.closest('.section');
-  if (section && !$('#install')) section.id = 'install';
+  /* links to #install land on the heading: the section starts with the sky */
+  const target = section && ($(':scope > .default-content-wrapper :is(h1, h2)', section) || section);
+  if (target && !$('#install')) target.id = 'install';
   tabs(seg, (at) => [buttons, terms].forEach((set) => [...set.children].forEach((n, i) => {
     n.classList.toggle('on', i === at);
     n.inert = i !== at;
