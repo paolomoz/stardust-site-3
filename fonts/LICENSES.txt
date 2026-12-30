@@ -1,0 +1,8 @@
+All fonts served by this site are under the SIL Open Font License 1.1 (https://openfontlicense.org).
+
+stardust-sans.woff2, stardust-mono.woff2   subsets of Mona Sans and Mona Sans Mono, (c) GitHub, renamed: OFL-stardust-sans.txt
+newsreader.woff2                           Newsreader, (c) Production Type
+/frescopa/fonts/baskervville.woff2         Baskervville, (c) The Baskervville Project Authors (ANRT)
+/frescopa/fonts/bricolage.woff2            Bricolage Grotesque, (c) The Bricolage Grotesque Project Authors
+/frescopa/fonts/caslon.woff2               Libre Caslon Condensed, (c) The Libre Caslon Condensed Project Authors
+/frescopa/fonts/instrument.woff2           Instrument Sans, (c) The Instrument Sans Project Authors

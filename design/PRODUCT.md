@@ -20,61 +20,49 @@ web
 
 ## Users
 
-Web and digital-experience developers, solution consultants and agency teams who redesign or
-re-platform websites, often onto AEM Edge Delivery Services, and who run AI coding agents in
-their terminal. Unchanged by this direction.
+Designers first: people who redesign websites and want to work on the real page instead of a drawing of it. With them,
+the developers, solution consultants and agency teams who re-platform sites onto AEM Edge Delivery Services and run AI
+coding agents.
 
 ## Product Purpose
 
-Explain Stardust (AI skills from Adobe, open source, Apache 2.0) in one scroll: it takes a website
-and brings it back redesigned, migrated, or both. Show the two routes, what each skill reads and
-writes, and get the visitor to install the plugin.
+Explain Stardust (open source, from Adobe, Apache 2.0) in one scroll, and let the visitor try the idea on the page itself.
+Three ways to use it: Live, on the part in front of you; Redesign, for a new design on the site you have; Migrate, for the
+same design on a new platform. Then get the visitor to install it.
 
 ## Positioning
 
-<!-- _provenance: inferred — from the hero and the step copy; the page does not state a positioning line. -->
-The page shows the run itself: every step names the files it reads and writes, and the hero
-performs the product: the old site goes in, and the page it comes back as is the new site.
+Design tools draw pictures of websites. Stardust works on the website. The vision: the tool designers choose.
 
 ## Capabilities and Constraints
 
-- One page, authored in DA and served by Edge Delivery; every visible text stays authored content.
-- Copy is pinned verbatim. The light design (approved 2026-12-16) changes the layout of every
-  section (route lines, each step beside its live mock); section order stays, except that the
-  platform rows close the Migrate chapter.
-- The hero keeps its two moving parts, the dust and the six-chapter demo, and joins them: the old
-  page falls into the star, the star lights the page, and the demo is the first thing it builds.
+- One page, authored in DA and served by Edge Delivery. Page copy is content; the interface texts inside the demos are
+  code.
+- No model is connected. The prompts on the page answer from written changes and a reader of plain requests
+  (`scripts/ask.js`), and say so when a request needs a model.
+- Claims about Live come from the documents in `adobe/stardust`, claims about the skills from `adobe/skills`.
 
 ## Brand Commitments
 
-- **Register:** brand (a one-page product site for an open-source developer tool).
-- **Personality:** precise, calm, quietly confident; now with one moment of wonder, the star the
-  product is named for. Shows the product working instead of claiming.
-- **Anti-references:** generic AI landing pages (gradient blobs, glowing orbs, glassmorphism,
-  window chrome inside window chrome, pill overload, decorative brackets, stock illustration);
-  the "dark mode with one neon accent" SaaS silhouette; space-themed stock (planets, astronauts,
-  lens flares).
+- **Personality:** precise, calm, quietly confident. Shows the product working instead of claiming.
+- **Anti-references:** generic AI landing pages (gradient blobs, glass, glowing orbs), space-themed stock.
 
 ## Evidence on Hand
 
-- `stardust/current/pages/index.json` and `index.html`: the live page, all copy and structure.
-- `stardust/current/_brand-extraction.json`: the captured palette, type, motifs and voice.
-- The 1.0.0 release picture (`4-nebula.png`, the owner's own artwork): the palette and atmosphere
-  source. It carries the release wordmark, so it is a reference, not a page asset.
-- Absent, never to be fabricated: pricing, customer logos, statistics beyond those on the page.
+- Pictures made for the page (posters, cards, seeds, demo shop) are generated images, not Stardust output. The three
+  Frescopa pages are real pages, in `frescopa/`.
+- Absent, never to be fabricated: pricing, customer logos, measured results. The usage panel in the demo shows samples
+  and says so.
 
 ## Product Principles
 
-- Show the run: every illustration is the product's own UI and output.
-- One light source: gold marks what matters; other hues carry data.
+- The page is the demo.
+- One light: gold marks what matters now.
 - Evidence over adjectives: name the files, commands and gates.
-- Make the dust literal: the atmosphere is built from what the product works on, page fragments.
-- Authorable: every visible text is authored content in DA, editable in place.
+- Say what is not done: not saved, not published, needs a model.
+- Authorable: page copy is content in DA, editable in place.
 
 ## Accessibility & Inclusion
 
-Void on starlight for text (17:1), and starlight on the void cards; every text-on-ground pair
-passes WCAG AA; visible focus rings; motion respects `prefers-reduced-motion` (no story, no
-assembly: the light page as is); canvases and the dark opening are `aria-hidden` and the opening's
-links are out of the tab order; the demo is presentational and its content is also on the page as
-text.
+Text passes WCAG AA on its ground; visible focus rings; everything that can be dragged or pointed at also works with keys
+(tabs, arrows, range inputs, dialogs with Escape); motion respects `prefers-reduced-motion`; canvases are `aria-hidden`.

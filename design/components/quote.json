@@ -1,22 +1,17 @@
 {
   "$schema": "https://stardust/schema/component/1",
   "name": "quote",
-  "title": "Quote — a pull quote on a dark card",
+  "title": "Quote — a sentence somebody said",
   "anatomy": [
     {
-      "part": "card",
-      "selector": "figure.card-directory-sp--wide",
-      "description": "The dark card; 96px after what it follows inside a chapter."
-    },
-    {
       "part": "quote",
-      "selector": ".card-directory-sp__title",
-      "description": "The quote, in the headline type."
+      "selector": "blockquote",
+      "description": "In the light headline weight, larger when it stands alone."
     },
     {
-      "part": "attribution",
-      "selector": ".card-directory-sp__footer",
-      "description": "Right-aligned under the quote."
+      "part": "by",
+      "selector": "figcaption",
+      "description": "Who said it, and where."
     }
   ],
   "properties": [
@@ -24,12 +19,13 @@
       "name": "quote",
       "type": "text",
       "part": "quote",
+      "description": "With its quotation marks.",
       "required": true
     },
     {
-      "name": "attribution",
+      "name": "by",
       "type": "text",
-      "part": "attribution"
+      "part": "by"
     }
   ],
   "looks": [

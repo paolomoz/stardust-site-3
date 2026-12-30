@@ -1,0 +1,109 @@
+/* The shop, its title selected, and under it one line with three steps on it. */
+.demo-stage {
+  max-width: 1040px;
+  margin-inline: auto;
+  overflow: clip;
+  border-radius: 10px;
+}
+
+/* the frame of a part may stand over the edge of the page it is on */
+.demo-stage .sh-top {
+  padding-block: 14px;
+}
+
+.demo-stage .sh-hero {
+  min-height: min(38cqw, 400px);
+}
+
+/* what happens, on one line as wide as the page: the light goes along it, in time with the page */
+.demo-way {
+  position: relative;
+  max-width: 1040px;
+  height: 1px;
+  margin: 36px auto 0;
+  background: #34435f;
+}
+
+.demo-way i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--at, 0) * 100%);
+  background: var(--color-gold);
+}
+
+.demo-way i::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 9px;
+  height: 9px;
+  background: var(--color-gold);
+}
+
+.demo-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1040px;
+  margin: 20px auto 0;
+  padding: 0;
+  color: var(--color-quiet);
+  list-style: none;
+}
+
+.demo-steps li {
+  padding-right: 12px;
+}
+
+.demo-name {
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.2;
+  transition: color 0.4s;
+}
+
+.now .demo-name {
+  color: var(--color-white);
+}
+
+.demo-line {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* a line like the others, until there is something to take back */
+.demo-undo {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-white);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 4px;
+  transition:
+    color 0.4s,
+    text-decoration-color 0.4s;
+}
+
+.demo-undo:hover {
+  text-decoration-color: currentcolor;
+}
+
+.demo-undo:disabled {
+  color: inherit;
+  text-decoration-color: transparent;
+  cursor: default;
+}
+
+@container (width <= 560px) {
+  .demo-stage .sh-copy {
+    padding-top: 66px;
+  }
+
+  .demo-stage .lv-head {
+    max-width: calc(100cqw - 16px);
+  }
+}

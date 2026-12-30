@@ -1,3 +1,19 @@
-/* Self-hosted brand face (SIL OFL 1.1): Inter (rsms). Loaded by loadFonts() after first paint; the
-   metric-matched fallback lives in styles.css. */
-@font-face { font-family: interVariable; src: url("../fonts/inter-variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Self-hosted faces, loaded by loadFonts() after first paint; the metric-matched fallback is in styles.css.
+   Mona Sans and Mona Sans Mono (GitHub, SIL OFL 1.1), cut to the characters this site needs and renamed, as the
+   licence asks: fonts/OFL-stardust-sans.txt. */
+@font-face {
+  font-family: "Stardust Sans";
+  src: url("../fonts/stardust-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 103%;
+}
+
+@font-face {
+  font-family: "Stardust Mono";
+  src: url("../fonts/stardust-mono.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}

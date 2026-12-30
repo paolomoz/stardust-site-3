@@ -1,2 +1,142 @@
-/* header — styled by the one cascade in /styles/styles.css (single stylesheet for pixel parity with
-   the prototype; see stardust/eds-conversion-log.md). Block-local overrides only. */
+/* stylelint-disable no-descending-specificity -- rules are grouped by the part they draw, not by weight */
+
+/* the bar lies over the night at the top of the page and scrolls away with it */
+header.header-wrapper {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: var(--nav-height);
+  color: var(--color-white);
+}
+
+.header .bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: min(100% - 32px, var(--max-width));
+  min-height: var(--nav-height);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+.header .brand a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  font-feature-settings: "ss05" 0;
+  letter-spacing: -0.01em;
+}
+
+.header .mark {
+  --mk: var(--color-area);
+}
+
+.header .tools {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.header .tools .button {
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+.header .tools .button.primary {
+  background: var(--color-electric);
+  color: var(--color-white);
+}
+
+.header .tools .button.primary:hover {
+  background: var(--color-electric-hi);
+}
+
+.header .menu {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--color-morning);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-white);
+}
+
+.header .menu svg:last-child,
+.header .open .menu svg:first-child,
+.header.open .menu svg:first-child {
+  display: none;
+}
+
+.header.open .menu svg:last-child {
+  display: block;
+}
+
+/* narrow: the links drop down under the bar */
+.header nav {
+  position: absolute;
+  inset: calc(100% - 4px) 16px auto;
+  display: none;
+  padding: 8px;
+  border: 1px solid var(--color-morning);
+  border-radius: 12px;
+  background: var(--color-navy);
+  box-shadow: var(--shadow-panel);
+}
+
+.header.open nav {
+  display: block;
+}
+
+.header nav a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 450;
+}
+
+.header nav a:hover {
+  color: var(--color-gold);
+}
+
+/* phones: GitHub is in the hero and the footer too */
+@media (width <= 480px) {
+  .header .tools .button.secondary {
+    display: none;
+  }
+}
+
+@media (width >= 861px) {
+  .header .bar {
+    gap: 36px;
+  }
+
+  .header .menu {
+    display: none;
+  }
+
+  .header nav,
+  .header.open nav {
+    position: static;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .header nav ul {
+    display: flex;
+    gap: 26px;
+  }
+
+  .header nav a {
+    padding: 10px 0;
+    font-size: 15.5px;
+  }
+}

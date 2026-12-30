@@ -1,3 +1,78 @@
+# Night and day (December 2026)
+
+**Branch:** `night-and-day` · **Preview:** https://night-and-day--stardust-site-3--paolomoz.aem.page/next/
+**Documents:** `/next/index`, `/next/nav`, `/next/footer` in DA, copies in `content/next/`. `/`, `/nav` and `/footer` are untouched.
+**Visual spec:** the approved prototype page "The mix", kept on Paolo's machine and not in this repository.
+
+## Block inventory
+
+| Block | What it is |
+|---|---|
+| `hero` | The title with the Live edit frame on it, a request field that edits the title, install and GitHub |
+| `routes` | Three tabs: an interactive mock of the Live overlay, and the diagram for Redesign and for Migrate |
+| `bento` | Six cards with a small Live scene each; a card opens as a dialog that fits one screen |
+| `statement` | The two sentences: one drawn in outline, one live |
+| `skills` | Expandable cards: a row under Redesign, full-height `steps` under Migrate |
+| `seeds` | The squeeze carousel of seeds |
+| `compare` | Frescopa before and after, three directions, with a slider |
+| `quote`, `install`, `header`, `footer` | As named; `header` has a menu on phones |
+
+Section heads are default content. The section styles are `night`, `dawn`, `chapter`, `tinted`, `split` and `dusk`; `scripts.js` paints the sky where night meets day.
+`scripts/signature.js` is the shader, `live.js` the overlay, `shop.js` the demo shop, `dialog.js` the dialogs, `ask.js` the reader of requests.
+
+## Decisions
+
+1. **The request fields have no model behind them.** `ask.js` understands plain requests (size, weight, colour, spacing, alignment, words in quotes) and says so for the rest.
+2. **The interface of the Live mocks is drawn by code, not authored.** It is an illustration. Titles, texts, pictures and commands are authored.
+3. **Sections that only hold settings are hidden**, in the page, the header and the footer. Otherwise they leave an empty band.
+4. **Style loaders share one promise.** `loadCSS` resolves at once when the link exists, even while it loads; without the promise, the overlay drew unstyled on slow lines (CLS 0.68, now 0.001).
+5. **Fonts:** Stardust Sans and Stardust Mono, renamed subsets as the OFL asks (`fonts/LICENSES.txt`), with Arial fallbacks matched at four weights.
+6. **The way in is the Chrome extension.** Its store page does not exist yet, so "Add to Chrome" is authored to `#soon` (hero and `install`): the button looks final and goes nowhere. Running your own server is a link to the README.
+7. **`<picture>` has no box** (`display: contents`, `styles.css`). A block that clips, fades or places a `<picture>` gives it one first, as `compare` does; without it all four pictures showed and the last one won. `tools/act.py` compares what is on screen there.
+8. **At load only the title and the lede can be changed; "Edit page" in the header opens the rest.** `page-parts.js` names each element (first matching rule wins), `ask-blocks.js` reads requests for cards, grids, sections and pictures, `handles.js` has the gutters, the column stepper and the card corners. While it is on, links, tabs and cards only select; a second click on a selected tab or arrow acts. Changes stay when it goes off, and a reload clears them. The header and the dialogs cannot be edited, and an interactive mock is one part.
+9. **A grid takes only as many columns as its cards can be read at** (250px a card, 140px on phones and in the footer). A request for more says so.
+10. **The canvas has no model either.** Each section, the footer and the whole page can be opened on a board (`canvas.js`), as copies of the page's own markup at its own width. A request there makes a variant. `looks.js` turns plain words into design decisions (ground, type, layout, columns, corners, air) and those into CSS, so requests add up and a variant can start from another one. The board is a plain scroll area (`overflow: auto`, frames in one row): the browser moves it, code only draws a change of zoom and the way in and out. It has seven whole directions. A word it does not know is left out, and it says so. "Use this" puts the look on the page as a change in the panel, with Compare and Undo.
+11. **A look dresses the page, not the demos on it.** The overlay, the shop, the scenes in the bento and the terminal keep their own design. The header is not on the canvas. Variants last until the page is reloaded.
+12. **A second version, simpler to scan, at `/next/simple`** (`Template: simple`). `/next/` is unchanged. Reference: stitch.google.com/loop. Every section opens the same way: a few words and one line, in the middle. One demo (`demo`) replaces the tabs of `routes`, whose stories the chapters tell anyway. The cards are `bento (simple)`. Kept: palette, signature, cards that open, elastic cards, carousel, pictures. Left out: the quote, the captions of the seeds and of the directions, the points on the open step card.
+13. **The skills as a workflow** (`flow`), before the cards of Redesign and Migrate: four small pictures of what there is at each point, the names of the skills on the line between them. In Redesign the picture changes at the end, in Migrate it stays the same.
+14. **The statement as a ransom note** (`statement (cuttings)`), picked from three options on 2026-12-29: the words of the first sentence are cut out of other pages and can be thrown around, the second sentence stays put.
+15. **A waitlist** at `/next/waitlist` (block `waitlist`), from the hero and the install section of the simple page. Sign-in with Adobe on signin.stardust.style; the server is in a repository of its own. A page with `Nav: off` and `Footer: off` stands alone. Its look since 2026-12-30: navy with the dots of the canvas, no shader; the answers are tiles.
+16. **The name, big, in the hero** of the simple page: a second row in `hero`.
+
+## Checks, on the preview
+
+| Check | Result |
+|---|---|
+| Position and size of 42 parts vs the prototype, 1440 and 390 | Within 1px, except the install section, whose text changed after the prototype |
+| Interactions (`tools/act.py`), 1440 and 390 | All pass |
+| Console errors, overflow, blocks not loaded | None |
+| CLS | 0.0009 at 1440, 0.0012 at 390 |
+| Lint | 0 errors, 15 design-token warnings |
+| Editable texts in Experience Workspace | 121 of 134; the other 13 are declared `@ew-exempt` |
+| Content model lint | 1 red, 4 yellow, explained below |
+| AI readability | **92 %, under the gate of 98** (`--exclude-blocks routes`), explained below |
+
+**AI readability.** 159 of the 292 missing words are sample text inside the `bento` scenes, 107 the overlay in the excluded `routes`. 24 come from `statement`, where the animation splits the sentence into letters; the sentence itself is in the served HTML.
+**Content model.** The red one is `<url>` inside a command, which is how the command is written. The yellow ones are the single-column `hero`, `statement` and `quote`, and the `ANTHROPIC_API_KEY` line.
+**Not tested:** Safari, Firefox, real phones.
+
+## Going live
+
+Merging changes the code of the live home page, whose content still uses the old blocks. Merge and publish together:
+
+0. Replace the two `#soon` links with the address in the Chrome Web Store.
+1. Put the content of `content/next/` in `/index`, `/nav` and `/footer`. Remove `robots: noindex` and the `nav` and `footer` paths from the metadata; point the canonical at `/`.
+2. Merge, then preview and publish the three documents right after.
+3. Clear the cache in front of stardust.style; it keeps pages for 4 hours.
+
+To go back: revert the merge and publish the previous version of the three documents.
+
+## How to check again
+
+`python3 tools/act.py <url> 1440 390`
+
+---
+
 # EDS conversion log — stardust.style × Profound reskin (v3)
 
 **Source prototype:** `stardust/reskin/pages/index-v3.html` (approved 2026-10-12).

@@ -5,16 +5,17 @@
     {
       "name": "home",
       "title": "Home",
-      "description": "The one-page site: hero, two ways in, the Redesign and Migrate chapters, showcase, install.",
+      "description": "The one-page site: the hero at night, the three routes, the chapters Live, Redesign and Migrate, install.",
       "components": [
         "header",
-        "stage",
-        "doors",
-        "chapter-intro",
-        "step",
+        "hero",
+        "routes",
+        "bento",
+        "statement",
+        "skills",
+        "seeds",
+        "compare",
         "quote",
-        "showcase",
-        "flow",
         "install",
         "footer"
       ]

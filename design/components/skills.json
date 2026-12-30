@@ -1,0 +1,58 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "skills",
+  "title": "Skills — posters that open into what a skill does",
+  "anatomy": [
+    {
+      "part": "card",
+      "selector": ".skill",
+      "description": "A picture with the name and one line; the whole card is a button.",
+      "repeats": true
+    },
+    {
+      "part": "more",
+      "selector": ".skill-more",
+      "description": "steps only: the line and the first three points, in the card that has the width."
+    },
+    {
+      "part": "dialog",
+      "selector": ".dlg",
+      "description": "Title, text, points, command, link, the mock of the skill and the picture.",
+      "repeats": true
+    }
+  ],
+  "properties": [
+    {
+      "name": "skills",
+      "type": "list",
+      "part": "card",
+      "description": "One row for each skill.",
+      "required": true,
+      "of": [
+        {
+          "name": "picture",
+          "type": "image"
+        },
+        {
+          "name": "name-and-line",
+          "type": "richtext"
+        },
+        {
+          "name": "words",
+          "type": "richtext"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "name": "default",
+      "description": "Three posters in a row."
+    },
+    {
+      "name": "steps",
+      "class": "steps",
+      "description": "Cards as tall as the section; the one pointed at takes the width."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "routes",
+  "title": "Routes — three ways to use it, in one place",
+  "anatomy": [
+    {
+      "part": "tabs",
+      "selector": ".seg",
+      "description": "One tab for each row."
+    },
+    {
+      "part": "stage",
+      "selector": ".stage",
+      "description": "Holds both panels in one grid cell, so that switching moves nothing below."
+    },
+    {
+      "part": "overlay",
+      "selector": ".ov",
+      "description": "Stardust Live at work on the demo shop: page, board, phone, versions, changes, usage data."
+    },
+    {
+      "part": "diagram",
+      "selector": ".diagram",
+      "description": "The skills as a wiring diagram; the chosen route is lit."
+    },
+    {
+      "part": "line",
+      "selector": ".route-line",
+      "description": "What the route is for, under the stage.",
+      "repeats": true
+    }
+  ],
+  "properties": [
+    {
+      "name": "routes",
+      "type": "list",
+      "part": "line",
+      "description": "One row for each route.",
+      "required": true,
+      "of": [
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "line",
+          "type": "richtext"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

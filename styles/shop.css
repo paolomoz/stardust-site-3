@@ -1,0 +1,300 @@
+/* stylelint-disable no-descending-specificity -- rules are grouped by the part they draw, not by weight */
+
+/* Frescopa, the demo shop that Stardust Live works on. Everything is sized on its own width (cqw).
+   Loaded by scripts/shop.js. */
+@font-face {
+  font-family: Newsreader;
+  src: url("/fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+.shop:not(.lv-hand) [data-lp] {
+  transition:
+    font-weight 0.5s,
+    letter-spacing 0.5s,
+    background-color 0.5s,
+    color 0.4s,
+    border-radius 0.4s,
+    font-size 0.5s var(--ease-out),
+    line-height 0.5s;
+}
+
+.shop {
+  --ink: #1d2b24;
+  --bg: #fbf9f4;
+
+  container-type: inline-size;
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 16px/1.5 Newsreader,
+    Georgia,
+    serif;
+  text-align: left;
+}
+
+.sh-top {
+  display: flex;
+  align-items: baseline;
+  gap: 2.2cqw;
+  padding: 1.7cqw 4cqw;
+  font-size: max(13px, 1.5cqw);
+}
+
+.sh-top b {
+  font-size: 1.5em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-right: auto;
+}
+
+.sh-hero {
+  position: relative;
+  background: #c9d3c4;
+  display: grid;
+  grid-template-columns: 1fr 1.06fr;
+  align-items: center;
+  min-height: 43cqw;
+  overflow: hidden;
+}
+
+.sh-hero img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 76% 50%;
+  position: absolute;
+  right: 0;
+  width: 51.5%;
+}
+
+.sh-copy {
+  padding: var(--hp, 48px) 3.4cqw var(--hp, 48px) 4cqw;
+  color: var(--ink);
+  display: grid;
+  justify-items: start;
+  gap: 1.7cqw;
+}
+
+.sh-h {
+  font-weight: 400;
+  font-size: calc(5.3cqw * var(--ts, 1));
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.sh-p {
+  font-size: max(14px, 1.75cqw);
+  line-height: 1.4;
+  max-width: 24em;
+}
+
+.sh-b {
+  display: inline-block;
+  background: var(--btn, #1d2b24);
+  color: var(--btnt, #fbf9f4);
+  padding: 0.62em var(--bp, 1.5em);
+  border-radius: 3px;
+  font-size: max(14px, 1.6cqw);
+  font-weight: 500;
+}
+
+.sh-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--g, 14px);
+  padding: 3.2cqw 4cqw 4cqw;
+  transition: gap 0.5s var(--ease-out);
+}
+
+.shop.lv-hand .sh-cards {
+  transition: none;
+}
+
+.sh-c img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  border-radius: var(--cr, 0);
+  margin-bottom: 0.8em;
+}
+
+.sh-c b {
+  display: block;
+  font-weight: 500;
+  font-size: max(15px, 2cqw);
+  line-height: 1.2;
+}
+
+.sh-c span {
+  font-size: max(12.5px, 1.45cqw);
+  opacity: 0.8;
+}
+
+.s-evening {
+  --bg: #16211b;
+  --ink: #f1ebdd;
+  --btn: #f1ebdd;
+  --btnt: #16211b;
+}
+
+.s-evening .sh-hero {
+  background: #1d2b24;
+}
+
+.s-editorial .sh-hero {
+  display: flex;
+  flex-direction: column;
+  background: none;
+  align-items: stretch;
+}
+
+.s-editorial .sh-copy {
+  justify-items: center;
+  text-align: center;
+  padding: 2cqw 6cqw 3cqw;
+}
+
+.s-editorial .sh-h {
+  font-size: 8.6cqw;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+}
+
+.s-editorial .sh-hero img {
+  position: static;
+  width: 100%;
+  height: 23cqw;
+  object-position: 50% 70%;
+}
+
+.s-editorial .sh-top {
+  border-bottom: 1px solid var(--ink);
+}
+
+.s-poster .sh-hero {
+  min-height: 58cqw;
+  background: none;
+}
+
+.s-poster .sh-hero img {
+  width: 100%;
+  object-position: 50% 50%;
+}
+
+.s-poster .sh-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.s-poster .sh-h {
+  font-weight: 600;
+}
+
+.s-offer {
+  display: flex;
+  flex-direction: column;
+}
+
+.s-offer .sh-cards {
+  order: 1;
+  padding-top: 1cqw;
+}
+
+.s-offer .sh-hero {
+  order: 2;
+  min-height: 30cqw;
+}
+
+.s-offer .sh-c img {
+  aspect-ratio: 1/1;
+  border-radius: 14px;
+}
+
+.a-ask .shop {
+  border-radius: 8px;
+  overflow: hidden;
+  height: 350px;
+}
+
+.a-ask .sh-cards {
+  display: none;
+}
+
+.a-ask .sh-hero {
+  min-height: 310px;
+}
+
+.a-f .shop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1100px;
+  height: 780px;
+  overflow: hidden;
+  transform: scale(var(--k, 0.12));
+  transform-origin: 0 0;
+}
+
+.a-ask .sh-h {
+  font-weight: 400;
+  transition: font-weight 0.9s var(--ease-out);
+}
+
+.a-ask.done .sh-h {
+  font-weight: 680;
+}
+
+@container (max-width:560px) {
+  .sh-top span {
+    display: none;
+  }
+
+  .sh-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sh-copy {
+    padding: 26px 20px;
+    gap: 14px;
+  }
+
+  .sh-h {
+    font-size: calc(35px * var(--ts, 1));
+  }
+
+  .sh-hero img {
+    position: static;
+    width: 100%;
+    height: 200px;
+  }
+
+  .sh-cards {
+    padding: 20px;
+  }
+}
+
+@media (width <= 640px) {
+  .a-ask .shop {
+    height: 430px;
+  }
+
+  .a-ask .sh-hero {
+    min-height: 400px;
+  }
+
+  .a-ask .sh-p,
+  .a-ask .sh-b {
+    visibility: hidden;
+  }
+
+  .a-ask .sh-copy {
+    padding-top: 36px;
+  }
+}

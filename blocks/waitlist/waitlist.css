@@ -1,0 +1,280 @@
+/* One thing on the screen, at night, on the dots of the canvas. Its page has no header and no footer. */
+main > .section.waitlist-container {
+  padding: 0;
+}
+
+main > .section > .waitlist-wrapper {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+/* the header's room goes with the header */
+body:has(.waitlist) > :is(header, footer) {
+  display: none;
+}
+
+.waitlist {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-height: 100svh;
+  padding: clamp(104px, 22svh, 240px) var(--spacing-gutter) 40px;
+  background: radial-gradient(#26375a 1px, transparent 1.4px) 0 0 / 20px 20px var(--color-navy);
+  color: var(--color-white);
+}
+
+.waitlist .wl-home {
+  position: absolute;
+  top: 22px;
+  left: var(--spacing-gutter);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--color-white);
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.waitlist .wl-home .mark {
+  width: 28px;
+  height: 28px;
+}
+
+.waitlist .wl-account {
+  position: absolute;
+  top: 25px;
+  right: var(--spacing-gutter);
+  display: flex;
+  gap: 14px;
+  color: var(--color-quiet);
+  font-size: 15px;
+}
+
+.waitlist .wl-account[hidden],
+.waitlist .wl-account span {
+  display: none;
+}
+
+.waitlist .wl-other {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-white);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-morning);
+  text-underline-offset: 4px;
+}
+
+.waitlist .wl-other:hover {
+  text-decoration-color: currentcolor;
+}
+
+.waitlist .wl-screen {
+  position: relative;
+  width: min(1080px, 100%);
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* what is new comes from just under its place */
+.waitlist .wl-screen > * {
+  translate: 0 8px;
+  opacity: 0.35;
+}
+
+.waitlist .wl-screen.in > * {
+  translate: 0;
+  opacity: 1;
+  transition:
+    translate 0.5s var(--ease-out),
+    opacity 0.35s;
+}
+
+.waitlist :is(h1, h2) {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.waitlist :is(h1, h2):focus {
+  outline: 0;
+}
+
+.waitlist .wl-screen > p {
+  margin-top: 18px;
+  color: #d5dcea;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.waitlist .wl-screen > .wl-go {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.waitlist .button {
+  min-width: 112px;
+}
+
+.waitlist .button.primary {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.waitlist .button.primary:hover {
+  background: #f0b548;
+}
+
+.waitlist .button.secondary {
+  border-color: var(--color-morning);
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.waitlist .button.secondary:hover {
+  border-color: var(--color-white);
+}
+
+.waitlist .button:disabled {
+  background: var(--color-box);
+  color: var(--color-quiet);
+  cursor: default;
+}
+
+.waitlist .wl-screen > .wl-note {
+  margin-top: 24px;
+  color: #d5dcea;
+  font-size: 15px;
+}
+
+.waitlist .wl-screen > .wl-error {
+  width: fit-content;
+  margin: 18px auto 0;
+  padding: 8px 14px;
+  background: var(--color-navy);
+  color: #f0b3ac;
+  font-size: 16px;
+}
+
+.waitlist .wl-screen > .wl-error:empty {
+  display: none;
+}
+
+/* how far: a tile for each question */
+.waitlist .wl-thread {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+}
+
+.waitlist .wl-thread li {
+  width: 11px;
+  height: 11px;
+  background: var(--color-box);
+}
+
+.waitlist .wl-thread .on {
+  background: var(--color-gold);
+}
+
+/* the answers: tiles, square and edge to edge, that light up */
+.waitlist .wl-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  margin-top: 36px;
+}
+
+.waitlist .wl-option,
+.waitlist .wl-field {
+  border: 0;
+  border-radius: 0;
+  background: var(--color-navy);
+  box-shadow: 0 0 0 1px var(--color-morning);
+  color: var(--color-white);
+}
+
+.waitlist .wl-option {
+  min-height: 64px;
+  padding: 12px 14px;
+  font: 450 17px/1.25 var(--font-sans);
+  text-align: left;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.waitlist .wl-option:hover {
+  background: var(--color-electric);
+}
+
+.waitlist .wl-option[aria-pressed="true"] {
+  background: #d6e2f8;
+  color: var(--color-navy);
+}
+
+.waitlist .wl-field {
+  display: block;
+  width: 100%;
+  height: 84px;
+  margin-top: 36px;
+  padding: 0 20px;
+  caret-color: var(--color-gold);
+  font: 300 clamp(21px, 2.2vw, 30px) / 1 var(--font-sans);
+}
+
+.waitlist .wl-field::placeholder {
+  color: var(--color-quiet);
+}
+
+.waitlist .wl-option:focus-visible,
+.waitlist .wl-field:focus-visible {
+  z-index: 1;
+  border-radius: 0;
+  outline: 2px solid var(--color-gold);
+  outline-offset: 0;
+}
+
+.waitlist .wl-option:last-child:nth-child(odd) {
+  grid-column: span 2;
+}
+
+@media (width >= 641px) {
+  .waitlist .wl-home {
+    left: 32px;
+  }
+
+  .waitlist .wl-account {
+    right: 32px;
+  }
+
+  .waitlist .wl-account span {
+    display: inline;
+  }
+
+  .waitlist .wl-options {
+    grid-template-columns: repeat(var(--cols), 1fr);
+  }
+
+  .waitlist .wl-option {
+    min-height: clamp(72px, 11svh, 108px);
+    padding: 14px 16px;
+    font-size: 18px;
+  }
+
+  .waitlist .wl-option:last-child:nth-child(n) {
+    grid-column: span var(--span, 1);
+  }
+}

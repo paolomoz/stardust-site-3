@@ -1,97 +1,44 @@
 {
   "$schema": "https://stardust/schema/component/1",
   "name": "install",
-  "title": "Install — install it, docs included",
+  "title": "Install — a tab for each way in",
   "anatomy": [
     {
-      "part": "card",
-      "selector": ".card-recommendation",
-      "description": "A void card; two side by side, stacked under 768px.",
-      "repeats": true
+      "part": "tabs",
+      "selector": ".seg",
+      "description": "What to install."
     },
     {
-      "part": "heading",
-      "selector": ".card-recommendation__title"
-    },
-    {
-      "part": "lede",
-      "selector": ".card-recommendation__text"
-    },
-    {
-      "part": "install",
-      "selector": ".card-recommendation__cta a",
-      "description": "Outlined button on the dark card: copies the authored /plugin commands and says “Copied”."
-    },
-    {
-      "part": "readme",
-      "selector": ".card-recommendation__footer a",
-      "description": "Underlined link, bottom right of the first card."
-    },
-    {
-      "part": "terminal-title",
-      "selector": ".card-recommendation__eyebrow"
+      "part": "buttons",
+      "selector": ".install-buttons",
+      "description": "Copy and README, for the open tab."
     },
     {
       "part": "terminal",
-      "selector": ".t-lines",
-      "description": "The session: a prompt line shares its row with the command after it (.t-prompt, .t-cmd); output lines are muted (.t-out)."
-    },
-    {
-      "part": "quote",
-      "selector": "figure.card-directory-sp--wide",
-      "description": "The quote card under the two cards."
+      "selector": ".term",
+      "description": "The session, with its name on a gold tab.",
+      "repeats": true
     }
   ],
   "properties": [
     {
-      "name": "heading",
-      "type": "text",
-      "part": "heading",
-      "description": "h2.",
-      "required": true
-    },
-    {
-      "name": "lede",
-      "type": "richtext",
-      "part": "lede"
-    },
-    {
-      "name": "install",
-      "type": "link",
-      "part": "install",
-      "description": "<strong><a> “Copy install”.",
-      "required": true
-    },
-    {
-      "name": "readme",
-      "type": "link",
-      "part": "readme",
-      "description": "<em><a> README."
-    },
-    {
-      "name": "quote",
-      "type": "text",
-      "part": "quote"
-    },
-    {
-      "name": "attribution",
-      "type": "text",
-      "part": "quote"
-    },
-    {
-      "name": "terminal-title",
-      "type": "text",
-      "part": "terminal"
-    },
-    {
-      "name": "terminal-lines",
+      "name": "ways",
       "type": "list",
       "part": "terminal",
-      "description": "<code> = typed command, a line ending in “›” = prompt, else output.",
+      "description": "One row for each way.",
+      "required": true,
       "of": [
         {
-          "name": "line",
+          "name": "name",
           "type": "text"
+        },
+        {
+          "name": "buttons",
+          "type": "richtext"
+        },
+        {
+          "name": "lines",
+          "type": "richtext"
         }
       ]
     }

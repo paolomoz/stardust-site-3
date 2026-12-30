@@ -1,6 +1,6 @@
 ---
 id: flow
-version: 0.1.0
+version: 1.0.0
 lifecycle: interim
 ---
 
@@ -10,11 +10,11 @@ lifecycle: interim
 
 ## 2. Rules and reasons
 
-The migrate pipeline as three platform rows that close the Migrate chapter (light design). The
-Migrate route line runs down the right of the rows with a square at each and ends at the last
-one. The rows are mirrored like the chapter: the name sits by the line. Under 768px a row is the
-name with its caption under it.
-Decode tier: reconstructive, one authored row per stop. The paragraph stays the authored one;
-the text after its <strong> is moved into a span so the name and the caption are two cells.
+The names of the skills say nothing to somebody new, so the line shows them as what happens between two things that
+everybody knows: your site on the left, what you get on the right. The states carry the explanation, in four words at
+most; the cards under it say more, and their dialogs say the rest. In Redesign the picture changes at the end, in
+Migrate it stays the same all along: that is the difference between the two.
 
-Authoring rows: one per stop: <p><strong>Stop name</strong> caption</p>
+The gold goes through the line once. A step and its card light each other under the pointer.
+
+Authoring rows: the comment at the top of `blocks/flow/flow.js`.

@@ -1,174 +1,124 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T13:03:15.854Z",
+  "generatedAt": "2026-12-28T18:45:30.940Z",
   "title": "stardust.style",
   "generatedFrom": "design/tokens (design-tokens.mjs sidecar)",
   "extensions": {
     "colorMeta": {
-      "void": {
+      "navy": {
         "role": "text-primary",
-        "displayName": "Void — the ink of the light page, and the ground of the dark opening and of every product window. A violet-leaning near-black, never #000."
-      },
-      "starlight": {
-        "role": "background",
-        "displayName": "Starlight — the warm white of the picture’s wordmark: the page ground, and text on dark surfaces."
+        "displayName": "Night: the ground of the dark chapters and of the Live interface, and the ink on the light page."
       },
       "gold": {
         "role": "accent",
-        "displayName": "Star gold — the newborn star. The one light source: the highlight under the hero’s close, success marks, the mark, the star of the story."
+        "displayName": "The light: the selection frame of Live, the full stop, what is on. One thing at a time."
       },
-      "ion": {
+      "electric": {
+        "role": "primary",
+        "displayName": "What can be pressed: primary buttons, links on light, focus."
+      },
+      "electric-hi": {
+        "displayName": "Electric under the pointer; the hover frame of Live."
+      },
+      "morning": {
         "role": "secondary",
-        "displayName": "Ion teal — the picture’s ionised gas; the “after” page in drawings, running states, the dust."
+        "displayName": "Hairlines on night, frames that are not selected."
       },
-      "violet": {
-        "role": "decorative",
-        "displayName": "Nebula violet — the far clouds; decorative and third data lane only."
+      "white": {
+        "displayName": "Text on night."
       },
-      "halo": {
-        "role": "decorative",
-        "displayName": "Halo — pale gold around the star; decorative tint."
+      "quiet": {
+        "displayName": "Second voice on night."
       },
-      "ember": {
-        "role": "decorative",
-        "displayName": "Ember — the copper of the dust lanes; decorative, handwritten ink."
+      "beige": {
+        "displayName": "Paper: the warm end of the dawn."
       },
-      "dust": {
-        "role": "text-secondary-on-dark",
-        "displayName": "Dust — warm grey; secondary text on dark surfaces, tertiary text inside product windows."
+      "sage": {
+        "displayName": "Shader and mocks only."
       },
-      "ash": {
-        "role": "text-tertiary-on-dark",
-        "displayName": "Ash — tertiary text on the dark opening; at 50% the hairline inside product windows."
+      "sage-ink": {
+        "displayName": "A good result, as text on white."
       },
-      "pale": {
-        "role": "surface-band",
-        "displayName": "Pale — the header and hero band of the light page; secondary text inside product windows."
+      "brick": {
+        "displayName": "Shader only: the red of the first light."
       },
-      "umbra": {
-        "role": "window-surface",
-        "displayName": "Umbra — the ground of product windows; the window tiles of the story and the step squares."
+      "box": {
+        "displayName": "Raised surface on night."
       },
-      "penumbra": {
-        "role": "window-surface-raised",
-        "displayName": "Penumbra — raised step inside product windows: the active demo step, chips, nodes."
+      "area": {
+        "displayName": "Raised surface on night, one step quieter: segmented controls, the usage panel."
       },
-      "rule": {
-        "role": "border-on-dark",
-        "displayName": "Rule — hairlines of the dark opening; a tile tint."
-      },
-      "steel": {
-        "role": "decorative",
-        "displayName": "Steel — a tile tint of the square assembly."
-      },
-      "starlight-bright": {
-        "role": "decorative",
-        "displayName": "Bright starlight — the flat flare of the star as it ignites and of a cell the light has just reached."
-      },
-      "primary": {},
-      "secondary": {},
-      "bg": {
-        "displayName": "Page ground."
-      },
-      "band": {
-        "displayName": "Header bar and hero band."
-      },
-      "fg": {
-        "displayName": "Ink: text, route lines, squares, dark cards."
-      },
-      "accent": {},
-      "on-dark": {
-        "displayName": "Text on the dark cards."
-      },
-      "on-dark-muted": {
-        "displayName": "Secondary text on the dark cards (terminal prompt and output)."
+      "board": {
+        "displayName": "The board: the ground of the seeds section and of the canvas in Live."
       },
       "dots": {
-        "displayName": "Dotted rules: void at 35%."
+        "displayName": "Dots of the board; hairline of a secondary button."
       },
-      "window-bg": {
-        "displayName": "Product windows: deepest ground (wireframe hero, check strokes)."
+      "slate": {
+        "role": "text-secondary",
+        "displayName": "Second voice on light: the explaining half of a heading."
       },
-      "window-fg": {
-        "displayName": "Product windows: primary text."
+      "line": {
+        "displayName": "Hairlines on light."
       },
-      "window-muted": {
-        "displayName": "Product windows: secondary text."
-      },
-      "window-dim": {
-        "displayName": "Product windows: tertiary text, row marks."
-      },
-      "window-surface": {
-        "displayName": "Product windows: ground."
-      },
-      "window-raised": {
-        "displayName": "Product windows: raised step."
-      },
-      "window-border": {
-        "displayName": "Product windows: hairlines, skeleton bars, rings — ash at 50%."
-      },
-      "night-bg": {
-        "displayName": "The dark opening: ground."
-      },
-      "night-fg": {
-        "displayName": "The dark opening: text."
-      },
-      "night-muted": {
-        "displayName": "The dark opening: secondary text."
-      },
-      "night-dim": {
-        "displayName": "The dark opening: tertiary text."
-      },
-      "night-surface": {
-        "displayName": "The dark opening: hover ground."
-      },
-      "night-border": {
-        "displayName": "The dark opening: hairlines and column guides."
+      "tint": {
+        "displayName": "Quiet fill on light: square buttons, tags."
       }
     },
     "typographyMeta": {
       "display": {
-        "purpose": "Giant headings at their largest (fluid: --heading-xxl), sentence case, -0.04em."
+        "purpose": "The headline of the hero, at its largest. Fluid from 42px."
+      },
+      "chapter": {
+        "purpose": "Live, Redesign, Migrate: the name of a chapter, at its largest. Fluid from 60px."
+      },
+      "statement": {
+        "purpose": "The two sentences between Live and Redesign."
       },
       "headline": {
-        "purpose": "Section headings at their largest (fluid: --heading-xl), -0.02em."
+        "purpose": "Section and dialog headings, in two voices: what it is in ink, what it means in slate."
+      },
+      "title": {
+        "purpose": "Card titles."
       },
       "lede": {
-        "purpose": "Ledes at their largest (fluid: --body-lg)."
+        "purpose": "The lede of the hero."
       },
-      "night-display": {
-        "purpose": "The dark opening’s headline at rest (the live site’s hero)."
+      "body": {
+        "purpose": "Running text."
+      },
+      "label": {
+        "purpose": "Buttons, tabs, navigation."
+      },
+      "code": {
+        "purpose": "Commands and terminals."
       }
     },
     "shadows": [
       {
-        "name": "shadow-window",
-        "value": "0 0 0 1px rgba(145, 135, 122, 0.5)",
-        "purpose": "The ring of a product window."
+        "name": "shadow-panel",
+        "value": "0 12px 36px rgb(18 27 46 / 38%)",
+        "purpose": "Under the panels of the Live interface and its mocks; nothing else on the page is lifted."
       }
     ],
     "motion": [
       {
-        "name": "motion-ease-pop",
-        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
-        "purpose": "Entrances inside the demo’s playing chapter."
+        "name": "motion-ease-out",
+        "value": "cubic-bezier(0.165, 0.84, 0.44, 1)",
+        "purpose": "Everything that moves: starts at once, lands softly."
       }
     ],
     "breakpoints": [
       {
-        "name": "story",
-        "value": "760px"
+        "name": "sm",
+        "value": "640px"
       },
       {
         "name": "md",
-        "value": "768px"
+        "value": "860px"
       },
       {
         "name": "lg",
-        "value": "960px"
-      },
-      {
-        "name": "xl",
         "value": "1100px"
       }
     ]

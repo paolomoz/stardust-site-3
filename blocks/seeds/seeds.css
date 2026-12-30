@@ -1,0 +1,161 @@
+/* the arrows stand at the end of the heading above */
+.seeds-container > .default-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.arrows {
+  display: flex;
+  flex: none;
+  gap: 9px;
+}
+
+.arrows .square {
+  background: #fff;
+}
+
+/* one large, the others wait as slivers; squeeze.js sets width and place */
+.seeds .seed-view {
+  position: relative;
+  height: clamp(260px, 34vw, 470px);
+  overflow: hidden;
+  touch-action: pan-y;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.seeds .seed {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-navy);
+  will-change: transform, width;
+}
+
+.seeds .seed img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.seeds .seed-label {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 400;
+  font-feature-settings: "ss05" 0;
+  line-height: 1.08;
+  letter-spacing: -0.0125em;
+  white-space: nowrap;
+  opacity: var(--on, 0);
+  isolation: isolate;
+}
+
+.seeds .seed-label::before {
+  content: "";
+  position: absolute;
+  inset: -60px -200px -40px -40px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(18 27 46 / 75%), transparent);
+}
+
+.seeds .seed-hit {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: none;
+}
+
+.seeds .seed-hit:focus-visible {
+  outline-color: var(--color-white);
+  outline-offset: -5px;
+}
+
+.seeds .seed-notes {
+  display: grid;
+  margin-top: 26px;
+}
+
+.seeds .seed-note {
+  grid-area: 1 / 1;
+  max-width: 24em;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 300;
+  font-feature-settings: "ss05" 0;
+  line-height: 1.14;
+  letter-spacing: -0.011em;
+  text-wrap: pretty;
+  opacity: 0;
+  transform: translateX(26px);
+  transition:
+    opacity 0.3s,
+    transform 0.7s var(--ease-out);
+}
+
+.seeds .seed-note.on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.12s;
+}
+
+.seeds .seed-note em {
+  color: var(--color-slate);
+  font-style: normal;
+}
+
+@media (width >= 641px) {
+  .seeds .seed-label {
+    bottom: 22px;
+    left: 26px;
+    font-size: clamp(22px, 2.6vw, 36px);
+  }
+
+  .seeds-container > .default-content-wrapper {
+    flex-direction: row;
+    align-items: end;
+  }
+}
+
+/* page template simple: the arrows stand in the middle, under the pictures */
+.simple .seeds-container {
+  display: grid;
+}
+
+.simple .seeds-container > div {
+  grid-area: 2 / 1;
+}
+
+.simple main > .section.seeds-container > .default-content-wrapper {
+  display: contents;
+}
+
+.simple main > .section.seeds-container > .default-content-wrapper h3 {
+  grid-area: 1 / 1;
+  justify-self: center;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.simple .seeds-container .arrows {
+  grid-area: 3 / 1;
+  justify-self: center;
+  margin-top: 28px;
+}
+
+.simple .seeds .seed-notes:not(:has(p)) {
+  display: none;
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "demo",
+  "title": "Demo — Stardust Live at work, in three steps",
+  "anatomy": [
+    {
+      "part": "stage",
+      "selector": ".demo-stage",
+      "description": "A sample page down to its first screen. Its title, button and hero can be selected and answer to plain requests."
+    },
+    {
+      "part": "way",
+      "selector": ".demo-way",
+      "description": "A line as wide as the page. The light on it goes in time with the play, and with whoever takes over."
+    },
+    {
+      "part": "step",
+      "selector": ".demo-steps li",
+      "description": "Its name and one line, a third of the way each. The one that is on is white.",
+      "repeats": true
+    },
+    {
+      "part": "undo",
+      "selector": ".demo-undo",
+      "description": "The line of the last step: it takes the change back once there is one."
+    }
+  ],
+  "properties": [
+    {
+      "name": "steps",
+      "type": "list",
+      "part": "step",
+      "description": "Three rows: a part is selected, something is asked, the change is there.",
+      "required": true,
+      "of": [
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "line",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

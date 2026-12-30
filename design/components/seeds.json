@@ -1,0 +1,56 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "seeds",
+  "title": "Seeds — a carousel of what a seed can decide",
+  "anatomy": [
+    {
+      "part": "view",
+      "selector": ".seed-view",
+      "description": "One picture large, the others as slivers."
+    },
+    {
+      "part": "seed",
+      "selector": ".seed",
+      "description": "Picture and label.",
+      "repeats": true
+    },
+    {
+      "part": "notes",
+      "selector": ".seed-notes",
+      "description": "The seed in words, for the large one."
+    },
+    {
+      "part": "arrows",
+      "selector": ".arrows",
+      "description": "At the end of the heading above."
+    }
+  ],
+  "properties": [
+    {
+      "name": "seeds",
+      "type": "list",
+      "part": "seed",
+      "description": "One row for each seed.",
+      "required": true,
+      "of": [
+        {
+          "name": "picture",
+          "type": "image"
+        },
+        {
+          "name": "label",
+          "type": "text"
+        },
+        {
+          "name": "note",
+          "type": "richtext"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "statement",
+  "title": "Statement — two sentences that show what they say",
+  "anatomy": [
+    {
+      "part": "drawn",
+      "selector": ".drawn",
+      "description": "Set as an outline: a picture of a sentence."
+    },
+    {
+      "part": "cutting",
+      "selector": ".cu",
+      "description": "cuttings only: a word on its own piece of paper, in its own typeface.",
+      "repeats": true
+    },
+    {
+      "part": "works",
+      "selector": ".works",
+      "description": "Real type: a wave of weight leaves the full stop, letters grow heavier under the pointer."
+    },
+    {
+      "part": "stop",
+      "selector": ".works i",
+      "description": "The full stop is the gold tile."
+    }
+  ],
+  "properties": [
+    {
+      "name": "drawn",
+      "type": "text",
+      "part": "drawn",
+      "required": true
+    },
+    {
+      "name": "works",
+      "type": "text",
+      "part": "works",
+      "description": "Ends with a full stop.",
+      "required": true
+    }
+  ],
+  "looks": [
+    {
+      "name": "default",
+      "description": "The first sentence is an outline."
+    },
+    {
+      "name": "cuttings",
+      "class": "cuttings",
+      "description": "The first sentence is cut out of other pages, word by word; the words can be picked up and thrown."
+    }
+  ]
+}

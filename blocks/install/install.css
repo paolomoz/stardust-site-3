@@ -1,2 +1,187 @@
-/* install — styled by the one cascade in /styles/styles.css (single stylesheet for pixel parity with
-   the prototype; see stardust/eds-conversion-log.md). Block-local overrides only. */
+/* The heading (default content) and the ways to install share the left column, the terminal stands
+   beside them; so the block and its wrapper give their boxes up to the grid of the section. */
+.install-container {
+  display: grid;
+  padding-inline: max(32px, (100% - var(--max-width)) / 2 + var(--spacing-gutter));
+}
+
+main > .section.install-container > .default-content-wrapper {
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+/* a link to it shows the heading and what is under it */
+.install-container > .default-content-wrapper :is(h1, h2) {
+  scroll-margin-top: clamp(24px, 14svh, 130px);
+}
+
+.install-wrapper,
+.install {
+  display: contents;
+}
+
+.install-container > .sky {
+  grid-column: 1 / -1;
+}
+
+.install .install-ways {
+  min-width: 0;
+}
+
+.install .seg {
+  margin: 30px 0 18px;
+}
+
+.install .install-buttons,
+.install .install-terms {
+  display: grid;
+}
+
+.install .install-buttons > *,
+.install .install-terms > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s;
+}
+
+.install .install-buttons > .on,
+.install .install-terms > .on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.install .install-terms {
+  min-width: 0;
+  margin-top: 48px;
+}
+
+.install .term {
+  position: relative;
+  align-self: start;
+  margin-top: 30px;
+  border: 2px solid var(--color-gold);
+  border-radius: 0 10px 10px;
+  background: var(--color-navy);
+  color: var(--color-quiet);
+  font: 13.5px/1.6 var(--font-mono);
+}
+
+.install .term-name {
+  position: absolute;
+  top: -31px;
+  left: -2px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 10px 10px 0 0;
+  background: var(--color-gold);
+  color: var(--color-navy);
+  font: 600 13px/30px var(--font-sans);
+}
+
+.install .term-lines {
+  display: grid;
+  gap: 7px;
+  padding: 20px 22px;
+  overflow-wrap: anywhere;
+  font-variant-ligatures: none; /* the font draws "--" as one dash */
+}
+
+.install .term code {
+  color: var(--color-white);
+  font: inherit;
+}
+
+.install .term ol {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0 0 0 28px;
+  color: var(--color-white);
+}
+
+.install .term li::marker {
+  color: var(--color-gold);
+}
+
+.install .term strong {
+  color: #a5bda4;
+  font-weight: 400;
+}
+
+.install .term em {
+  color: var(--color-gold);
+  font-style: normal;
+}
+
+/* what you say to it */
+.install .term strong code {
+  display: block;
+  margin: 4px 0 4px 28px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: var(--color-electric);
+}
+
+@media (width >= 981px) {
+  .install-container {
+    grid-template-columns: 1fr 1.15fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 72px;
+  }
+
+  .install .install-ways {
+    grid-column: 1;
+  }
+
+  .install .install-terms {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    margin-top: 0;
+  }
+}
+
+/* page template simple: one column, in the middle */
+.simple .install-container {
+  grid-template-columns: minmax(0, 860px);
+  grid-template-rows: none;
+  justify-content: center;
+}
+
+.simple main > .section.install-container > .default-content-wrapper {
+  margin-bottom: 0;
+}
+
+.simple .install .install-ways {
+  grid-column: 1;
+  text-align: center;
+}
+
+.simple .install .actions {
+  justify-content: center;
+}
+
+.simple .install .install-terms {
+  grid-area: auto;
+  justify-self: center;
+  width: min(100%, 560px);
+  margin-top: 40px;
+}
+
+.simple .install .term {
+  margin: 0;
+  border-width: 1px;
+  border-color: var(--color-morning);
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.simple .install .term-name {
+  display: none;
+}
+
+.simple .install .term-lines {
+  padding: 24px 26px;
+}
