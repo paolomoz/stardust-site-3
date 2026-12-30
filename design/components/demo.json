@@ -6,18 +6,23 @@
     {
       "part": "stage",
       "selector": ".demo-stage",
-      "description": "The demo shop down to its first screen. Its title, button and hero can be selected and answer to plain requests."
+      "description": "A sample page down to its first screen. Its title, button and hero can be selected and answer to plain requests."
+    },
+    {
+      "part": "way",
+      "selector": ".demo-way",
+      "description": "A line as wide as the page. The light on it goes in time with the play, and with whoever takes over."
     },
     {
       "part": "step",
       "selector": ".demo-steps li",
-      "description": "A tile on a thread, its name and one line. The steps up to the one that is on are gold.",
+      "description": "Its name and one line, a third of the way each. The one that is on is white.",
       "repeats": true
     },
     {
       "part": "undo",
       "selector": ".demo-undo",
-      "description": "Takes the change back; there once there is one."
+      "description": "The line of the last step: it takes the change back once there is one."
     }
   ],
   "properties": [

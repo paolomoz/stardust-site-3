@@ -20,7 +20,7 @@ const usage = `<section class="ov-sig" aria-label="Usage data"><p class="sg-h"><
 <div class="sg-n"><b>38%</b><p>of phone visits get as far as the three cards</p></div><div class="sg-bar" aria-hidden="true"><i></i></div>
 ${SIGNALS.map(([part, ask, say, why]) => `<label data-part="${part}" data-ask="${ask}"><input type="checkbox" checked><span><b>${say}</b>${why}</span></label>`).join('')}
 <button type="button" class="sg-go">Do these</button>
-<p class="sg-d">Demo shop: sample numbers, written answers. In Stardust it is your page and you can ask for anything.</p></section>`;
+<p class="sg-d">Sample page: sample numbers, written answers. In Stardust it is your page and you can ask for anything.</p></section>`;
 const tool = (name, label, more = '') => `<button type="button" data-t="${name}"${more}>${ICONS[{ page: 'pointer' }[name] || name]}<span>${label}</span></button>`;
 
 const markup = () => `<div class="ov-page"><div class="ov-shop shop" data-live>${shop(true)}</div></div>

@@ -260,6 +260,11 @@
   top: 16px;
 }
 
+:is(.lv-sel, .lv-hov).foot .lv-head {
+  top: calc(100% + 13px);
+  bottom: auto;
+}
+
 :is(.lv-sel, .lv-hov).inside .lv-head {
   top: calc(var(--stick, 0px) + 12px);
   bottom: auto;

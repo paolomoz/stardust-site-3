@@ -515,6 +515,8 @@ async def simple(x):
     x.ok('undo', await x.css('.demo-stage .sh-b', 'background-color'), was)
     await w(4000)
     x.ok('it does not play again', await p.evaluate("document.querySelectorAll('.demo-steps .on').length"), 1)
+    x.ok('the light is back at the first step', await p.evaluate("+document.querySelector('.demo-way').style.getPropertyValue('--at')"), lambda v: abs(v - 1 / 3) < 0.01)
+    x.ok('no part is under its own prompt', await p.evaluate("(()=>{const r=(s)=>document.querySelector('.demo-stage '+s).getBoundingClientRect();return r('.lv-sel .lv-head').top>r('.sh-b').bottom})()"), True)
     x.ok('the page keeps its own title', await p.evaluate("!!document.querySelector('.hero h1.lv-part')"), True)
     # the workflow: the gold goes through once, a step opens the card of its name
     for i, last in enumerate(('prototype', 'rollout')):

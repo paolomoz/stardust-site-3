@@ -139,6 +139,7 @@ export default function live(root, cfg) {
     box.style.height = `${r.height.toFixed(1)}px`;
     box.classList.toggle('below', y < 30);
     box.classList.toggle('flush', x < 10);
+    box.classList.toggle('foot', !!cfg.foot?.(el)); // its bar goes under it
     if (tab && head) {
       const bar = $('.lv-head', box);
       /* the width with the field open, also while it opens or before it is there */

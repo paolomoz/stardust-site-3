@@ -15,121 +15,95 @@
   min-height: min(38cqw, 400px);
 }
 
-/* the steps: a thread, and a tile where each one is */
+/* what happens, on one line as wide as the page: the light goes along it, in time with the page */
+.demo-way {
+  position: relative;
+  max-width: 1040px;
+  height: 1px;
+  margin: 36px auto 0;
+  background: #34435f;
+}
+
+.demo-way i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--at, 0) * 100%);
+  background: var(--color-gold);
+}
+
+.demo-way i::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 9px;
+  height: 9px;
+  background: var(--color-gold);
+}
+
 .demo-steps {
   display: grid;
-  gap: 26px;
+  grid-template-columns: repeat(3, 1fr);
   max-width: 1040px;
-  margin: 44px auto 0;
+  margin: 20px auto 0;
   padding: 0;
+  color: var(--color-quiet);
   list-style: none;
 }
 
 .demo-steps li {
-  position: relative;
-  min-height: 52px;
-  padding-left: 38px;
-  color: var(--color-quiet);
-}
-
-.demo-steps li::before {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 0;
-  z-index: 1;
-  width: 15px;
-  height: 15px;
-  background: var(--color-morning);
-  transition: background 0.4s;
-}
-
-.demo-steps li::after {
-  content: "";
-  position: absolute;
-  top: 12px;
-  bottom: -38px;
-  left: 7px;
-  width: 1px;
-  background: var(--color-morning);
-  transition: background 0.4s;
-}
-
-.demo-steps li:last-child::after {
-  display: none;
-}
-
-.demo-steps .on::before {
-  background: var(--color-gold);
-}
-
-.demo-steps li:has(+ .on)::after {
-  background: var(--color-gold);
+  padding-right: 12px;
 }
 
 .demo-name {
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.2;
+  transition: color 0.4s;
+}
+
+.now .demo-name {
   color: var(--color-white);
-  font-size: 24px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
 }
 
 .demo-line {
-  margin-top: 6px;
-  font-size: 17px;
+  margin-top: 4px;
+  font-size: 16px;
   line-height: 1.4;
 }
 
+/* a line like the others, until there is something to take back */
 .demo-undo {
-  position: absolute;
-  top: -8px;
-  right: 0;
-  height: 38px;
-  padding: 0 16px;
-  border: 1px solid var(--color-morning);
-  border-radius: var(--radius);
+  padding: 0;
+  border: 0;
   background: none;
   color: var(--color-white);
-  font: 500 14.5px/1 var(--font-sans);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 4px;
   transition:
-    opacity 0.3s,
-    border-color 0.25s;
+    color 0.4s,
+    text-decoration-color 0.4s;
 }
 
 .demo-undo:hover {
-  border-color: var(--color-white);
+  text-decoration-color: currentcolor;
 }
 
 .demo-undo:disabled {
-  opacity: 0;
+  color: inherit;
+  text-decoration-color: transparent;
+  cursor: default;
 }
 
 @container (width <= 560px) {
   .demo-stage .sh-copy {
     padding-top: 66px;
   }
-}
 
-@media (width >= 861px) {
-  .demo-steps {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-  }
-
-  .demo-steps li {
-    padding: 38px 24px 0 0;
-  }
-
-  .demo-steps li::after {
-    inset: 12px 0 auto;
-    width: auto;
-    height: 1px;
-  }
-
-  .demo-undo {
-    top: 32px;
-    right: auto;
-    left: 116px;
+  .demo-stage .lv-head {
+    max-width: calc(100cqw - 16px);
   }
 }
