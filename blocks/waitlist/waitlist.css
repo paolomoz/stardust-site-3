@@ -1,4 +1,5 @@
-/* One thing on the screen, on a sheet of dots. Its page has no header and no footer. */
+/* One thing on the screen, under the sky of the home page: night at the sign-in, a little more light with each answer,
+   day at the end. Its page has no header and no footer. */
 main > .section.waitlist-container {
   padding: 0;
 }
@@ -9,35 +10,57 @@ main > .section > .waitlist-wrapper {
   padding: 0;
 }
 
+/* the header's room goes with the header */
+body:has(.waitlist) > :is(header, footer) {
+  display: none;
+}
+
 .waitlist {
-  --x: 78%;
-  --y: 42%;
+  --ink: var(--color-white);
+  --second: #d5dcea;
 
   position: relative;
   display: grid;
+  align-content: start;
   min-height: 100svh;
-  padding: 104px 24px 72px;
-  background: radial-gradient(var(--color-dots) 1px, transparent 1.4px) 0 0 / 20px 20px #fbfcfe;
-  color: var(--color-navy);
+  padding: clamp(104px, 18svh, 200px) var(--spacing-gutter) 40px; /* the headline stands where the hero's does */
+  background: var(--color-navy);
+  color: var(--ink);
 }
 
-.waitlist::before {
+.waitlist .wl-sky {
+  position: absolute;
+  inset: 72px 0 0; /* the logo keeps the night */
+  overflow: hidden;
+}
+
+/* the light, and the pointer's, stay faint behind the words */
+.waitlist .wl-sky::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(var(--color-electric) 1.3px, transparent 1.7px) 0 0 / 20px 20px;
-  mask-image: radial-gradient(circle 170px at var(--x) var(--y), #000, transparent);
-  pointer-events: none;
+  background: linear-gradient(rgb(18 27 46 / 90%) 26%, transparent 56%);
+  transition: opacity 0.6s;
+}
+
+.waitlist[data-screen="done"] .wl-sky::after {
+  opacity: 0;
+}
+
+.waitlist .wl-sky .sig {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .waitlist .wl-home {
   position: absolute;
-  top: 26px;
-  left: 24px;
+  top: 22px;
+  left: var(--spacing-gutter);
   display: flex;
   gap: 10px;
   align-items: center;
-  color: inherit;
+  color: var(--color-white);
   font-size: 19px;
   font-weight: 600;
   text-decoration: none;
@@ -48,18 +71,41 @@ main > .section > .waitlist-wrapper {
   height: 28px;
 }
 
-.waitlist .wl-screen {
-  position: relative;
-  align-self: center;
-  width: min(640px, 100%);
-  margin-inline: auto;
-  background: #fbfcfe;
-  box-shadow: 0 0 26px 26px #fbfcfe; /* no dots under the words */
+.waitlist .wl-account {
+  position: absolute;
+  top: 25px;
+  right: var(--spacing-gutter);
+  display: flex;
+  gap: 14px;
+  color: var(--color-quiet);
+  font-size: 15px;
 }
 
-/* the header's room goes with the header */
-body:has(.waitlist) > :is(header, footer) {
+.waitlist .wl-account[hidden],
+.waitlist .wl-account span {
   display: none;
+}
+
+.waitlist .wl-other {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-white);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-morning);
+  text-underline-offset: 4px;
+}
+
+.waitlist .wl-other:hover {
+  text-decoration-color: currentcolor;
+}
+
+.waitlist .wl-screen {
+  position: relative;
+  width: min(1080px, 100%);
+  margin-inline: auto;
+  text-align: center;
 }
 
 /* what is new comes from just under its place */
@@ -76,13 +122,28 @@ body:has(.waitlist) > :is(header, footer) {
     opacity 0.35s;
 }
 
+/* ink needs the day: the last words wait for it */
+.waitlist[data-screen="done"] .wl-screen > * {
+  opacity: 0;
+}
+
+.waitlist[data-screen="done"] .wl-screen.in > * {
+  opacity: 1;
+  transition-delay: 0.6s;
+}
+
 .waitlist :is(h1, h2) {
   margin: 0;
-  font-size: clamp(30px, 3.4vw, 42px);
-  font-weight: 400;
-  line-height: 1.12;
+  font-size: clamp(34px, 4.6vw, 62px);
+  font-weight: 250;
+  line-height: 1.08;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+.waitlist h1,
+.waitlist[data-screen="done"] h2 {
+  font-size: clamp(42px, 6.6vw, 90px);
 }
 
 .waitlist :is(h1, h2):focus {
@@ -90,153 +151,193 @@ body:has(.waitlist) > :is(header, footer) {
 }
 
 .waitlist .wl-screen > p {
-  margin-top: 14px;
-  color: var(--color-slate);
-  font-size: 19px;
-  line-height: 1.45;
+  margin-top: 18px;
+  color: var(--second);
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.42;
+  text-wrap: balance;
 }
 
 .waitlist .wl-screen > .wl-go {
   display: flex;
   gap: 10px;
+  justify-content: center;
   margin-top: 32px;
 }
 
 .waitlist .button {
-  min-width: 104px;
+  min-width: 112px;
 }
 
-.waitlist .button.secondary {
-  border-color: var(--color-dots);
-  background: #fff;
+.waitlist .button.primary {
+  background: var(--color-gold);
   color: var(--color-navy);
 }
 
+.waitlist .button.primary:hover {
+  background: #f0b548;
+}
+
+.waitlist .button.secondary {
+  border-color: var(--color-morning);
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.waitlist .button.secondary:hover {
+  border-color: var(--color-white);
+}
+
 .waitlist .button:disabled {
-  opacity: 0.45;
+  background: var(--color-box);
+  color: var(--color-quiet);
   cursor: default;
 }
 
 .waitlist .wl-screen > .wl-note {
-  margin-top: 28px;
+  margin-top: 24px;
+  color: var(--second);
   font-size: 15px;
 }
 
-.waitlist .wl-other {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-electric);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .waitlist .wl-screen > .wl-error {
-  margin-top: 18px;
-  color: #a5342a;
+  width: fit-content;
+  margin: 18px auto 0;
+  padding: 8px 14px;
+  background: var(--color-navy);
+  color: #f0b3ac;
   font-size: 16px;
 }
 
-.waitlist .wl-error:empty {
+.waitlist .wl-screen > .wl-error:empty {
   display: none;
 }
 
-/* how far: a tile for each question, on one thread */
+/* how far: a tile for each question */
 .waitlist .wl-thread {
   display: flex;
-  margin: 0 0 30px;
+  gap: 5px;
+  justify-content: center;
+  margin: 0 0 26px;
   padding: 0;
   list-style: none;
 }
 
 .waitlist .wl-thread li {
-  position: relative;
-  width: 44px;
+  width: 11px;
   height: 11px;
+  background: var(--color-box);
 }
 
-.waitlist .wl-thread li:last-child {
-  width: 11px;
-}
-
-.waitlist .wl-thread li::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  z-index: 1;
-  width: 11px;
-  background: var(--color-dots);
-}
-
-.waitlist .wl-thread li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--color-dots);
-}
-
-.waitlist .wl-thread .on::before,
-.waitlist .wl-thread li:has(+ .on)::after {
+.waitlist .wl-thread .on {
   background: var(--color-gold);
 }
 
-/* the answers */
+/* the answers: tiles of the shader, square and edge to edge, that light up */
 .waitlist .wl-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  margin-top: 36px;
+}
+
+.waitlist .wl-option,
+.waitlist .wl-field {
+  border: 0;
+  border-radius: 0;
+  background: rgb(18 27 46 / 92%);
+  box-shadow: 0 0 0 1px var(--color-morning);
+  color: var(--color-white);
 }
 
 .waitlist .wl-option {
-  min-height: 46px;
-  padding: 10px 18px;
-  border: 1px solid var(--color-dots);
-  border-radius: var(--radius);
-  background: #fff;
-  color: var(--color-navy);
-  font: 450 17px/1.3 var(--font-sans);
+  min-height: 64px;
+  padding: 12px 14px;
+  font: 450 17px/1.25 var(--font-sans);
+  text-align: left;
   transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s;
+    background 0.25s,
+    color 0.25s;
 }
 
 .waitlist .wl-option:hover {
-  border-color: var(--color-electric);
+  background: var(--color-electric);
 }
 
 .waitlist .wl-option[aria-pressed="true"] {
-  border-color: var(--color-navy);
-  background: var(--color-navy);
-  color: var(--color-white);
+  background: #d6e2f8;
+  color: var(--color-navy);
 }
 
 .waitlist .wl-field {
   display: block;
   width: 100%;
-  height: 54px;
-  margin-top: 28px;
-  padding: 0 18px;
-  border: 1px solid var(--color-morning);
-  border-radius: var(--radius);
-  background: #fff;
-  color: var(--color-navy);
+  height: 84px;
+  margin-top: 36px;
+  padding: 0 20px;
   caret-color: var(--color-gold);
-  font: 400 18px/1 var(--font-sans);
+  font: 300 clamp(21px, 2.2vw, 30px) / 1 var(--font-sans);
 }
 
 .waitlist .wl-field::placeholder {
-  color: #66758e;
+  color: var(--color-quiet);
 }
 
-@media (width >= 861px) {
+/* the day: the words stand in it, in ink, and what can be pressed is electric */
+.waitlist[data-screen="done"] {
+  --ink: var(--color-navy);
+  --second: var(--color-slate);
+
+  align-content: center;
+  padding-top: 160px;
+  background: linear-gradient(var(--color-navy) 72px, #fff 0);
+}
+
+.waitlist[data-screen="done"] .button.primary {
+  background: var(--color-electric);
+  color: var(--color-white);
+}
+
+.waitlist[data-screen="done"] .button.primary:hover {
+  background: var(--color-electric-hi);
+}
+
+.waitlist .wl-option:focus-visible,
+.waitlist .wl-field:focus-visible {
+  z-index: 1;
+  border-radius: 0;
+  outline: 2px solid var(--color-gold);
+  outline-offset: 0;
+}
+
+.waitlist .wl-option:last-child:nth-child(odd) {
+  grid-column: span 2;
+}
+
+@media (width >= 641px) {
   .waitlist .wl-home {
-    top: 32px;
-    left: 40px;
+    left: 32px;
+  }
+
+  .waitlist .wl-account {
+    right: 32px;
+  }
+
+  .waitlist .wl-account span {
+    display: inline;
+  }
+
+  .waitlist .wl-options {
+    grid-template-columns: repeat(var(--cols), 1fr);
+  }
+
+  .waitlist .wl-option {
+    min-height: clamp(72px, 11svh, 108px);
+    padding: 14px 16px;
+    font-size: 18px;
+  }
+
+  .waitlist .wl-option:last-child:nth-child(n) {
+    grid-column: span var(--span, 1);
   }
 }

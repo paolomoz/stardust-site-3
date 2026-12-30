@@ -606,7 +606,10 @@ async def waitlist(x):
         await w(300)
         return await p.evaluate("document.querySelector('.waitlist').dataset.screen") == name
     press = lambda t: p.get_by_role('button', name=t, exact=True).click()
+    # how bright the sky is, 0 to 255
+    lit = "(()=>{const c=document.querySelector('.wl-sky .sig');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let s=0;for(let i=0;i<d.length;i+=404)s+=d[i];return s/(d.length/404)})()"
     x.ok('it asks to sign in', await screen('sign-in'), True)
+    night = await p.evaluate(lit)
     x.ok('it stands alone', await p.evaluate("!document.querySelector('body > header, body > footer')?.offsetHeight"), True)
     state['forged'] = True
     await press('Sign in')
@@ -621,6 +624,9 @@ async def waitlist(x):
         await p.click('.wl-option >> nth=1')
         await w(800)
     x.ok('one answer goes on', await p.evaluate("document.querySelectorAll('.wl-thread .on').length"), 4)
+    await w(1200)
+    dawn = await p.evaluate(lit)
+    x.ok('the answers raise the light', (night, dawn), lambda v: v[1] > v[0] + 8)
     x.ok('the heading has the focus', await p.evaluate("document.activeElement === document.querySelector('.wl-screen h2')"), True)
     await press('Back')
     await w(400)
@@ -647,6 +653,8 @@ async def waitlist(x):
         await w(400)
     await press('Join the waitlist')
     x.ok('on the list', (await screen('done'), 'kim@corp.example' in await x.txt('.wl-screen')), (True, True))
+    await w(2200)
+    x.ok('it ends in the day', await p.evaluate(lit), lambda v: v > dawn + 60)
     x.ok('what was sent', state['got'], lambda v: sorted(v) == ['company', 'experience', 'role', 'sites', 'tools'] and v['sites'] == 'corp.example' and len(v['tools']) == 2)
     x.ok('it fits', await p.evaluate('[document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight]'), [0, 0])
     await p.reload()

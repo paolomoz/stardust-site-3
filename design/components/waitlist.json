@@ -4,6 +4,16 @@
   "title": "Waitlist — sign in, five questions, a last word",
   "anatomy": [
     {
+      "part": "sky",
+      "selector": ".wl-sky",
+      "description": "The signature, from night to day: how far one is."
+    },
+    {
+      "part": "account",
+      "selector": ".wl-account",
+      "description": "Who is signed in, and the way to another account."
+    },
+    {
       "part": "screen",
       "selector": ".wl-screen",
       "description": "The one thing on the page: a heading, a line, what to do."
@@ -16,7 +26,7 @@
     {
       "part": "option",
       "selector": ".wl-option",
-      "description": "An answer. Where one is enough, the next question comes by itself.",
+      "description": "An answer, a tile that lights up. Where one is enough, the next question comes by itself.",
       "repeats": true
     },
     {

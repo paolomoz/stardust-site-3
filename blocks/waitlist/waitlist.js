@@ -1,6 +1,7 @@
 /**
  * waitlist — sign in, a few questions one at a time, and a last word. One thing on the screen at
- * any time, always in the same place.
+ * any time, always in the same place. It starts in the night of the home page, each answer lets
+ * the light come up a little, and who is on the list sees the day.
  *
  * Authoring rows: what it is | a heading and a line | the answers
  *   sign in | <h1>, <p>, <p> what is kept | the button's words
@@ -15,10 +16,15 @@
 import {
   $, $$, el, html, MARK,
 } from '../../scripts/dom.js';
+import { signature } from '../../scripts/signature.js';
 
 const LOCAL = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
 const API = LOCAL ? 'http://127.0.0.1:4872' : 'https://stardust-waitlist.paolo-moz.workers.dev';
 const SIGNIN = LOCAL ? 'http://127.0.0.1:4873' : 'https://signin.stardust.style';
+/* how far the day has come: at the sign-in, over the questions, at the end */
+const NIGHT = 0;
+const DAWN = [0.06, 0.34];
+const DAY = 1.5;
 const DOWN = 'The waitlist did not answer. Try again in a moment.';
 
 /* what this tab remembers: the way back from the sign-in, the session, the answers so far */
@@ -80,15 +86,22 @@ export default function decorate(block) {
   const said = el('p', 'wl-error');
   said.setAttribute('role', 'alert');
   const screen = el('div', 'wl-screen');
+  const account = el('p', 'wl-account');
+  const sky = el('div', 'wl-sky');
+  let light = null;
+  let day = NIGHT;
   const home = el('a', 'wl-home', html(MARK), el('span', '', 'stardust'));
   const way = last.words.find((n) => $('a', n));
   if (way) way.className = 'wl-go';
   home.href = (way && $('a', way).getAttribute('href')) || '/';
-  block.replaceChildren(home, screen);
+  block.replaceChildren(sky, home, account, screen);
 
   /* one screen for another: the heading takes the focus, so it is read out */
   const show = (name, focus, ...parts) => {
     block.dataset.screen = name;
+    day = { 'sign-in': NIGHT, done: DAY }[name] ?? DAWN[0] + ((DAWN[1] - DAWN[0]) * at) / (questions.length - 1 || 1);
+    light?.rise?.(day); // no WebGL, no light: the ground does it (waitlist.css)
+    account.hidden = name !== 'question';
     said.textContent = '';
     screen.replaceChildren(...parts.flat().filter(Boolean), said);
     const title = $('h1, h2', screen);
@@ -158,8 +171,11 @@ export default function decorate(block) {
     const options = $$('li', q.more).map((li) => li.textContent.trim());
     let field;
     if (options.length) {
-      field = el('div', 'wl-options', options.map((o) => {
+      /* the tiles close their rectangle: the last one takes what its row has left */
+      const cols = options.length < 6 ? options.length : 4;
+      field = el('div', 'wl-options', options.map((o, i) => {
         const b = button(o, 'wl-option');
+        if (i === options.length - 1) b.style.setProperty('--span', cols - (i % cols));
         const on = () => (q.several ? (answers[q.name] || []).includes(o) : answers[q.name] === o);
         b.setAttribute('aria-pressed', on());
         b.addEventListener('click', () => {
@@ -174,6 +190,7 @@ export default function decorate(block) {
         });
         return b;
       }));
+      field.style.setProperty('--cols', cols);
       field.setAttribute('role', 'group');
     } else {
       field = el('input', 'wl-field');
@@ -207,16 +224,17 @@ export default function decorate(block) {
       at = 0;
       signIn(true);
     });
-    show('question', focus, thread, title, lines, field, el('div', 'wl-go', next, back), el('p', 'wl-note', `Signed in as ${who.email}. `, other));
+    account.replaceChildren(el('span', '', who.email), other);
+    show('question', focus, thread, title, lines, field, el('div', 'wl-go', back, next));
   };
 
-  /* the dots near the pointer come forward */
-  block.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return;
-    const r = block.getBoundingClientRect();
-    block.style.setProperty('--x', `${e.clientX - r.left}px`);
-    block.style.setProperty('--y', `${e.clientY - r.top}px`);
-  });
+  /* the shader waits until the words are painted */
+  (window.requestIdleCallback || ((fn) => setTimeout(fn, 200)))(() => {
+    light = signature('dawn', {
+      tone: 'dawn', seed: 1, hears: block, day,
+    });
+    sky.append(light);
+  }, { timeout: 1200 });
 
   const start = async () => {
     if (!store.get('session')) {
