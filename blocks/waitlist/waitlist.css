@@ -1,5 +1,4 @@
-/* One thing on the screen, under the sky of the home page: night at the sign-in, a little more light with each answer,
-   day at the end. Its page has no header and no footer. */
+/* One thing on the screen, at night, on the dots of the canvas. Its page has no header and no footer. */
 main > .section.waitlist-container {
   padding: 0;
 }
@@ -16,41 +15,13 @@ body:has(.waitlist) > :is(header, footer) {
 }
 
 .waitlist {
-  --ink: var(--color-white);
-  --second: #d5dcea;
-
   position: relative;
   display: grid;
   align-content: start;
   min-height: 100svh;
-  padding: clamp(104px, 18svh, 200px) var(--spacing-gutter) 40px; /* the headline stands where the hero's does */
-  background: var(--color-navy);
-  color: var(--ink);
-}
-
-.waitlist .wl-sky {
-  position: absolute;
-  inset: 72px 0 0; /* the logo keeps the night */
-  overflow: hidden;
-}
-
-/* the light, and the pointer's, stay faint behind the words */
-.waitlist .wl-sky::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgb(18 27 46 / 90%) 26%, transparent 56%);
-  transition: opacity 0.6s;
-}
-
-.waitlist[data-screen="done"] .wl-sky::after {
-  opacity: 0;
-}
-
-.waitlist .wl-sky .sig {
-  display: block;
-  width: 100%;
-  height: 100%;
+  padding: clamp(104px, 22svh, 240px) var(--spacing-gutter) 40px;
+  background: radial-gradient(#26375a 1px, transparent 1.4px) 0 0 / 20px 20px var(--color-navy);
+  color: var(--color-white);
 }
 
 .waitlist .wl-home {
@@ -122,28 +93,13 @@ body:has(.waitlist) > :is(header, footer) {
     opacity 0.35s;
 }
 
-/* ink needs the day: the last words wait for it */
-.waitlist[data-screen="done"] .wl-screen > * {
-  opacity: 0;
-}
-
-.waitlist[data-screen="done"] .wl-screen.in > * {
-  opacity: 1;
-  transition-delay: 0.6s;
-}
-
 .waitlist :is(h1, h2) {
   margin: 0;
-  font-size: clamp(34px, 4.6vw, 62px);
-  font-weight: 250;
-  line-height: 1.08;
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 300;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   text-wrap: balance;
-}
-
-.waitlist h1,
-.waitlist[data-screen="done"] h2 {
-  font-size: clamp(42px, 6.6vw, 90px);
 }
 
 .waitlist :is(h1, h2):focus {
@@ -152,9 +108,9 @@ body:has(.waitlist) > :is(header, footer) {
 
 .waitlist .wl-screen > p {
   margin-top: 18px;
-  color: var(--second);
-  font-size: clamp(18px, 1.6vw, 22px);
-  line-height: 1.42;
+  color: #d5dcea;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.45;
   text-wrap: balance;
 }
 
@@ -196,7 +152,7 @@ body:has(.waitlist) > :is(header, footer) {
 
 .waitlist .wl-screen > .wl-note {
   margin-top: 24px;
-  color: var(--second);
+  color: #d5dcea;
   font-size: 15px;
 }
 
@@ -233,7 +189,7 @@ body:has(.waitlist) > :is(header, footer) {
   background: var(--color-gold);
 }
 
-/* the answers: tiles of the shader, square and edge to edge, that light up */
+/* the answers: tiles, square and edge to edge, that light up */
 .waitlist .wl-options {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -245,7 +201,7 @@ body:has(.waitlist) > :is(header, footer) {
 .waitlist .wl-field {
   border: 0;
   border-radius: 0;
-  background: rgb(18 27 46 / 92%);
+  background: var(--color-navy);
   box-shadow: 0 0 0 1px var(--color-morning);
   color: var(--color-white);
 }
@@ -281,25 +237,6 @@ body:has(.waitlist) > :is(header, footer) {
 
 .waitlist .wl-field::placeholder {
   color: var(--color-quiet);
-}
-
-/* the day: the words stand in it, in ink, and what can be pressed is electric */
-.waitlist[data-screen="done"] {
-  --ink: var(--color-navy);
-  --second: var(--color-slate);
-
-  align-content: center;
-  padding-top: 160px;
-  background: linear-gradient(var(--color-navy) 72px, #fff 0);
-}
-
-.waitlist[data-screen="done"] .button.primary {
-  background: var(--color-electric);
-  color: var(--color-white);
-}
-
-.waitlist[data-screen="done"] .button.primary:hover {
-  background: var(--color-electric-hi);
 }
 
 .waitlist .wl-option:focus-visible,

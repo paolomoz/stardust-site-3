@@ -4,11 +4,6 @@
   "title": "Waitlist — sign in, five questions, a last word",
   "anatomy": [
     {
-      "part": "sky",
-      "selector": ".wl-sky",
-      "description": "The signature, from night to day: how far one is."
-    },
-    {
       "part": "account",
       "selector": ".wl-account",
       "description": "Who is signed in, and the way to another account."

@@ -143,8 +143,7 @@ const MODE = { hero: 0, dawn: 1, card: 2 };
  * @param {string} scene hero | dawn | card (cards get the field of tiles, the others the split)
  * @param {object} o tone (a palette of TONE), seed, move (which way the field moves, 0 to 5), low
  * (how high the light
- *   reaches), max (how far the day comes), hears (the element whose pointer it follows), day
- *   (dawn: how far the day has come, 0 to 1.5, said by canvas.rise(day) and not by the scroll)
+ *   reaches), max (how far the day comes), hears (the element whose pointer it follows)
  */
 // eslint-disable-next-line import/prefer-default-export
 export function signature(scene, o) {
@@ -157,7 +156,7 @@ export function signature(scene, o) {
   const s = {
     mode,
     seed: o.seed || 0,
-    pr: o.day || 0,
+    pr: 0,
     fx: 0,
     dpr: 1,
     low: o.low || 1,
@@ -180,8 +179,7 @@ export function signature(scene, o) {
     s.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     s.ptr.step(dt, 6);
     s.t += dt * (mode === 2 ? 0.7 + s.ptr.on : 1);
-    const to = o.day === undefined ? risen() * (o.max || 1) : o.day;
-    s.pr += (to - s.pr) * (still ? 1 : 1 - Math.exp(-dt * (o.day === undefined ? 8 : 2.2)));
+    s.pr += (risen() * (o.max || 1) - s.pr) * (still ? 1 : 1 - Math.exp(-dt * 8));
     const key = `${w}x${h}x${s.dpr}`;
     if (key !== last) {
       cv.width = Math.round(w * s.dpr);
@@ -190,10 +188,6 @@ export function signature(scene, o) {
     }
     paint(mode === 2 ? 'field' : 'split', cv, s);
   });
-  cv.rise = (day) => {
-    o.day = day;
-    kick();
-  };
   /* other colours: for a look with another ground (looks.js) */
   cv.retone = (name) => {
     s.tone = TONE[name || o.tone].map(hex);

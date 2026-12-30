@@ -10,12 +10,9 @@ lifecycle: interim
 
 ## 2. Rules and reasons
 
-One thing on the screen at a time, its heading where the hero has its own, so the way from the home page is a change of
-words and not of place. The signature is what says how far one is: night at the sign-in, a little more light with each
-answer (`canvas.rise()`), the day for who is on the list. Gold is what to press at night, electric by day. The answers
-are tiles of the same shader, square and edge to edge; the last one closes the rectangle, whatever their number. A veil
-of navy keeps the light, and the pointer's, faint behind the words. The questions and
-their answers are authored; the names of the questions are the server's (experience, role, company, sites, tools).
+One thing on the screen at a time, its heading always in the same place: the night of the home page on the dots of the
+canvas, without the signature, so nothing moves behind a question. The answers are square tiles, edge to edge; the last
+one closes the rectangle, whatever their number. Gold is what to press. The questions and their answers are authored; the names of the questions are the server's (experience, role, company, sites, tools).
 
 The page never sees the Adobe token: signin.stardust.style gives it a session of the waitlist's server, kept for the tab
 for an hour. The answers stay in the tab until they are sent, so a sign-in that ends loses nothing. Somebody who is on the
