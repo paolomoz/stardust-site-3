@@ -6,6 +6,7 @@
  *
  * Authoring (one cell): <h1> with the gold-able word in <em>, <p> lede, <p><strong><a> primary,
  * <p><em><a> secondary.
+ * A second row, optional: one word, set as wide as the page behind it, over the shader.
  * A primary link to /#install copies the first install commands of the install block.
  * Contract: design/components/hero.json
  */
@@ -19,6 +20,7 @@ const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
 export default function decorate(block) {
   const words = $(':scope > div > div', block);
   if (!words) return;
+  const big = block.children[1];
   words.className = 'hero-words';
   words.parentElement.className = 'hero-in';
   const lede = $$('p', words).find((p) => !$('a, picture', p));
@@ -34,6 +36,12 @@ export default function decorate(block) {
   }
   const sky = el('div', 'hero-sky');
   block.prepend(sky);
+  if (big?.textContent.trim()) {
+    const word = el('div', 'hero-word', big.textContent.trim());
+    word.setAttribute('aria-hidden', 'true');
+    sky.after(word);
+  }
+  big?.remove();
   idle(async () => {
     sky.append(signature('hero', {
       tone: 'night', seed: 1, low: 0.66, hears: block,

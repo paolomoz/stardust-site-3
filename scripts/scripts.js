@@ -9,6 +9,7 @@ import {
   loadSection,
   loadSections,
   loadCSS,
+  getMetadata,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -186,7 +187,10 @@ async function loadEager(doc) {
  * @param {Element} doc The container element
  */
 async function loadLazy(doc) {
-  loadHeader(doc.querySelector('body > header'));
+  // a page with nav or footer "off" stands alone
+  const header = doc.querySelector('body > header');
+  if (getMetadata('nav') === 'off') header.remove();
+  else loadHeader(header);
 
   const main = doc.querySelector('main');
   await loadSections(main);
@@ -208,7 +212,9 @@ async function loadLazy(doc) {
   window.dispatchEvent(new Event('sections:loaded'));
   if (main) paintSkies(main);
 
-  loadFooter(doc.querySelector('body > footer'));
+  const footer = doc.querySelector('body > footer');
+  if (getMetadata('footer') === 'off') footer.remove();
+  else loadFooter(footer);
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();

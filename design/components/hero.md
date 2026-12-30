@@ -17,4 +17,7 @@ of that bar in the same place; selecting it adds the field and the tiles. The fr
 touch screen only the colours are there. At load only the title and the lede can be changed; the switch in the header
 opens the rest of the page. The shader and Live load when the words are painted.
 
+The big word lies over the shader, so its light comes through the letters. It is whole in the first screen at any size:
+its height comes from the window's height as well as from its width.
+
 Authoring rows: the comment at the top of `blocks/hero/hero.js`.

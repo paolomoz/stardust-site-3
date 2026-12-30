@@ -4,8 +4,10 @@ canvas. Each part runs in its own page, a few at a time. ONLY=canvas,edit in the
 import asyncio
 import io
 import os
+import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 from PIL import Image, ImageChops, ImageStat
 from playwright.async_api import async_playwright
@@ -492,6 +494,8 @@ async def simple(x):
     sel = "document.querySelector('.demo-stage .lv-sel')"
     x.ok('heads in the middle', await p.evaluate("[...document.querySelectorAll('main > .section > .default-content-wrapper :is(h2,h3,p)')].filter((n)=>{const r=document.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect();return Math.abs(b.left+b.right-document.documentElement.clientWidth)>6}).map((n)=>n.textContent)"), [])
     x.ok('no sideways scroll', await p.evaluate('document.documentElement.scrollWidth <= innerWidth'), True)
+    x.ok('the name is whole in the first screen, under the button', await p.evaluate("(()=>{const n=document.querySelector('.hero-word'),r=document.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect(),f=parseFloat(getComputedStyle(n).fontSize),m=(b.top+b.bottom)/2;return b.left>=0&&b.right<=innerWidth&&m+.37*f<innerHeight&&m-.37*f>document.querySelector('.hero .actions').getBoundingClientRect().bottom-2&&n.ariaHidden==='true'})()"), True)
+    x.ok('one way in', await p.evaluate("[...document.querySelectorAll('.hero .actions a')].map((a)=>a.textContent+' '+a.getAttribute('href'))"), ['Join the waitlist /next/waitlist'])
     await x.show('.demo-stage', 'start')
     await w(6000)
     x.ok('it plays by itself', await p.evaluate("document.querySelectorAll('.demo-steps .on').length"), 3)
@@ -563,6 +567,93 @@ async def simple(x):
         await x.snap('canvas')
 
 
+async def waitlist(x):
+    """the waitlist: ONLY=waitlist, with its address. Its server and the sign-in are stood in, so nothing is written"""
+    p, w = x.p, x.p.wait_for_timeout
+    state = {'joined': False, 'signed': False, 'down': False, 'ended': False, 'got': None}
+
+    async def server(r):
+        q = r.request
+        cors = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*'}
+        path = q.url.split('/api/')[1]
+        if q.method == 'OPTIONS':
+            await r.fulfill(status=204, headers=cors)
+        elif state['down']:
+            await r.abort()
+        elif not state['signed'] or q.headers.get('x-wl-session') != 'wl_test' or (path == 'join' and state['ended']):
+            state['ended'] = False
+            await r.fulfill(status=401, headers=cors, json={'error': 'Sign in'})
+        elif path == 'join':
+            state.update(got=q.post_data_json['answers'], joined=True)
+            await r.fulfill(headers=cors, json={'ok': True})
+        else:
+            await r.fulfill(headers=cors, json={'name': 'Kim Lee', 'email': 'kim@corp.example', 'joined': state['joined']})
+
+    async def door(r):
+        q = dict(kv.split('=', 1) for kv in r.request.url.split('?', 1)[1].split('&'))
+        state['signed'] = True
+        back = unquote(q['back'])
+        await r.fulfill(content_type='text/html', body=f"<script>location.replace('{back}#sl-session=wl_test&sl-state={q['state'] if not state.get('forged') else 'no'}')</script>")
+    await p.route('**/api/*', server)
+    await p.route(re.compile(r'/\?back='), door)
+    head = "document.querySelector('.wl-screen :is(h1,h2)').textContent"
+
+    async def screen(name):
+        for _ in range(40):
+            if await p.evaluate("document.querySelector('.waitlist')?.dataset.screen") == name:
+                break
+            await w(100)
+        await w(300)
+        return await p.evaluate("document.querySelector('.waitlist').dataset.screen") == name
+    press = lambda t: p.get_by_role('button', name=t, exact=True).click()
+    x.ok('it asks to sign in', await screen('sign-in'), True)
+    x.ok('it stands alone', await p.evaluate("!document.querySelector('body > header, body > footer')?.offsetHeight"), True)
+    state['forged'] = True
+    await press('Sign in')
+    await w(900)
+    x.ok('a session this tab did not ask for is not taken', await screen('sign-in'), True)
+    state['forged'] = False
+    await press('Sign in')
+    x.ok('back with a question', await screen('question'), True)
+    x.ok('the session left the address', 'sl-' in p.url, False)
+    x.ok('it waits for an answer', await p.evaluate("document.querySelector('.wl-go .primary').disabled"), True)
+    for i in range(3):
+        await p.click('.wl-option >> nth=1')
+        await w(800)
+    x.ok('one answer goes on', await p.evaluate("document.querySelectorAll('.wl-thread .on').length"), 4)
+    x.ok('the heading has the focus', await p.evaluate("document.activeElement === document.querySelector('.wl-screen h2')"), True)
+    await press('Back')
+    await w(400)
+    x.ok('the answer is kept', await p.evaluate("[...document.querySelectorAll('.wl-option')].map((b)=>b.ariaPressed).join()"), lambda v: v.split(',')[1] == 'true' and v.count('true') == 1)
+    await press('Continue')
+    await w(400)
+    x.ok('optional: it can be left out', await x.txt('.wl-go .primary'), 'Skip')
+    await p.fill('.wl-field', 'corp.example')
+    await p.keyboard.press('Enter')
+    await w(400)
+    for i in (0, 1, 2, 1):
+        await p.click(f'.wl-option >> nth={i}')
+    state['down'] = True
+    await press('Join the waitlist')
+    await w(700)
+    x.ok('it says when the server is away', await x.txt('.wl-error'), lambda v: 'did not answer' in v)
+    state.update(down=False, ended=True)
+    await press('Join the waitlist')
+    x.ok('a sign-in that ended asks again', (await screen('sign-in'), 'still here' in await x.txt('.wl-error')), (True, True))
+    await press('Sign in')
+    await screen('question')
+    for _ in range(4):
+        await p.click('.wl-go .primary')
+        await w(400)
+    await press('Join the waitlist')
+    x.ok('on the list', (await screen('done'), 'kim@corp.example' in await x.txt('.wl-screen')), (True, True))
+    x.ok('what was sent', state['got'], lambda v: sorted(v) == ['company', 'experience', 'role', 'sites', 'tools'] and v['sites'] == 'corp.example' and len(v['tools']) == 2)
+    x.ok('it fits', await p.evaluate('[document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight]'), [0, 0])
+    await p.reload()
+    x.ok('it knows who is on the list', await screen('done'), True)
+    x.err = [e for e in x.err if '401' not in e and 'ERR_FAILED' not in e]
+
+
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch(channel='chrome', args=['--use-angle=metal'])
@@ -582,7 +673,7 @@ async def main():
                     BAD.append(f'{w} {fn.__name__} errors')
                     print('ERR ', w, fn.__name__, x.err[:4], flush=True)
                 await c.close()
-        await asyncio.gather(*[one(f, w) for w in WIDTHS for f in (hero, overlay, dialogs, rest, edit, canvas, simple) if (f.__name__ in ONLY if ONLY else f is not simple)])
+        await asyncio.gather(*[one(f, w) for w in WIDTHS for f in (hero, overlay, dialogs, rest, edit, canvas, simple, waitlist) if (f.__name__ in ONLY if ONLY else f not in (simple, waitlist))])
         await b.close()
         print('all good' if not BAD else f'{len(BAD)} bad: {BAD}')
 

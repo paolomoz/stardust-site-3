@@ -23,6 +23,27 @@ main > .section > .hero-wrapper {
   border-bottom: 1px solid var(--color-gold);
 }
 
+/* the name, as wide as the page, in what is left under the words of the first screen */
+.hero-word {
+  --word: min(25.7vw, (100svh - 400px) / 0.86);
+
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  padding-bottom: 4.5svh;
+  color: rgb(214 226 248 / 17%);
+  font-size: var(--word);
+  font-weight: 480;
+  line-height: 0.74;
+  letter-spacing: -0.038em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
 .hero .hero-in {
   position: relative;
   width: min(100% - 32px, var(--max-width));

@@ -1,0 +1,242 @@
+/* One thing on the screen, on a sheet of dots. Its page has no header and no footer. */
+main > .section.waitlist-container {
+  padding: 0;
+}
+
+main > .section > .waitlist-wrapper {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+.waitlist {
+  --x: 78%;
+  --y: 42%;
+
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  padding: 104px 24px 72px;
+  background: radial-gradient(var(--color-dots) 1px, transparent 1.4px) 0 0 / 20px 20px #fbfcfe;
+  color: var(--color-navy);
+}
+
+.waitlist::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--color-electric) 1.3px, transparent 1.7px) 0 0 / 20px 20px;
+  mask-image: radial-gradient(circle 170px at var(--x) var(--y), #000, transparent);
+  pointer-events: none;
+}
+
+.waitlist .wl-home {
+  position: absolute;
+  top: 26px;
+  left: 24px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.waitlist .wl-home .mark {
+  width: 28px;
+  height: 28px;
+}
+
+.waitlist .wl-screen {
+  position: relative;
+  align-self: center;
+  width: min(640px, 100%);
+  margin-inline: auto;
+  background: #fbfcfe;
+  box-shadow: 0 0 26px 26px #fbfcfe; /* no dots under the words */
+}
+
+/* the header's room goes with the header */
+body:has(.waitlist) > :is(header, footer) {
+  display: none;
+}
+
+/* what is new comes from just under its place */
+.waitlist .wl-screen > * {
+  translate: 0 8px;
+  opacity: 0.35;
+}
+
+.waitlist .wl-screen.in > * {
+  translate: 0;
+  opacity: 1;
+  transition:
+    translate 0.5s var(--ease-out),
+    opacity 0.35s;
+}
+
+.waitlist :is(h1, h2) {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 42px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.waitlist :is(h1, h2):focus {
+  outline: 0;
+}
+
+.waitlist .wl-screen > p {
+  margin-top: 14px;
+  color: var(--color-slate);
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.waitlist .wl-screen > .wl-go {
+  display: flex;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.waitlist .button {
+  min-width: 104px;
+}
+
+.waitlist .button.secondary {
+  border-color: var(--color-dots);
+  background: #fff;
+  color: var(--color-navy);
+}
+
+.waitlist .button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.waitlist .wl-screen > .wl-note {
+  margin-top: 28px;
+  font-size: 15px;
+}
+
+.waitlist .wl-other {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-electric);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.waitlist .wl-screen > .wl-error {
+  margin-top: 18px;
+  color: #a5342a;
+  font-size: 16px;
+}
+
+.waitlist .wl-error:empty {
+  display: none;
+}
+
+/* how far: a tile for each question, on one thread */
+.waitlist .wl-thread {
+  display: flex;
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.waitlist .wl-thread li {
+  position: relative;
+  width: 44px;
+  height: 11px;
+}
+
+.waitlist .wl-thread li:last-child {
+  width: 11px;
+}
+
+.waitlist .wl-thread li::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: 11px;
+  background: var(--color-dots);
+}
+
+.waitlist .wl-thread li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-dots);
+}
+
+.waitlist .wl-thread .on::before,
+.waitlist .wl-thread li:has(+ .on)::after {
+  background: var(--color-gold);
+}
+
+/* the answers */
+.waitlist .wl-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.waitlist .wl-option {
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid var(--color-dots);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--color-navy);
+  font: 450 17px/1.3 var(--font-sans);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.waitlist .wl-option:hover {
+  border-color: var(--color-electric);
+}
+
+.waitlist .wl-option[aria-pressed="true"] {
+  border-color: var(--color-navy);
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.waitlist .wl-field {
+  display: block;
+  width: 100%;
+  height: 54px;
+  margin-top: 28px;
+  padding: 0 18px;
+  border: 1px solid var(--color-morning);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--color-navy);
+  caret-color: var(--color-gold);
+  font: 400 18px/1 var(--font-sans);
+}
+
+.waitlist .wl-field::placeholder {
+  color: #66758e;
+}
+
+@media (width >= 861px) {
+  .waitlist .wl-home {
+    top: 32px;
+    left: 40px;
+  }
+}

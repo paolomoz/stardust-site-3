@@ -1,0 +1,61 @@
+{
+  "$schema": "https://stardust/schema/component/1",
+  "name": "waitlist",
+  "title": "Waitlist — sign in, five questions, a last word",
+  "anatomy": [
+    {
+      "part": "screen",
+      "selector": ".wl-screen",
+      "description": "The one thing on the page: a heading, a line, what to do."
+    },
+    {
+      "part": "thread",
+      "selector": ".wl-thread",
+      "description": "A tile for each question; gold up to the one that is asked."
+    },
+    {
+      "part": "option",
+      "selector": ".wl-option",
+      "description": "An answer. Where one is enough, the next question comes by itself.",
+      "repeats": true
+    },
+    {
+      "part": "field",
+      "selector": ".wl-field",
+      "description": "A free answer."
+    },
+    {
+      "part": "error",
+      "selector": ".wl-error",
+      "description": "What went wrong, under the button that was pressed."
+    }
+  ],
+  "properties": [
+    {
+      "name": "screens",
+      "type": "list",
+      "part": "screen",
+      "description": "One row for each screen: sign in, the questions, done.",
+      "required": true,
+      "of": [
+        {
+          "name": "what",
+          "type": "text"
+        },
+        {
+          "name": "words",
+          "type": "richtext"
+        },
+        {
+          "name": "answers",
+          "type": "richtext"
+        }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "name": "default"
+    }
+  ]
+}

@@ -78,6 +78,7 @@ const ground = (S, g) => `
 ${S} { background: ${g.bg}; color: ${g.ink}; }
 ${S} .hero { background: ${g.bg}; color: ${g.ink}; }
 ${S} .hero-sky { mix-blend-mode: ${g.dark ? 'lighten' : 'multiply'}; border-color: ${g.line}; ${g.loud ? 'display: none;' : ''} }
+${S} .hero-word { color: ${g.ink}; opacity: ${g.dark ? 0.16 : 0.1}; ${g.loud ? 'display: none;' : ''} }
 ${g.loud ? `${S} .hero { min-height: 0; padding-bottom: 140px; }` : ''}
 ${S} :is(h2, h3, .two, .seed-note, .default-content-wrapper p) em${OUT} { color: ${g.soft}; }
 ${S} .hero [data-lp="lede"], ${S} figcaption, ${S} .compare-lines { color: ${g.soft}; }
@@ -208,6 +209,7 @@ ${S} .skills.steps .skill-words { width: min(420px, 100cqw - 80px); }
 
 const flip = (S, l) => `
 ${S} .hero-sky { transform: scaleY(-1); border: 0; }
+${S} .hero-word { align-items: start; padding-top: 104px; }
 ${S} .hero-in { padding-top: clamp(300px, 56svh, 560px); padding-bottom: 72px; }
 ${S} .statement-words { display: flex; flex-direction: column-reverse; }
 ${S} .statement-words .works { margin: 0 0 0.34em; }
@@ -257,7 +259,7 @@ const css = (id, l) => {
     g && ground(S, g),
     g && ground(`${S}[data-turn="2"]`, g2),
     quiet && noSky(S),
-    l.calm && `${S} :is(.hero-sky, .bc > .sig) { display: none; }
+    l.calm && `${S} :is(.hero-sky, .hero-word, .bc > .sig) { display: none; }
 ${S} .hero { min-height: 0; padding-bottom: 140px; }
 ${g ? '' : `${S}.dusk { background: ${NAVY}; }`}`,
     type(S, l),

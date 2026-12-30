@@ -22,6 +22,11 @@
       "part": "actions",
       "selector": ".actions",
       "description": "The gold button and the quiet one."
+    },
+    {
+      "part": "word",
+      "selector": ".hero-word",
+      "description": "Optional: one word as wide as the page, half seen, in what is left under the words of the first screen."
     }
   ],
   "properties": [
@@ -48,6 +53,12 @@
       "type": "link",
       "part": "actions",
       "description": "<em><a> to the repository."
+    },
+    {
+      "name": "word",
+      "type": "text",
+      "part": "word",
+      "description": "One word. For the eye only: it is not read out."
     }
   ],
   "looks": [
